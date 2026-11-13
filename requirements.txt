@@ -1,0 +1,27 @@
+# --- Deep learning ---
+# For GPU (CUDA 12.1), install torch first with:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+torch>=2.2.0
+torchvision>=0.17.0
+timm>=0.9.16              # pre-trained EfficientNet / ResNet
+
+# --- Explainability ---
+grad-cam>=1.5.0           # Grad-CAM heatmaps (pytorch-grad-cam)
+
+# --- Image processing ---
+opencv-python>=4.9.0
+Pillow>=10.2.0
+
+# --- Data & metrics ---
+numpy>=1.26.0
+pandas>=2.1.0
+scikit-learn>=1.4.0
+
+# --- Visualisation ---
+matplotlib>=3.8.0
+seaborn>=0.13.0
+
+# --- Utilities ---
+tqdm>=4.66.0
+kaggle>=1.6.0             # dataset download
+jupyter>=1.0.0            # notebooks

@@ -1,0 +1,14 @@
+# Dataset and generated files (too large for GitHub)
+data/
+models/*.pt
+results/*.npy
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+.ipynb_checkpoints/
+
+# Secrets
+kaggle.json
