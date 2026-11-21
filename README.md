@@ -35,50 +35,69 @@ Satellite image ──► [CNN] ──► P(fire) + heatmap ──► [LSTM] ─
 
 #### Download
 
+From the `cnn/` folder (no Kaggle API key needed):
+
 ```bash
-pip install kaggle
-# Put your kaggle.json in ~/.kaggle/ (Windows: C:\Users\<you>\.kaggle\)
-kaggle datasets download -d abdelghaniaaba/wildfire-prediction-dataset -p data/ --unzip
+python -m src.download_dataset
 ```
 
 Expected structure:
 
 ```
-data/
-├── train/{wildfire,nowildfire}/
-├── valid/{wildfire,nowildfire}/
-└── test/{wildfire,nowildfire}/
+cnn/data/
+├── train/{wildfire,nowildfire}/   30,249 images
+├── valid/{wildfire,nowildfire}/    6,300 images
+└── test/{wildfire,nowildfire}/     6,299 images
 ```
 
-> ⚠️ A few images in the dataset are corrupted. Run `python -m src.clean_dataset` to remove them before training.
+> ⚠️ 2 images in the dataset are corrupted. Run `python -m src.clean_dataset` to remove them before training.
 
 ### 🧠 Model
 
-Two approaches are compared in the report:
+Two approaches are compared:
 
 1. **Baseline CNN** built from scratch: 4 × (Conv → BatchNorm → ReLU → MaxPool) + Dropout + FC.
-2. **Transfer learning**: **EfficientNet-B0** or **ResNet-50** pre-trained on ImageNet, fine-tuned for 2 classes.
+2. **Transfer learning**: **EfficientNet-B0** pre-trained on ImageNet, fine-tuned for 2 classes.
 
-| Setting | Value |
-|---|---|
-| Input size | 224 × 224 |
-| Augmentation | flips, rotation, colour jitter |
-| Loss | Binary Cross-Entropy |
-| Optimizer | AdamW, lr = 1e-4 |
-| Scheduler | Cosine annealing |
-| Epochs | 10–20 with early stopping |
-| Batch size | 32 |
+| Setting | Baseline CNN | EfficientNet-B0 |
+|---|---|---|
+| Input size | 128 × 128 | 128 × 128 |
+| Augmentation | flips, rotation, colour jitter | flips, rotation, colour jitter |
+| Loss | Binary Cross-Entropy | Binary Cross-Entropy |
+| Optimizer | AdamW, lr = 1e-3 | AdamW, lr = 3e-4 |
+| Scheduler | Cosine annealing | Cosine annealing |
+| Epochs | 8 | 4 |
+| Batch size | 32 | 32 |
+| Parameters | ~0.4 M | ~4 M |
+
+Both models were trained on CPU (AMD Ryzen 7 PRO 4750U, no GPU). The input size was reduced from 224 to 128 px to keep training time reasonable (about 1h30 for the baseline and 2 to 3 hours for EfficientNet-B0). The best epoch is selected on the validation F1 score.
 
 ### 📊 Results
 
-*To be completed after training.*
+Test set: 6,299 images never seen during training (3,479 `wildfire`, 2,820 `nowildfire`), decision threshold 0.5.
 
 | Model | Accuracy | Precision | Recall | F1 | AUC |
 |---|---|---|---|---|---|
-| Baseline CNN | – | – | – | – | – |
-| EfficientNet-B0 | – | – | – | – | – |
+| Baseline CNN | 97.59 % | 98.37 % | 97.24 % | 0.978 | 0.9973 |
+| **EfficientNet-B0** | **98.70 %** | **99.42 %** | **98.22 %** | **0.988** | **0.9993** |
 
-> In fire detection, **recall** is the priority metric: a missed fire (false negative) costs far more than a false alarm.
+> In fire detection, **recall** is the priority metric: a missed fire (false negative) costs far more than a false alarm. EfficientNet-B0 misses 62 of the 3,479 fire images, against 96 for the baseline, so it is the model used by the rest of the pipeline.
+
+| Training curves | Confusion matrix | ROC curve |
+|---|---|---|
+| ![](cnn/results/training_curves_efficientnet_b0.png) | ![](cnn/results/confusion_matrix_efficientnet_b0.png) | ![](cnn/results/roc_curve_efficientnet_b0.png) |
+
+#### Grad-CAM localisation
+
+Grad-CAM shows which regions of the image drove the "fire" prediction. Thresholding the heatmap gives the fire mask sent to the LSTM (resized to 32 × 32). When no fire is detected, the mask is empty.
+
+![Grad-CAM examples](cnn/results/gradcam_examples.png)
+
+#### ⚠️ Limitations
+
+- The `wildfire` images show **areas where wildfires occurred** (mostly forest), while most `nowildfire` images show urban areas. Part of what the model learns is therefore "forest vs. city", not active flames.
+- The Grad-CAM mask is a **rough area**, not a precise fire perimeter.
+- Images were resized to 128 px for CPU training; a GPU and 224 px inputs would likely improve the results further.
 
 ---
 
