@@ -107,71 +107,123 @@ This dataset has **no spatial information** (no coordinates, no burned area, no 
 #### Fire-spread simulation (grid model)
 
 - The terrain is a square grid. Each cell is either `0` (not burning) or `1` (burning).
-- At each time step, every burning cell can ignite its 4 neighbours with a probability.
+- At each time step, every burning cell can ignite its 4 neighbours with a probability. A burning cell stays burning.
 - **Wind** increases that probability in the wind direction and decreases it against the wind.
 - **Humidity** decreases the probability everywhere.
 - Each simulated fire starts from 1 to 3 burning cells and runs for a fixed number of steps.
-- **Wind speed and humidity** come from randomly chosen real days of the Algerian dataset. The **wind direction** is not in the dataset, so it is drawn randomly.
+- **Wind speed and humidity** come from randomly chosen real days of the Algerian dataset: wind strength = `Ws / max(Ws)`, humidity = `RH / 100 × 0.7`. The **wind direction** is not in the dataset, so it is drawn randomly.
 
 | Setting | Value |
 |---|---|
 | Grid size | 32 × 32 |
 | Steps per fire | 10 (11 pictures per fire) |
 | Base spread chance | 0.25 |
+| Humidity effect | 0.7 |
 | Number of simulated fires | 2000 |
 
 Generated data (`fire_data.npz`, not tracked by Git):
 
 | Array | Shape | Meaning |
 |---|---|---|
-| `pictures` | (fires, steps + 1, 32, 32) | The fire mask at each time step |
-| `conditions` | (fires, 3) | Wind x, wind y, humidity |
-
-#### Generate the data
-
-```bash
-cd lstm
-pip install numpy pandas matplotlib
-python src/data_pipeline.py
-```
-
-This creates `data/fire_data.npz` and a preview image `outputs/example_fire.png`.
+| `pictures` | (2000, 11, 32, 32) | The fire mask at each time step |
+| `conditions` | (2000, 3) | Wind x, wind y, humidity |
 
 ### 🧠 Model
 
-A **ConvLSTM** built with PyTorch. It reads the first masks of a fire together with the wind and humidity values, and predicts the next mask.
+A **ConvLSTM** built with PyTorch. It reads 3 past fire masks together with the wind and humidity, and predicts the next mask.
+
+- **Input:** 3 time steps × 4 channels × 32 × 32. The channels are the fire mask, and three constant maps filled with wind x, wind y and humidity.
+- **ConvLSTM cell:** 16 hidden channels, 3 × 3 kernel.
+- **Output layer:** 1 × 1 convolution giving one score per cell. A sigmoid turns the scores into ignition probabilities.
+- **Parameters:** 11,601.
+- **Data split:** 70% train / 15% validation / 15% test, **split by fire** to avoid data leakage (1400 / 300 / 300 fires).
 
 | Setting | Value |
 |---|---|
-| Input | the previous masks of a fire + wind x, wind y, humidity |
-| Output | the next fire mask(s) |
-| Loss | *to be completed* |
-| Optimizer | *to be completed* |
-| Epochs | *to be completed* |
-| Batch size | *to be completed* |
+| Loss | Binary cross-entropy (with logits) |
+| Optimizer | Adam, lr = 1e-3 |
+| Epochs | 15 (the model with the best validation loss is kept) |
+| Batch size | 32 |
+
+### ▶️ How to run
+
+```bash
+cd lstm
+python src/data_pipeline.py   # generate the simulated fires -> data/fire_data.npz
+python src/train_lstm.py      # train -> outputs/lstm_model.pt and outputs/loss_curve.png
+python src/evaluate.py        # test on unseen fires -> outputs/test_examples.png
+python src/wind_test.py       # check that the model uses wind and humidity
+python src/predict.py         # demo of the prediction function
+```
+
+| File | Role |
+|---|---|
+| `src/data_pipeline.py` | Loads and cleans the Algerian dataset, simulates the fires |
+| `src/train_lstm.py` | Prepares the training examples and trains the model |
+| `src/lstm_model.py` | The ConvLSTM cell and the full model |
+| `src/evaluate.py` | Tests the model and compares it with a baseline |
+| `src/wind_test.py` | Checks the effect of wind and humidity |
+| `src/predict.py` | The function used by the other modules |
 
 #### Interface with the other modules
 
-- **From the CNN:** a binary fire mask, resized to the grid size (32 × 32) before it enters the LSTM.
-- **Wind and humidity:** values from the dataset, or entered by the user in the demo.
-- **To the Decision Tree:** the predicted masks at t+1, t+2, t+3, … (for example, the burning area and its growth rate).
+```python
+from predict import predict_spread
+
+result = predict_spread(mask, wind_speed_kmh=20, wind_dir_deg=0, humidity_percent=45, steps=3)
+```
+
+- **`mask`** (from the CNN): a fire mask of any size, with 0/1 values (or probabilities, which are cut at 0.5). It is resized to 32 × 32.
+- **`wind_dir_deg`**: direction the wind blows **toward**, with north up in the mask. 0 = right, 90 = down, 180 = left, 270 = up.
+- **Returns** a dictionary:
+
+| Key | Meaning |
+|---|---|
+| `start_mask` | The input mask resized to 32 × 32 |
+| `probabilities` | Ignition probabilities at t+1 … t+steps, shape (steps, 32, 32) |
+| `masks` | Predicted fire masks at t+1 … t+steps (0/1), shape (steps, 32, 32) |
+| `burning_cells` | Number of burning cells now, t+1, t+2, … (for the Decision Tree) |
 
 ### 📊 Results
 
-*To be completed after training.*
+Training: the training and validation losses both fall quickly and end at about 0.007, with no sign of overfitting (`outputs/loss_curve.png`).
 
-| Model | Pixel accuracy | IoU | F1 | MSE |
-|---|---|---|---|---|
-| ConvLSTM | – | – | – | – |
+Test on the 300 unseen fires (2400 examples). The probabilities are cut at 0.2, a threshold chosen on the validation fires. The baseline copies the last mask.
+
+| Method | Whole-page IoU | Whole-page F1 | New cells: precision | New cells: recall | New cells: F1 |
+|---|---|---|---|---|---|
+| Copy last mask (baseline) | 0.815 | 0.898 | 0.000 | 0.000 | 0.000 |
+| ConvLSTM | 0.723 | 0.839 | 0.278 | 0.564 | 0.372 |
+
+"New cells" are the cells that were empty on the last mask, which is where the fire actually spreads. The copy baseline scores well on the whole page because most cells do not change, but it can never predict a new burning cell. The ConvLSTM finds 56% of the new burning cells, at the price of false alarms, which suits a safety system where a missed fire costs more than a false alarm.
+
+**Effect of the weather** (`src/wind_test.py`, a 3 × 3 fire, prediction at t+3):
+
+| Wind (29 km/h) | Center moves right / left | Center moves down / up |
+|---|---|---|
+| to the right | +1.46 | +0.36 |
+| to the down | −0.27 | +1.24 |
+| to the left | −1.35 | +0.10 |
+| to the up | −0.36 | −1.46 |
+
+| Humidity | Burning cells at now, t+1, t+2, t+3 |
+|---|---|
+| 20% | 9, 16, 24, 34 |
+| 50% | 9, 10, 12, 14 |
+| 90% | 9, 9, 9, 9 |
+
+The fire moves in the direction of the wind, and higher humidity slows the spread, as in the simulation.
 
 ### ⚠️ Limitations
 
 - The training sequences are **simulated**, so the model learns the behaviour of the simulation, not real fire dynamics.
+- The spread in the simulation is random. The model predicts ignition **probabilities**, and the remaining error comes from that randomness.
 - The Algerian dataset is small (about 244 days), so the number of distinct real weather combinations is limited.
 - The wind direction is not available in the dataset and is drawn randomly.
+- The model is trained on 3 past masks, but the CNN gives only one. At prediction time, the single mask is repeated 3 times.
+- Each predicted step is fed back as input, so errors add up: t+3 is less reliable than t+1.
+- One time step and one grid cell have no fixed real-world duration or size.
 - The CNN mask comes from Grad-CAM, so it is a rough shape and not a precise fire perimeter.
-
----
 
 ## Module 3/3 — Alert Decision with a Decision Tree
 
