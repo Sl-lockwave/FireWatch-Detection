@@ -1,7 +1,7 @@
 # Dataset and generated files (too large for GitHub)
 data/
-models/*.pt
-results/*.npy
+cnn/models/*.pt
+cnn/results/*.npy
 
 # Python
 __pycache__/
@@ -16,3 +16,6 @@ kaggle.json
 
 lstm/venv/
 lstm/data/fire_data.npz
+
+# Node.js (Three.js / GSAP demo)
+node_modules/

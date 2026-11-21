@@ -23,5 +23,5 @@ seaborn>=0.13.0
 
 # --- Utilities ---
 tqdm>=4.66.0
-kaggle>=1.6.0             # dataset download
+kagglehub>=0.3.0          # dataset download (no API key needed)
 jupyter>=1.0.0            # notebooks
