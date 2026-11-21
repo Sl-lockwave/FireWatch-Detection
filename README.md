@@ -94,7 +94,7 @@ Two approaches are compared in the report:
 
 ### 📦 Dataset
 
-**Algerian Forest Fires Dataset** (Kaggle / UCI)
+**Algerian Forest Fires Dataset** On Kaggle: <https://www.kaggle.com/datasets/nitinchoudhary012/algerian-forest-fires-dataset>
 
 - About 244 daily records from two regions of Algeria (Bejaia and Sidi Bel-Abbès), June to September 2012
 - Real weather values: temperature, relative humidity (`RH`), wind speed (`Ws`), rain
@@ -132,7 +132,7 @@ Generated data (`fire_data.npz`, not tracked by Git):
 ```bash
 cd lstm
 pip install numpy pandas matplotlib
-python src/fire_simulation.py
+python src/data_pipeline.py
 ```
 
 This creates `data/fire_data.npz` and a preview image `outputs/example_fire.png`.

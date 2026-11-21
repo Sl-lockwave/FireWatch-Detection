@@ -38,12 +38,5 @@ pip install numpy pandas matplotlib torch
 
 The simulation, training and prediction scripts will be added to `src/` as the module progresses, with run instructions here.
 
-## Status
-
-- [ ] Fire-spread simulation
-- [ ] Real weather from the Algerian dataset
-- [ ] ConvLSTM training
-- [ ] Evaluation and plots
-- [ ] Prediction function for the other modules
 
 See the main [README](../README.md) for the full project description and limitations.
