@@ -110,7 +110,7 @@ def load_lstm():
     must be on sys.path. Returns the module with predict_spread() and GRID.
     """
     sys.path.insert(0, str(ROOT / "lstm" / "src"))
-    import predict as lstm_predict
+    import predict as lstm_predict  # type: ignore
     return lstm_predict
 
 
@@ -120,5 +120,5 @@ def load_cnn():
     folder must be on sys.path. Returns the module with detect_fire().
     """
     sys.path.insert(0, str(ROOT / "cnn"))
-    from src import predict as cnn_predict
+    from src import predict as cnn_predict  # type: ignore
     return cnn_predict
