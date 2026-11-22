@@ -1,0 +1,160 @@
+|--- burning_now <= 0.07
+|   |--- temperature_c <= 35.70
+|   |   |--- humidity_percent <= 28.82
+|   |   |   |--- wind_speed_kmh <= 15.64
+|   |   |   |   |--- class: faible
+|   |   |   |--- wind_speed_kmh >  15.64
+|   |   |   |   |--- class: modéré
+|   |   |--- humidity_percent >  28.82
+|   |   |   |--- temperature_c <= 35.00
+|   |   |   |   |--- class: faible
+|   |   |   |--- temperature_c >  35.00
+|   |   |   |   |--- class: faible
+|   |--- temperature_c >  35.70
+|   |   |--- wind_speed_kmh <= 20.03
+|   |   |   |--- humidity_percent <= 32.78
+|   |   |   |   |--- class: modéré
+|   |   |   |--- humidity_percent >  32.78
+|   |   |   |   |--- class: faible
+|   |   |--- wind_speed_kmh >  20.03
+|   |   |   |--- class: modéré
+|--- burning_now >  0.07
+|   |--- spread_gain <= 0.05
+|   |   |--- burning_t3 <= 0.35
+|   |   |   |--- temperature_c <= 36.28
+|   |   |   |   |--- humidity_percent <= 37.33
+|   |   |   |   |   |--- class: modéré
+|   |   |   |   |--- humidity_percent >  37.33
+|   |   |   |   |   |--- temperature_c <= 35.14
+|   |   |   |   |   |   |--- class: modéré
+|   |   |   |   |   |--- temperature_c >  35.14
+|   |   |   |   |   |   |--- class: modéré
+|   |   |   |--- temperature_c >  36.28
+|   |   |   |   |--- wind_speed_kmh <= 20.24
+|   |   |   |   |   |--- humidity_percent <= 59.68
+|   |   |   |   |   |   |--- class: modéré
+|   |   |   |   |   |--- humidity_percent >  59.68
+|   |   |   |   |   |   |--- class: modéré
+|   |   |   |   |--- wind_speed_kmh >  20.24
+|   |   |   |   |   |--- fire_probability <= 0.88
+|   |   |   |   |   |   |--- class: élevé
+|   |   |   |   |   |--- fire_probability >  0.88
+|   |   |   |   |   |   |--- class: élevé
+|   |   |--- burning_t3 >  0.35
+|   |   |   |--- temperature_c <= 34.97
+|   |   |   |   |--- wind_speed_kmh <= 19.95
+|   |   |   |   |   |--- burning_t3 <= 0.60
+|   |   |   |   |   |   |--- humidity_percent <= 44.34
+|   |   |   |   |   |   |   |--- class: modéré
+|   |   |   |   |   |   |--- humidity_percent >  44.34
+|   |   |   |   |   |   |   |--- class: modéré
+|   |   |   |   |   |--- burning_t3 >  0.60
+|   |   |   |   |   |   |--- class: élevé
+|   |   |   |   |--- wind_speed_kmh >  19.95
+|   |   |   |   |   |--- fire_probability <= 0.76
+|   |   |   |   |   |   |--- class: modéré
+|   |   |   |   |   |--- fire_probability >  0.76
+|   |   |   |   |   |   |--- humidity_percent <= 37.44
+|   |   |   |   |   |   |   |--- class: élevé
+|   |   |   |   |   |   |--- humidity_percent >  37.44
+|   |   |   |   |   |   |   |--- class: élevé
+|   |   |   |--- temperature_c >  34.97
+|   |   |   |   |--- burning_t3 <= 0.60
+|   |   |   |   |   |--- fire_probability <= 0.76
+|   |   |   |   |   |   |--- class: modéré
+|   |   |   |   |   |--- fire_probability >  0.76
+|   |   |   |   |   |   |--- spread_gain <= 0.05
+|   |   |   |   |   |   |   |--- class: élevé
+|   |   |   |   |   |   |--- spread_gain >  0.05
+|   |   |   |   |   |   |   |--- class: élevé
+|   |   |   |   |--- burning_t3 >  0.60
+|   |   |   |   |   |--- wind_speed_kmh <= 20.24
+|   |   |   |   |   |   |--- class: élevé
+|   |   |   |   |   |--- wind_speed_kmh >  20.24
+|   |   |   |   |   |   |--- class: critique
+|   |--- spread_gain >  0.05
+|   |   |--- burning_t3 <= 0.60
+|   |   |   |--- humidity_percent <= 30.12
+|   |   |   |   |--- burning_t3 <= 0.35
+|   |   |   |   |   |--- wind_speed_kmh <= 22.51
+|   |   |   |   |   |   |--- burning_now <= 0.19
+|   |   |   |   |   |   |   |--- class: élevé
+|   |   |   |   |   |   |--- burning_now >  0.19
+|   |   |   |   |   |   |   |--- class: élevé
+|   |   |   |   |   |--- wind_speed_kmh >  22.51
+|   |   |   |   |   |   |--- class: critique
+|   |   |   |   |--- burning_t3 >  0.35
+|   |   |   |   |   |--- fire_probability <= 0.72
+|   |   |   |   |   |   |--- class: modéré
+|   |   |   |   |   |--- fire_probability >  0.72
+|   |   |   |   |   |   |--- wind_speed_kmh <= 20.04
+|   |   |   |   |   |   |   |--- temperature_c <= 34.91
+|   |   |   |   |   |   |   |   |--- class: élevé
+|   |   |   |   |   |   |   |--- temperature_c >  34.91
+|   |   |   |   |   |   |   |   |--- burning_t3 <= 0.42
+|   |   |   |   |   |   |   |   |   |--- class: critique
+|   |   |   |   |   |   |   |   |--- burning_t3 >  0.42
+|   |   |   |   |   |   |   |   |   |--- class: critique
+|   |   |   |   |   |   |--- wind_speed_kmh >  20.04
+|   |   |   |   |   |   |   |--- humidity_percent <= 28.15
+|   |   |   |   |   |   |   |   |--- class: critique
+|   |   |   |   |   |   |   |--- humidity_percent >  28.15
+|   |   |   |   |   |   |   |   |--- class: critique
+|   |   |   |--- humidity_percent >  30.12
+|   |   |   |   |--- temperature_c <= 35.25
+|   |   |   |   |   |--- burning_t3 <= 0.35
+|   |   |   |   |   |   |--- wind_speed_kmh <= 19.98
+|   |   |   |   |   |   |   |--- burning_now <= 0.25
+|   |   |   |   |   |   |   |   |--- burning_t3 <= 0.27
+|   |   |   |   |   |   |   |   |   |--- class: modéré
+|   |   |   |   |   |   |   |   |--- burning_t3 >  0.27
+|   |   |   |   |   |   |   |   |   |--- class: modéré
+|   |   |   |   |   |   |   |--- burning_now >  0.25
+|   |   |   |   |   |   |   |   |--- class: modéré
+|   |   |   |   |   |   |--- wind_speed_kmh >  19.98
+|   |   |   |   |   |   |   |--- burning_t3 <= 0.32
+|   |   |   |   |   |   |   |   |--- class: élevé
+|   |   |   |   |   |   |   |--- burning_t3 >  0.32
+|   |   |   |   |   |   |   |   |--- class: élevé
+|   |   |   |   |   |--- burning_t3 >  0.35
+|   |   |   |   |   |   |--- fire_probability <= 0.70
+|   |   |   |   |   |   |   |--- class: modéré
+|   |   |   |   |   |   |--- fire_probability >  0.70
+|   |   |   |   |   |   |   |--- spread_gain <= 0.13
+|   |   |   |   |   |   |   |   |--- class: élevé
+|   |   |   |   |   |   |   |--- spread_gain >  0.13
+|   |   |   |   |   |   |   |   |--- class: élevé
+|   |   |   |   |--- temperature_c >  35.25
+|   |   |   |   |   |--- wind_speed_kmh <= 20.08
+|   |   |   |   |   |   |--- fire_probability <= 0.77
+|   |   |   |   |   |   |   |--- class: élevé
+|   |   |   |   |   |   |--- fire_probability >  0.77
+|   |   |   |   |   |   |   |--- class: élevé
+|   |   |   |   |   |--- wind_speed_kmh >  20.08
+|   |   |   |   |   |   |--- burning_t3 <= 0.35
+|   |   |   |   |   |   |   |--- fire_probability <= 0.88
+|   |   |   |   |   |   |   |   |--- class: élevé
+|   |   |   |   |   |   |   |--- fire_probability >  0.88
+|   |   |   |   |   |   |   |   |--- class: élevé
+|   |   |   |   |   |   |--- burning_t3 >  0.35
+|   |   |   |   |   |   |   |--- fire_probability <= 0.84
+|   |   |   |   |   |   |   |   |--- class: critique
+|   |   |   |   |   |   |   |--- fire_probability >  0.84
+|   |   |   |   |   |   |   |   |--- class: critique
+|   |   |--- burning_t3 >  0.60
+|   |   |   |--- fire_probability <= 0.72
+|   |   |   |   |--- class: modéré
+|   |   |   |--- fire_probability >  0.72
+|   |   |   |   |--- wind_speed_kmh <= 19.74
+|   |   |   |   |   |--- temperature_c <= 34.99
+|   |   |   |   |   |   |--- humidity_percent <= 30.18
+|   |   |   |   |   |   |   |--- class: critique
+|   |   |   |   |   |   |--- humidity_percent >  30.18
+|   |   |   |   |   |   |   |--- class: élevé
+|   |   |   |   |   |--- temperature_c >  34.99
+|   |   |   |   |   |   |--- class: critique
+|   |   |   |   |--- wind_speed_kmh >  19.74
+|   |   |   |   |   |--- temperature_c <= 25.45
+|   |   |   |   |   |   |--- class: critique
+|   |   |   |   |   |--- temperature_c >  25.45
+|   |   |   |   |   |   |--- class: critique

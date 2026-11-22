@@ -19,3 +19,9 @@ lstm/data/fire_data.npz
 
 # Node.js (Three.js / GSAP demo)
 node_modules/
+
+.DS_Store
+decision_tree/demo_images/candidates/
+
+.DS_Store
+decision_tree/demo_images/candidates/
