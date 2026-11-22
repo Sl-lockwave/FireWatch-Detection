@@ -250,9 +250,6 @@ The fire moves in the direction of the wind, and higher humidity slows the sprea
 
 *Owner: BOUNOUA Serine*
 
-## Module 3/3 — Alert Decision with a Decision Tree
-
-*Owner: BOUNOUA Serine*
 
 ### 🎯 Objective
 
@@ -349,6 +346,14 @@ Trained on 2,400 scenarios and tested on 600 unseen ones (same fire-size and wea
 | 5-fold cross-validation | 94.7 % (± 0.8) |
 
 Figures: `decision_tree/outputs/decision_tree.png` (the tree), `confusion_matrix_tree.png`, and `tree_rules.txt` (the rules as text).
+
+| Decision tree | Confusion matrix |
+|---|---|
+| ![](decision_tree/outputs/decision_tree.png) | ![](decision_tree/outputs/confusion_matrix_tree.png) |
+
+#### Demonstration
+
+![Demo scenarios](decision_tree/outputs/demo_scenarios.png)
 
 ### ⚠️ Limitations
 

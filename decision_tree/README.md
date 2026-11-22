@@ -45,7 +45,21 @@ The datasets contain no alert levels, so labels come from documented expert rule
   - score 0–1 → `modéré`, 2–3 → `élevé`, ≥ 4 → `critique`
   - weak detection (P < 0.7) is capped at `modéré`
 
+  ## Model and results
+
+`DecisionTreeClassifier` (max depth 9, min 15 samples per leaf, balanced class weights), trained on 2,400 generated scenarios and tested on 600 unseen ones.
+
+| Metric | Value |
+|---|---|
+| Test accuracy | 94.0 % |
+| 5-fold cross-validation | 94.7 % (± 0.8) |
+| Automated system tests | 21 / 21 passed |
+
+Outputs in `outputs/`: `alert_tree.joblib` (trained model), `tree_rules.txt` (rules as text), `decision_tree.png`, `confusion_matrix_tree.png`, `demo_scenarios.png`.
+
 ## Limitations
 
 - Alert labels come from rules, not from real evacuation decisions: the tree's accuracy measures how well it reproduces these rules.
-- The LSTM was trained on simulated fire spread, and the wind direction is not in the weather dataset.
+- The thresholds (wind, humidity, temperature, burning area) are chosen by hand and should be validated with fire-fighting experts.
+- The LSTM was trained on simulated fires that start from 1 to 3 cells, while the CNN masks cover 136 to 819 cells, so the predicted spread on such large masks is an extrapolation.
+- The inputs inherit the limitations of the other modules: coarse Grad-CAM mask, simulated spread, wind direction not available in the real dataset.
