@@ -4,12 +4,12 @@ This 3-member project detects forest fires early, models how they spread, and tr
 
 | Module | Technique | Role | Owner |
 |---|---|---|---|
-| **1. Detection** | **CNN** (classification + Grad-CAM localisation) | Is there a fire in this satellite tile, and where? | OUALI Ahmed Yacine |
+| **1. Detection** | **CNN** (binary classification) | Is there a fire in this satellite image? | OUALI Ahmed Yacine |
 | **2. Spread modelling** | **RNN / LSTM** | How will the fire spread given wind and humidity? | TOUDJI Yousra |
 | **3. Alert decision** | **Decision Tree** | Which alert level should be triggered? | BOUNOUA Serine |
 
 ```
-Satellite image ──► [CNN] ──► P(fire) + heatmap ──► [LSTM] ──► predicted spread ──► [Decision Tree] ──► Alert level
+Satellite image ──► [CNN] ──► fire / no fire ──► [LSTM] ──► predicted spread ──► [Decision Tree] ──► Alert level
 ```
 
 ---
@@ -20,9 +20,8 @@ Satellite image ──► [CNN] ──► P(fire) + heatmap ──► [LSTM] ─
 
 ### 🎯 Objective
 
-- **Detect** a wildfire in a satellite image (binary classification: `wildfire` / `nowildfire`).
-- **Localise** the fire area with **Grad-CAM**. This gives weakly-supervised segmentation, because the dataset has no pixel masks.
-- **Export** a fire probability and a binary fire mask that the LSTM module uses as its starting state.
+- **Input:** a satellite image.
+- **Output:** **fire** or **no fire** (`wildfire` / `nowildfire`), with the probability `P(fire)`.
 
 ### 📦 Dataset
 
@@ -87,16 +86,15 @@ Test set: 6,299 images never seen during training (3,479 `wildfire`, 2,820 `nowi
 |---|---|---|
 | ![](cnn/results/training_curves_efficientnet_b0.png) | ![](cnn/results/confusion_matrix_efficientnet_b0.png) | ![](cnn/results/roc_curve_efficientnet_b0.png) |
 
-#### Grad-CAM localisation
+#### Grad-CAM (explanation of the decisions)
 
-Grad-CAM shows which regions of the image drove the "fire" prediction. Thresholding the heatmap gives the fire mask sent to the LSTM (resized to 32 × 32). When no fire is detected, the mask is empty.
+Grad-CAM is not an output of the module. It is used only to explain the decisions: it shows which regions of the image drove the "fire" prediction, to check that the model looks at sensible areas.
 
 ![Grad-CAM examples](cnn/results/gradcam_examples.png)
 
 #### ⚠️ Limitations
 
 - The `wildfire` images show **areas where wildfires occurred** (mostly forest), while most `nowildfire` images show urban areas. Part of what the model learns is therefore "forest vs. city", not active flames.
-- The Grad-CAM mask is a **rough area**, not a precise fire perimeter.
 - Images were resized to 128 px for CPU training; a GPU and 224 px inputs would likely improve the results further.
 
 ---

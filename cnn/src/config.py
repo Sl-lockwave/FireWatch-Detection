@@ -55,10 +55,6 @@ BEST_MODEL_PATH = best_model_path(MODEL_NAME)
 # (fewer missed fires) at the cost of more false alarms.
 FIRE_THRESHOLD = 0.5
 
-# Grad-CAM: pixels whose normalised heatmap value exceeds this
-# threshold are marked as "burning" in the exported mask.
-GRADCAM_MASK_THRESHOLD = 0.5
-
 # ImageNet normalisation (required by the pre-trained backbones)
 IMAGENET_MEAN = [0.485, 0.456, 0.406]
 IMAGENET_STD = [0.229, 0.224, 0.225]

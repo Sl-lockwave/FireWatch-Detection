@@ -1,11 +1,9 @@
 """
-Grad-CAM: localise the fire inside an image.
+Grad-CAM: explain the fire / no fire decision.
 
-The dataset only has image-level labels (fire / no fire), with no pixel
-masks, so we cannot train a true segmentation network. Grad-CAM shows
-which regions of the last convolutional layer drove the "fire"
-prediction. Thresholding that heatmap gives an approximate fire mask
-(weakly-supervised segmentation).
+The module's output is only fire / no fire. Grad-CAM is used for the
+report: it shows which regions of the image drove the "fire" prediction,
+to check that the model looks at sensible areas.
 
 Usage (builds a figure of examples from the test set, for the report):
     python -m src.gradcam --weights models/best_efficientnet_b0.pt --n 8
@@ -45,18 +43,6 @@ def compute_gradcam(model, model_name: str, input_tensor: torch.Tensor) -> np.nd
     return heatmap[0]
 
 
-def heatmap_to_mask(heatmap: np.ndarray, out_size: tuple[int, int],
-                    threshold: float = config.GRADCAM_MASK_THRESHOLD) -> np.ndarray:
-    """
-    Turn a heatmap into a binary fire mask.
-
-    out_size : (width, height) of the output mask
-    returns  : uint8 array (height, width), 1 = burning, 0 = not burning
-    """
-    resized = cv2.resize(heatmap, out_size, interpolation=cv2.INTER_LINEAR)
-    return (resized >= threshold).astype(np.uint8)
-
-
 def overlay_heatmap(image: Image.Image, heatmap: np.ndarray) -> np.ndarray:
     """Overlay the heatmap on the original RGB image. Returns a uint8 RGB array."""
     rgb = np.asarray(image.convert("RGB"), dtype=np.float32) / 255.0
@@ -65,7 +51,7 @@ def overlay_heatmap(image: Image.Image, heatmap: np.ndarray) -> np.ndarray:
 
 
 def make_examples_figure(weights: Path, n: int, out_path: Path) -> None:
-    """Pick n random test images (half fire, half no fire) and plot image / Grad-CAM / mask."""
+    """Pick n random test images (half fire, half no fire) and plot image / Grad-CAM."""
     model, ckpt = load_checkpoint(weights)
     name = ckpt["model_name"]
     transform = get_eval_transform(ckpt["img_size"])
@@ -75,21 +61,19 @@ def make_examples_figure(weights: Path, n: int, out_path: Path) -> None:
     random.seed(config.SEED)
     samples = random.sample(fire, n - n // 2) + random.sample(nofire, n // 2)
 
-    fig, axes = plt.subplots(n, 3, figsize=(9, 3 * n))
+    fig, axes = plt.subplots(n, 2, figsize=(6, 3 * n))
     for row, path in zip(np.atleast_2d(axes), samples):
         image = Image.open(path).convert("RGB")
         tensor = transform(image).unsqueeze(0).to(config.DEVICE)
         with torch.no_grad():
             prob = torch.sigmoid(model(tensor)).item()
         heatmap = compute_gradcam(model, name, tensor)
-        mask = heatmap_to_mask(heatmap, image.size)
+        predicted = config.CLASS_NAMES[int(prob >= config.FIRE_THRESHOLD)]
 
         row[0].imshow(image)
-        row[0].set_title(f"{path.parent.name}\nP(fire) = {prob:.2f}", fontsize=9)
+        row[0].set_title(f"true: {path.parent.name}\npredicted: {predicted} ({prob:.2f})", fontsize=9)
         row[1].imshow(overlay_heatmap(image, heatmap))
         row[1].set_title("Grad-CAM", fontsize=9)
-        row[2].imshow(mask, cmap="hot")
-        row[2].set_title("Fire mask", fontsize=9)
         for ax in row:
             ax.axis("off")
 

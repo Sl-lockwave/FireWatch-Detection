@@ -11,15 +11,11 @@ This document explains everything done for the CNN module: the data, the models,
 The CNN is the **first step** of the FireWatch-AI pipeline:
 
 ```
-Satellite image ──► [CNN] ──► P(fire) + fire mask ──► [LSTM] ──► predicted spread ──► [Decision Tree] ──► Alert level
+Satellite image ──► [CNN] ──► fire / no fire ──► [LSTM] ──► predicted spread ──► [Decision Tree] ──► Alert level
 ```
 
-For each satellite image, the module answers two questions:
-
-1. **Is there a fire?** → a probability `P(fire)` between 0 and 1 and a label (`wildfire` / `nowildfire`).
-2. **Where is it?** → a heatmap (Grad-CAM) and a binary **fire mask** of 32 × 32 cells, which is the starting state of the LSTM spread model.
-
-`P(fire)` is also one of the inputs of the Decision Tree that chooses the alert level.
+- **Input:** a satellite image.
+- **Output:** **fire** or **no fire** (`wildfire` / `nowildfire`), with the probability `P(fire)` between 0 and 1.
 
 ---
 
@@ -203,43 +199,37 @@ EfficientNet-B0 misses **35 % fewer fires** (62 vs 96) and raises **64 % fewer f
 
 ---
 
-## 6. Fire localisation with Grad-CAM
+## 6. Explaining the decisions with Grad-CAM
 
-### 6.1 Why Grad-CAM
+The output of the module is only **fire / no fire**. Grad-CAM is not an output: it is used to **explain** the decisions and check that the model looks at sensible areas of the image.
 
-The dataset only gives one label per image (fire / no fire), with **no pixel masks**, so a real segmentation network cannot be trained. Grad-CAM gives a localisation anyway (weakly-supervised segmentation):
+### 6.1 How it works
 
 1. Take the last convolutional layer of the network (`conv_head` for EfficientNet-B0).
 2. Compute the gradient of the "fire" output with respect to this layer.
-3. Weight each feature map by its average gradient and sum them → a heatmap of the regions that drove the "fire" decision.
-4. Normalise the heatmap to [0, 1] and threshold it at **0.5** → binary fire mask.
-5. Resize the mask to **32 × 32** for the LSTM grid.
-
-If the model predicts `nowildfire`, the mask is **empty**, so the LSTM never starts a fire that does not exist.
+3. Weight each feature map by its average gradient and sum them → a heatmap of the regions that drove the "fire" decision (red = strong contribution).
 
 ### 6.2 Examples
 
-Left: image and `P(fire)`. Middle: Grad-CAM heatmap (red = strong contribution to "fire"). Right: fire mask (white = burning).
+Left: image with its true label and the prediction. Right: Grad-CAM heatmap.
 
 ![Grad-CAM examples](results/gradcam_examples.png)
 
-On fire images, the heatmap covers the burned areas. On no-fire images (urban areas), `P(fire)` is 0.00, there is no heatmap and the mask is empty.
+On fire images, the heatmap covers the burned areas. On no-fire images (urban areas), `P(fire)` is 0.00 and the heatmap stays empty.
 
 ---
 
-## 7. Interface with the other modules
+## 7. Using the model
 
 The public function of the module is `detect_fire()` in `src/predict.py`:
 
 ```python
 from src.predict import detect_fire
 
-result = detect_fire("tile.jpg", grid_size=32)
+result = detect_fire("tile.jpg")
 
-result["fire_probability"]  # float in [0, 1]          → Decision Tree input
 result["label"]             # "wildfire" | "nowildfire"
-result["fire_mask"]         # np.ndarray (32, 32) uint8, 1 = burning cell → LSTM initial state
-result["heatmap"]           # np.ndarray (32, 32) float in [0, 1]
+result["fire_probability"]  # float in [0, 1]
 ```
 
 - The model is loaded once and kept in memory, so repeated calls are fast.
@@ -248,10 +238,17 @@ result["heatmap"]           # np.ndarray (32, 32) float in [0, 1]
 From the command line:
 
 ```bash
-python -m src.predict --image path/to/tile.jpg --gradcam --grid-size 32
+python -m src.predict --image path/to/tile.jpg
 ```
 
-This prints the result as JSON and saves the mask (`.npy`) and the heatmap overlay (`.png`) in `results/`.
+This prints the result as JSON, for example:
+
+```json
+{
+  "label": "wildfire",
+  "fire_probability": 1.0
+}
+```
 
 ---
 
@@ -265,9 +262,8 @@ This prints the result as JSON and saves the mask (`.npy`) and the heatmap overl
 | Training and evaluation of both models finished without error | ✅ (exit code 0) |
 | `detect_fire()` on 40 random `wildfire` test images | **40 / 40** detected |
 | `detect_fire()` on 40 random `nowildfire` test images | **39 / 40** correct |
-| Mask shape for the LSTM | always **(32, 32)**, type `uint8` |
-| Mask when no fire is predicted | always **empty** (0 burning cells) |
-| Mask size when a fire is predicted | 136 to 819 burning cells out of 1,024 (mean 403) |
+| Output of `detect_fire()` | only `label` and `fire_probability` |
+| Command line on one fire / one no-fire image | `wildfire` (1.00) / `nowildfire` (0.002) |
 | Grad-CAM figure checked visually | heatmaps on burned areas, none on urban images |
 
 ---
@@ -275,8 +271,7 @@ This prints the result as JSON and saves the mask (`.npy`) and the heatmap overl
 ## 9. Limitations
 
 - **What "wildfire" means in this dataset.** The `wildfire` images show areas where wildfires occurred (mostly forest), and most `nowildfire` images show cities and industrial areas. Part of what the model learns is therefore "forest vs. city" and not active flames or smoke. A dataset with active fires and more forest images in the `nowildfire` class would be a harder and more realistic test.
-- **Rough localisation.** The Grad-CAM mask is a coarse area (computed on a 4 × 4 feature map at 128 px, then upscaled), not a precise fire perimeter.
-- **Reduced resolution.** Images were resized from 350 to 128 px to train on CPU. A GPU and 224 px inputs would likely improve the results, especially the localisation.
+- **Reduced resolution.** Images were resized from 350 to 128 px to train on CPU. A GPU and 224 px inputs would likely improve the results.
 - **Fixed threshold.** The threshold 0.5 was not tuned. Lowering it would increase recall (fewer missed fires) at the cost of more false alarms.
 
 ---
@@ -311,7 +306,7 @@ cnn/
 │   ├── model.py             baseline CNN, EfficientNet-B0, save / load
 │   ├── train.py             training loop, early stopping, curves
 │   ├── evaluate.py          test metrics, confusion matrix, ROC curve
-│   ├── gradcam.py           Grad-CAM heatmaps and fire masks
+│   ├── gradcam.py           Grad-CAM heatmaps (explanation figure)
 │   └── predict.py           detect_fire(): API for the other modules
 ├── results/                 curves, metrics, figures, training log
 ├── models/                  trained weights (.pt, not on GitHub)
