@@ -55,7 +55,7 @@ def detect_fire(image_path: str | Path,
 
     return {
         "label": config.CLASS_NAMES[int(prob >= threshold)],
-        "fire_probability": round(prob, 4),
+        "fire_probability": round(prob, 4),   # e.g. 0.9807 = 98.07 %
     }
 
 

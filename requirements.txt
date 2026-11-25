@@ -25,3 +25,6 @@ seaborn>=0.13.0
 tqdm>=4.66.0
 kagglehub>=0.3.0          # dataset download (no API key needed)
 jupyter>=1.0.0            # notebooks
+
+# --- Interface ---
+streamlit>=1.40.0         # test interface (app/app.py)
