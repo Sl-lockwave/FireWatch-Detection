@@ -1,0 +1,2149 @@
+file_name,fire,split,fire_px,analyst,label,reason
+antelope_2021-08-02_r0c1.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-02_r0c2.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-02_r1c1.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-02_r1c2.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-02_r2c1.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-02_r2c2.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-07_r0c1.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-07_r0c2.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-07_r1c1.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-07_r1c2.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-07_r2c1.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-07_r2c2.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-12_r0c1.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-12_r0c2.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-12_r1c1.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-12_r1c2.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-12_r2c1.png,Antelope,train,224,,wildfire,>= 10 fire pixels
+antelope_2021-08-12_r2c2.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-15_r0c0.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-15_r0c1.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-15_r1c0.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-15_r1c1.png,Antelope,train,291,,wildfire,>= 10 fire pixels
+antelope_2021-08-15_r2c0.png,Antelope,train,23,,wildfire,>= 10 fire pixels
+antelope_2021-08-15_r2c1.png,Antelope,train,17,,wildfire,>= 10 fire pixels
+antelope_2021-08-20_r0c1.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-20_r0c2.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-20_r1c1.png,Antelope,train,10,,wildfire,>= 10 fire pixels
+antelope_2021-08-20_r1c2.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-20_r2c1.png,Antelope,train,67,,wildfire,>= 10 fire pixels
+antelope_2021-08-20_r2c2.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-25_r0c0.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-25_r0c1.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-25_r1c0.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-25_r1c1.png,Antelope,train,8,,removed,"removed: only 8 fire pixel(s), unreliable"
+antelope_2021-08-25_r2c0.png,Antelope,train,144,,wildfire,>= 10 fire pixels
+antelope_2021-08-25_r2c1.png,Antelope,train,241,,wildfire,>= 10 fire pixels
+antelope_2021-08-30_r0c0.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-30_r0c1.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-30_r1c0.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-30_r1c1.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-30_r2c0.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-08-30_r2c1.png,Antelope,train,5,,removed,"removed: only 5 fire pixel(s), unreliable"
+antelope_2021-09-01_r0c0.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-01_r0c1.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-01_r1c0.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-01_r1c1.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-01_r2c0.png,Antelope,train,8,,removed,"removed: only 8 fire pixel(s), unreliable"
+antelope_2021-09-01_r2c1.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-06_r0c1.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-06_r0c2.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-06_r1c1.png,Antelope,train,9,,removed,"removed: only 9 fire pixel(s), unreliable"
+antelope_2021-09-06_r1c2.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-06_r2c1.png,Antelope,train,1770,,wildfire,>= 10 fire pixels
+antelope_2021-09-06_r2c2.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-11_r0c0.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-11_r0c1.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-11_r1c0.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-11_r1c1.png,Antelope,train,68,,wildfire,>= 10 fire pixels
+antelope_2021-09-11_r2c0.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-11_r2c1.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-16_r0c0.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-16_r0c1.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-16_r1c0.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-16_r1c1.png,Antelope,train,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+antelope_2021-09-16_r2c0.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-16_r2c1.png,Antelope,train,3,,removed,"removed: only 3 fire pixel(s), unreliable"
+antelope_2021-09-19_r0c1.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-19_r0c2.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-19_r1c1.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-19_r1c2.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-19_r2c1.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-19_r2c2.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-24_r0c1.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-24_r0c2.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-24_r1c1.png,Antelope,train,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+antelope_2021-09-24_r1c2.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-24_r2c1.png,Antelope,train,7,,removed,"removed: only 7 fire pixel(s), unreliable"
+antelope_2021-09-24_r2c2.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-29_r0c0.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-29_r0c1.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-29_r1c0.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-29_r1c1.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-29_r2c0.png,Antelope,train,0,,nowildfire,no fire pixel
+antelope_2021-09-29_r2c1.png,Antelope,train,0,,nowildfire,no fire pixel
+bobcat_2020-09-10_r0c0.png,Bobcat,valid,0,,nowildfire,no fire pixel
+bobcat_2020-09-10_r0c1.png,Bobcat,valid,0,,nowildfire,no fire pixel
+bobcat_2020-09-10_r0c2.png,Bobcat,valid,0,,nowildfire,no fire pixel
+bobcat_2020-09-10_r1c0.png,Bobcat,valid,0,,nowildfire,no fire pixel
+bobcat_2020-09-10_r1c1.png,Bobcat,valid,287,,wildfire,>= 10 fire pixels
+bobcat_2020-09-10_r1c2.png,Bobcat,valid,834,,wildfire,>= 10 fire pixels
+bobcat_2020-09-15_r0c0.png,Bobcat,valid,0,,nowildfire,no fire pixel
+bobcat_2020-09-15_r0c1.png,Bobcat,valid,0,,nowildfire,no fire pixel
+bobcat_2020-09-15_r0c2.png,Bobcat,valid,0,,nowildfire,no fire pixel
+bobcat_2020-09-15_r1c0.png,Bobcat,valid,0,,nowildfire,no fire pixel
+bobcat_2020-09-15_r1c1.png,Bobcat,valid,2487,,wildfire,>= 10 fire pixels
+bobcat_2020-09-15_r1c2.png,Bobcat,valid,168,,wildfire,>= 10 fire pixels
+bobcat_2020-09-20_r0c0.png,Bobcat,valid,1286,,wildfire,>= 10 fire pixels
+bobcat_2020-09-20_r0c1.png,Bobcat,valid,669,,wildfire,>= 10 fire pixels
+bobcat_2020-09-20_r0c2.png,Bobcat,valid,394,,wildfire,>= 10 fire pixels
+bobcat_2020-09-20_r1c0.png,Bobcat,valid,18,,wildfire,>= 10 fire pixels
+bobcat_2020-09-20_r1c1.png,Bobcat,valid,1009,,wildfire,>= 10 fire pixels
+bobcat_2020-09-20_r1c2.png,Bobcat,valid,977,,wildfire,>= 10 fire pixels
+bobcat_2020-09-25_r0c0.png,Bobcat,valid,0,,nowildfire,no fire pixel
+bobcat_2020-09-25_r0c1.png,Bobcat,valid,0,,nowildfire,no fire pixel
+bobcat_2020-09-25_r0c2.png,Bobcat,valid,179,,wildfire,>= 10 fire pixels
+bobcat_2020-09-25_r1c0.png,Bobcat,valid,0,,nowildfire,no fire pixel
+bobcat_2020-09-25_r1c1.png,Bobcat,valid,96,,wildfire,>= 10 fire pixels
+bobcat_2020-09-25_r1c2.png,Bobcat,valid,0,,nowildfire,no fire pixel
+bobcat_2020-09-30_r1c0.png,Bobcat,valid,0,,nowildfire,no fire pixel
+bobcat_2020-09-30_r1c1.png,Bobcat,valid,0,,nowildfire,no fire pixel
+bobcat_2020-09-30_r1c2.png,Bobcat,valid,27,,wildfire,>= 10 fire pixels
+bobcat_2020-09-30_r2c0.png,Bobcat,valid,76,,wildfire,>= 10 fire pixels
+bobcat_2020-09-30_r2c1.png,Bobcat,valid,0,,nowildfire,no fire pixel
+bobcat_2020-09-30_r2c2.png,Bobcat,valid,0,,nowildfire,no fire pixel
+bobcat_2020-10-10_r0c0.png,Bobcat,valid,0,,nowildfire,no fire pixel
+bobcat_2020-10-10_r0c1.png,Bobcat,valid,0,,nowildfire,no fire pixel
+bobcat_2020-10-10_r0c2.png,Bobcat,valid,6,,removed,"removed: only 6 fire pixel(s), unreliable"
+bobcat_2020-10-10_r1c0.png,Bobcat,valid,0,,nowildfire,no fire pixel
+bobcat_2020-10-10_r1c1.png,Bobcat,valid,0,,nowildfire,no fire pixel
+bobcat_2020-10-10_r1c2.png,Bobcat,valid,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+bobcat_2020-10-15_r1c0.png,Bobcat,valid,0,,nowildfire,no fire pixel
+bobcat_2020-10-15_r1c1.png,Bobcat,valid,0,,nowildfire,no fire pixel
+bobcat_2020-10-15_r1c2.png,Bobcat,valid,16,,wildfire,>= 10 fire pixels
+bobcat_2020-10-15_r2c0.png,Bobcat,valid,0,,nowildfire,no fire pixel
+bobcat_2020-10-15_r2c1.png,Bobcat,valid,0,,nowildfire,no fire pixel
+bobcat_2020-10-15_r2c2.png,Bobcat,valid,0,,nowildfire,no fire pixel
+bobcat_2020-10-20_r0c0.png,Bobcat,valid,7,,removed,"removed: only 7 fire pixel(s), unreliable"
+bobcat_2020-10-20_r0c1.png,Bobcat,valid,19,,wildfire,>= 10 fire pixels
+bobcat_2020-10-20_r0c2.png,Bobcat,valid,0,,nowildfire,no fire pixel
+bobcat_2020-10-20_r1c0.png,Bobcat,valid,16,,wildfire,>= 10 fire pixels
+bobcat_2020-10-20_r1c1.png,Bobcat,valid,53,,wildfire,>= 10 fire pixels
+bobcat_2020-10-20_r1c2.png,Bobcat,valid,141,,wildfire,>= 10 fire pixels
+bug_2026-08-08_r0c0.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-08_r0c1.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-08_r0c2.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-08_r1c0.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-08_r1c1.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-08_r1c2.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-08_r2c0.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-08_r2c1.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-08_r2c2.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-10_r0c0.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-10_r0c1.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-10_r0c2.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-10_r1c0.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-10_r1c1.png,Bug,train,1216,,wildfire,>= 10 fire pixels
+bug_2026-08-10_r1c2.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-10_r2c0.png,Bug,train,1916,,wildfire,>= 10 fire pixels
+bug_2026-08-10_r2c1.png,Bug,train,38,,wildfire,>= 10 fire pixels
+bug_2026-08-10_r2c2.png,Bug,train,8,,removed,"removed: only 8 fire pixel(s), unreliable"
+bug_2026-08-11_r0c0.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-11_r0c1.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-11_r0c2.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-11_r1c0.png,Bug,train,1368,,wildfire,>= 10 fire pixels
+bug_2026-08-11_r1c1.png,Bug,train,1383,,wildfire,>= 10 fire pixels
+bug_2026-08-11_r1c2.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-11_r2c0.png,Bug,train,545,,wildfire,>= 10 fire pixels
+bug_2026-08-11_r2c1.png,Bug,train,370,,wildfire,>= 10 fire pixels
+bug_2026-08-11_r2c2.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-13_r0c0.png,Bug,train,16,,wildfire,>= 10 fire pixels
+bug_2026-08-13_r0c1.png,Bug,train,474,,wildfire,>= 10 fire pixels
+bug_2026-08-13_r0c2.png,Bug,train,15,,wildfire,>= 10 fire pixels
+bug_2026-08-13_r1c0.png,Bug,train,30,,wildfire,>= 10 fire pixels
+bug_2026-08-13_r1c1.png,Bug,train,534,,wildfire,>= 10 fire pixels
+bug_2026-08-13_r1c2.png,Bug,train,55,,wildfire,>= 10 fire pixels
+bug_2026-08-13_r2c0.png,Bug,train,3,,removed,"removed: only 3 fire pixel(s), unreliable"
+bug_2026-08-13_r2c1.png,Bug,train,13,,wildfire,>= 10 fire pixels
+bug_2026-08-13_r2c2.png,Bug,train,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+bug_2026-08-16_r0c0.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-16_r0c1.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-16_r0c2.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-16_r1c0.png,Bug,train,15,,wildfire,>= 10 fire pixels
+bug_2026-08-16_r1c1.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-16_r1c2.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-16_r2c0.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-16_r2c1.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-16_r2c2.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-18_r0c0.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-18_r0c1.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-18_r0c2.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-18_r1c0.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-18_r1c1.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-18_r1c2.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-18_r2c0.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-18_r2c1.png,Bug,train,6,,removed,"removed: only 6 fire pixel(s), unreliable"
+bug_2026-08-18_r2c2.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-21_r0c0.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-21_r0c1.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-21_r0c2.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-21_r1c0.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-21_r1c1.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-21_r1c2.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-21_r2c0.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-21_r2c1.png,Bug,train,0,,nowildfire,no fire pixel
+bug_2026-08-21_r2c2.png,Bug,train,0,,nowildfire,no fire pixel
+caldor_2021-08-17_r0c0.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-08-17_r0c1.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-08-17_r0c2.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-08-17_r1c0.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-08-17_r1c1.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-08-17_r1c2.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-08-17_r2c0.png,Caldor,train,15304,,wildfire,>= 10 fire pixels
+caldor_2021-08-17_r2c1.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-08-17_r2c2.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-08-22_r0c0.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-08-22_r0c1.png,Caldor,train,1517,,wildfire,>= 10 fire pixels
+caldor_2021-08-22_r0c2.png,Caldor,train,212,,wildfire,>= 10 fire pixels
+caldor_2021-08-22_r1c0.png,Caldor,train,1809,,wildfire,>= 10 fire pixels
+caldor_2021-08-22_r1c1.png,Caldor,train,5566,,wildfire,>= 10 fire pixels
+caldor_2021-08-22_r1c2.png,Caldor,train,985,,wildfire,>= 10 fire pixels
+caldor_2021-08-22_r2c0.png,Caldor,train,1746,,wildfire,>= 10 fire pixels
+caldor_2021-08-22_r2c1.png,Caldor,train,728,,wildfire,>= 10 fire pixels
+caldor_2021-08-22_r2c2.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-08-24_r1c0.png,Caldor,train,1254,,wildfire,>= 10 fire pixels
+caldor_2021-08-24_r1c1.png,Caldor,train,3384,,wildfire,>= 10 fire pixels
+caldor_2021-08-24_r1c2.png,Caldor,train,4488,,wildfire,>= 10 fire pixels
+caldor_2021-08-24_r2c0.png,Caldor,train,856,,wildfire,>= 10 fire pixels
+caldor_2021-08-24_r2c1.png,Caldor,train,1341,,wildfire,>= 10 fire pixels
+caldor_2021-08-24_r2c2.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-08-29_r1c0.png,Caldor,train,740,,wildfire,>= 10 fire pixels
+caldor_2021-08-29_r1c1.png,Caldor,train,496,,wildfire,>= 10 fire pixels
+caldor_2021-08-29_r1c2.png,Caldor,train,1802,,wildfire,>= 10 fire pixels
+caldor_2021-08-29_r2c0.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-08-29_r2c1.png,Caldor,train,10831,,wildfire,>= 10 fire pixels
+caldor_2021-08-29_r2c2.png,Caldor,train,6258,,wildfire,>= 10 fire pixels
+caldor_2021-09-03_r0c0.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-03_r0c1.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-03_r0c2.png,Caldor,train,57,,wildfire,>= 10 fire pixels
+caldor_2021-09-03_r1c0.png,Caldor,train,35,,wildfire,>= 10 fire pixels
+caldor_2021-09-03_r1c1.png,Caldor,train,9,,removed,"removed: only 9 fire pixel(s), unreliable"
+caldor_2021-09-03_r1c2.png,Caldor,train,341,,wildfire,>= 10 fire pixels
+caldor_2021-09-03_r2c0.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-03_r2c1.png,Caldor,train,16,,wildfire,>= 10 fire pixels
+caldor_2021-09-03_r2c2.png,Caldor,train,226,,wildfire,>= 10 fire pixels
+caldor_2021-09-06_r1c0.png,Caldor,train,6,,removed,"removed: only 6 fire pixel(s), unreliable"
+caldor_2021-09-06_r1c1.png,Caldor,train,33,,wildfire,>= 10 fire pixels
+caldor_2021-09-06_r1c2.png,Caldor,train,233,,wildfire,>= 10 fire pixels
+caldor_2021-09-06_r2c0.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-06_r2c1.png,Caldor,train,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+caldor_2021-09-06_r2c2.png,Caldor,train,130,,wildfire,>= 10 fire pixels
+caldor_2021-09-11_r0c0.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-11_r0c1.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-11_r0c2.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-11_r1c0.png,Caldor,train,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+caldor_2021-09-11_r1c1.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-11_r1c2.png,Caldor,train,11,,wildfire,>= 10 fire pixels
+caldor_2021-09-11_r2c0.png,Caldor,train,5,,removed,"removed: only 5 fire pixel(s), unreliable"
+caldor_2021-09-11_r2c1.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-11_r2c2.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-16_r0c0.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-16_r0c1.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-16_r0c2.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-16_r1c0.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-16_r1c1.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-16_r1c2.png,Caldor,train,16,,wildfire,>= 10 fire pixels
+caldor_2021-09-16_r2c0.png,Caldor,train,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+caldor_2021-09-16_r2c1.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-16_r2c2.png,Caldor,train,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+caldor_2021-09-21_r0c0.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-21_r0c1.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-21_r0c2.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-21_r1c0.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-21_r1c1.png,Caldor,train,3,,removed,"removed: only 3 fire pixel(s), unreliable"
+caldor_2021-09-21_r1c2.png,Caldor,train,278,,wildfire,>= 10 fire pixels
+caldor_2021-09-21_r2c0.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-21_r2c1.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-21_r2c2.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-23_r0c0.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-23_r0c1.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-23_r0c2.png,Caldor,train,36,,wildfire,>= 10 fire pixels
+caldor_2021-09-23_r1c1.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-23_r1c2.png,Caldor,train,52,,wildfire,>= 10 fire pixels
+caldor_2021-09-28_r0c0.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-28_r0c1.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-28_r0c2.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-28_r1c1.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-09-28_r1c2.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-10-03_r1c0.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-10-03_r1c1.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-10-03_r1c2.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-10-03_r2c0.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-10-03_r2c1.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-10-03_r2c2.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-10-06_r0c0.png,Caldor,train,13,,wildfire,>= 10 fire pixels
+caldor_2021-10-06_r0c1.png,Caldor,train,107,,wildfire,>= 10 fire pixels
+caldor_2021-10-06_r0c2.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-10-06_r1c1.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-10-06_r1c2.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-10-11_r0c0.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-10-11_r0c1.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-10-11_r0c2.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-10-11_r1c0.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-10-11_r1c1.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-10-11_r1c2.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-10-11_r2c0.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-10-11_r2c1.png,Caldor,train,0,,nowildfire,no fire pixel
+caldor_2021-10-11_r2c2.png,Caldor,train,0,,nowildfire,no fire pixel
+caldwell_2020-07-23_r0c0.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-07-23_r0c1.png,CALDWELL,test,9,,removed,"removed: only 9 fire pixel(s), unreliable"
+caldwell_2020-07-23_r0c2.png,CALDWELL,test,75,no fire,nowildfire,analyst label
+caldwell_2020-07-23_r1c0.png,CALDWELL,test,7,no fire,nowildfire,analyst label
+caldwell_2020-07-23_r1c1.png,CALDWELL,test,411,,wildfire,>= 10 fire pixels
+caldwell_2020-07-23_r1c2.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-07-23_r2c0.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-07-23_r2c1.png,CALDWELL,test,1268,fire,wildfire,analyst label
+caldwell_2020-07-23_r2c2.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-07-26_r0c0.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-07-26_r0c1.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-07-26_r0c2.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-07-26_r1c0.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-07-26_r1c1.png,CALDWELL,test,592,,wildfire,>= 10 fire pixels
+caldwell_2020-07-26_r1c2.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-07-26_r2c0.png,CALDWELL,test,606,fire,wildfire,analyst label
+caldwell_2020-07-26_r2c1.png,CALDWELL,test,1229,,wildfire,>= 10 fire pixels
+caldwell_2020-07-26_r2c2.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-07-28_r0c0.png,CALDWELL,test,648,fire,wildfire,analyst label
+caldwell_2020-07-28_r0c1.png,CALDWELL,test,358,,wildfire,>= 10 fire pixels
+caldwell_2020-07-28_r0c2.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-07-28_r1c0.png,CALDWELL,test,285,fire,wildfire,analyst label
+caldwell_2020-07-28_r1c1.png,CALDWELL,test,700,,wildfire,>= 10 fire pixels
+caldwell_2020-07-28_r1c2.png,CALDWELL,test,5,,removed,"removed: only 5 fire pixel(s), unreliable"
+caldwell_2020-07-28_r2c0.png,CALDWELL,test,8,no fire,nowildfire,analyst label
+caldwell_2020-07-28_r2c1.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-07-28_r2c2.png,CALDWELL,test,22,no fire,nowildfire,analyst label
+caldwell_2020-07-31_r0c0.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-07-31_r0c1.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-07-31_r0c2.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-07-31_r1c0.png,CALDWELL,test,23,no fire,nowildfire,analyst label
+caldwell_2020-07-31_r1c1.png,CALDWELL,test,644,fire,wildfire,analyst label
+caldwell_2020-07-31_r1c2.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-07-31_r2c0.png,CALDWELL,test,6,fire,wildfire,analyst label
+caldwell_2020-07-31_r2c1.png,CALDWELL,test,27,,wildfire,>= 10 fire pixels
+caldwell_2020-07-31_r2c2.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-05_r0c0.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-05_r0c1.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-05_r0c2.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-05_r1c0.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-05_r1c1.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-05_r1c2.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-05_r2c0.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-05_r2c1.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-05_r2c2.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-07_r0c0.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-07_r0c1.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-07_r0c2.png,CALDWELL,test,6,no fire,nowildfire,analyst label
+caldwell_2020-08-07_r1c0.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-07_r1c1.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-07_r1c2.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-07_r2c0.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-07_r2c1.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-07_r2c2.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-10_r0c0.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-10_r0c1.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-10_r0c2.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-10_r1c0.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-10_r1c1.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-10_r1c2.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-10_r2c0.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-10_r2c1.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-10_r2c2.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-12_r0c0.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-12_r0c1.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-12_r0c2.png,CALDWELL,test,7,no fire,nowildfire,analyst label
+caldwell_2020-08-12_r1c0.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-12_r1c1.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-12_r1c2.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-12_r2c0.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-12_r2c1.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-12_r2c2.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-15_r0c0.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-15_r0c1.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-15_r0c2.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-15_r1c0.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-15_r1c1.png,CALDWELL,test,3,no fire,nowildfire,analyst label
+caldwell_2020-08-15_r1c2.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-15_r2c0.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-15_r2c1.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-15_r2c2.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-20_r0c0.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-20_r0c1.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-20_r0c2.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-20_r1c0.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-20_r1c1.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-20_r1c2.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-20_r2c0.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-20_r2c1.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-20_r2c2.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-25_r0c0.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-25_r0c1.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-25_r0c2.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-25_r1c0.png,CALDWELL,test,2,no fire,nowildfire,analyst label
+caldwell_2020-08-25_r1c1.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-25_r1c2.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-25_r2c0.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-25_r2c1.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-25_r2c2.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-27_r0c0.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-27_r0c1.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-27_r0c2.png,CALDWELL,test,7,,removed,"removed: only 7 fire pixel(s), unreliable"
+caldwell_2020-08-27_r1c0.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-27_r1c1.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-27_r1c2.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-27_r2c0.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-27_r2c1.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-27_r2c2.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-30_r0c0.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-30_r0c1.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-30_r0c2.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-30_r1c0.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-30_r1c1.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-30_r1c2.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-08-30_r2c0.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-30_r2c1.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-08-30_r2c2.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-09-01_r0c0.png,CALDWELL,test,4,no fire,nowildfire,analyst label
+caldwell_2020-09-01_r0c1.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-09-01_r0c2.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-09-01_r1c0.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-09-01_r1c1.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-09-01_r1c2.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+caldwell_2020-09-01_r2c0.png,CALDWELL,test,0,,nowildfire,no fire pixel
+caldwell_2020-09-01_r2c1.png,CALDWELL,test,2,no fire,nowildfire,analyst label
+caldwell_2020-09-01_r2c2.png,CALDWELL,test,0,no fire,nowildfire,analyst label
+castle_2020-08-19_r0c0.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-08-19_r0c1.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-08-19_r0c2.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-08-19_r1c0.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-08-19_r1c1.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-08-19_r1c2.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-08-19_r2c0.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-08-19_r2c1.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-08-19_r2c2.png,Castle,valid,3,,removed,"removed: only 3 fire pixel(s), unreliable"
+castle_2020-08-24_r0c0.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-08-24_r0c1.png,Castle,valid,63,,wildfire,>= 10 fire pixels
+castle_2020-08-24_r0c2.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-08-24_r1c0.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-08-24_r1c1.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-08-24_r1c2.png,Castle,valid,12830,,wildfire,>= 10 fire pixels
+castle_2020-08-24_r2c0.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-08-24_r2c1.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-08-24_r2c2.png,Castle,valid,4118,,wildfire,>= 10 fire pixels
+castle_2020-08-29_r0c0.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-08-29_r0c1.png,Castle,valid,44,,wildfire,>= 10 fire pixels
+castle_2020-08-29_r0c2.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-08-29_r1c0.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-08-29_r1c1.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-08-29_r1c2.png,Castle,valid,701,,wildfire,>= 10 fire pixels
+castle_2020-08-29_r2c0.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-08-29_r2c1.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-08-29_r2c2.png,Castle,valid,3708,,wildfire,>= 10 fire pixels
+castle_2020-08-31_r0c0.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-08-31_r0c1.png,Castle,valid,44,,wildfire,>= 10 fire pixels
+castle_2020-08-31_r0c2.png,Castle,valid,69,,wildfire,>= 10 fire pixels
+castle_2020-08-31_r1c0.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-08-31_r1c1.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-08-31_r1c2.png,Castle,valid,1016,,wildfire,>= 10 fire pixels
+castle_2020-08-31_r2c0.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-08-31_r2c1.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-08-31_r2c2.png,Castle,valid,1752,,wildfire,>= 10 fire pixels
+castle_2020-09-05_r0c0.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-09-05_r0c1.png,Castle,valid,224,,wildfire,>= 10 fire pixels
+castle_2020-09-05_r0c2.png,Castle,valid,126,,wildfire,>= 10 fire pixels
+castle_2020-09-05_r1c0.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-09-05_r1c1.png,Castle,valid,2340,,wildfire,>= 10 fire pixels
+castle_2020-09-05_r1c2.png,Castle,valid,1496,,wildfire,>= 10 fire pixels
+castle_2020-09-05_r2c0.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-09-05_r2c1.png,Castle,valid,382,,wildfire,>= 10 fire pixels
+castle_2020-09-05_r2c2.png,Castle,valid,976,,wildfire,>= 10 fire pixels
+castle_2020-09-10_r0c0.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-09-10_r0c1.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-09-10_r0c2.png,Castle,valid,78,,wildfire,>= 10 fire pixels
+castle_2020-09-10_r1c0.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-09-10_r1c1.png,Castle,valid,505,,wildfire,>= 10 fire pixels
+castle_2020-09-10_r1c2.png,Castle,valid,25,,wildfire,>= 10 fire pixels
+castle_2020-09-10_r2c0.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-09-10_r2c1.png,Castle,valid,424,,wildfire,>= 10 fire pixels
+castle_2020-09-10_r2c2.png,Castle,valid,331,,wildfire,>= 10 fire pixels
+castle_2020-09-15_r0c0.png,Castle,valid,678,,wildfire,>= 10 fire pixels
+castle_2020-09-15_r0c1.png,Castle,valid,32,,wildfire,>= 10 fire pixels
+castle_2020-09-15_r0c2.png,Castle,valid,69,,wildfire,>= 10 fire pixels
+castle_2020-09-15_r1c0.png,Castle,valid,3990,,wildfire,>= 10 fire pixels
+castle_2020-09-15_r1c1.png,Castle,valid,436,,wildfire,>= 10 fire pixels
+castle_2020-09-15_r1c2.png,Castle,valid,41,,wildfire,>= 10 fire pixels
+castle_2020-09-15_r2c0.png,Castle,valid,65,,wildfire,>= 10 fire pixels
+castle_2020-09-15_r2c1.png,Castle,valid,5406,,wildfire,>= 10 fire pixels
+castle_2020-09-15_r2c2.png,Castle,valid,315,,wildfire,>= 10 fire pixels
+castle_2020-09-18_r0c0.png,Castle,valid,838,,wildfire,>= 10 fire pixels
+castle_2020-09-18_r0c1.png,Castle,valid,6,,removed,"removed: only 6 fire pixel(s), unreliable"
+castle_2020-09-18_r0c2.png,Castle,valid,61,,wildfire,>= 10 fire pixels
+castle_2020-09-18_r1c0.png,Castle,valid,325,,wildfire,>= 10 fire pixels
+castle_2020-09-18_r1c1.png,Castle,valid,437,,wildfire,>= 10 fire pixels
+castle_2020-09-18_r1c2.png,Castle,valid,34,,wildfire,>= 10 fire pixels
+castle_2020-09-18_r2c0.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-09-18_r2c1.png,Castle,valid,738,,wildfire,>= 10 fire pixels
+castle_2020-09-18_r2c2.png,Castle,valid,492,,wildfire,>= 10 fire pixels
+castle_2020-09-23_r0c0.png,Castle,valid,354,,wildfire,>= 10 fire pixels
+castle_2020-09-23_r0c1.png,Castle,valid,19,,wildfire,>= 10 fire pixels
+castle_2020-09-23_r0c2.png,Castle,valid,7,,removed,"removed: only 7 fire pixel(s), unreliable"
+castle_2020-09-23_r1c0.png,Castle,valid,163,,wildfire,>= 10 fire pixels
+castle_2020-09-23_r1c1.png,Castle,valid,227,,wildfire,>= 10 fire pixels
+castle_2020-09-23_r1c2.png,Castle,valid,43,,wildfire,>= 10 fire pixels
+castle_2020-09-23_r2c0.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-09-23_r2c1.png,Castle,valid,72,,wildfire,>= 10 fire pixels
+castle_2020-09-23_r2c2.png,Castle,valid,8,,removed,"removed: only 8 fire pixel(s), unreliable"
+castle_2020-09-28_r0c0.png,Castle,valid,1071,,wildfire,>= 10 fire pixels
+castle_2020-09-28_r0c1.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-09-28_r0c2.png,Castle,valid,13,,wildfire,>= 10 fire pixels
+castle_2020-09-28_r1c0.png,Castle,valid,89,,wildfire,>= 10 fire pixels
+castle_2020-09-28_r1c1.png,Castle,valid,23,,wildfire,>= 10 fire pixels
+castle_2020-09-28_r1c2.png,Castle,valid,15,,wildfire,>= 10 fire pixels
+castle_2020-09-28_r2c0.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-09-28_r2c1.png,Castle,valid,30,,wildfire,>= 10 fire pixels
+castle_2020-09-28_r2c2.png,Castle,valid,17,,wildfire,>= 10 fire pixels
+castle_2020-10-03_r0c0.png,Castle,valid,2496,,wildfire,>= 10 fire pixels
+castle_2020-10-03_r0c1.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-10-03_r0c2.png,Castle,valid,156,,wildfire,>= 10 fire pixels
+castle_2020-10-03_r1c0.png,Castle,valid,28,,wildfire,>= 10 fire pixels
+castle_2020-10-03_r1c1.png,Castle,valid,18,,wildfire,>= 10 fire pixels
+castle_2020-10-03_r1c2.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-10-03_r2c0.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-10-03_r2c1.png,Castle,valid,30,,wildfire,>= 10 fire pixels
+castle_2020-10-03_r2c2.png,Castle,valid,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+castle_2020-10-08_r0c0.png,Castle,valid,468,,wildfire,>= 10 fire pixels
+castle_2020-10-08_r0c1.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-10-08_r0c2.png,Castle,valid,261,,wildfire,>= 10 fire pixels
+castle_2020-10-08_r1c0.png,Castle,valid,6,,removed,"removed: only 6 fire pixel(s), unreliable"
+castle_2020-10-08_r1c1.png,Castle,valid,38,,wildfire,>= 10 fire pixels
+castle_2020-10-08_r1c2.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-10-08_r2c0.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-10-08_r2c1.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-10-08_r2c2.png,Castle,valid,44,,wildfire,>= 10 fire pixels
+castle_2020-10-13_r0c0.png,Castle,valid,421,,wildfire,>= 10 fire pixels
+castle_2020-10-13_r0c1.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-10-13_r0c2.png,Castle,valid,307,,wildfire,>= 10 fire pixels
+castle_2020-10-13_r1c0.png,Castle,valid,35,,wildfire,>= 10 fire pixels
+castle_2020-10-13_r1c1.png,Castle,valid,9,,removed,"removed: only 9 fire pixel(s), unreliable"
+castle_2020-10-13_r1c2.png,Castle,valid,7,,removed,"removed: only 7 fire pixel(s), unreliable"
+castle_2020-10-13_r2c0.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-10-13_r2c1.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-10-13_r2c2.png,Castle,valid,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+castle_2020-10-18_r0c0.png,Castle,valid,201,,wildfire,>= 10 fire pixels
+castle_2020-10-18_r0c1.png,Castle,valid,7,,removed,"removed: only 7 fire pixel(s), unreliable"
+castle_2020-10-18_r0c2.png,Castle,valid,276,,wildfire,>= 10 fire pixels
+castle_2020-10-18_r1c0.png,Castle,valid,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+castle_2020-10-18_r1c1.png,Castle,valid,10,,wildfire,>= 10 fire pixels
+castle_2020-10-18_r1c2.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-10-18_r2c0.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-10-18_r2c1.png,Castle,valid,0,,nowildfire,no fire pixel
+castle_2020-10-18_r2c2.png,Castle,valid,0,,nowildfire,no fire pixel
+creek_2020-09-08_r0c1.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-09-08_r0c2.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-09-08_r1c1.png,Creek,train,584,,wildfire,>= 10 fire pixels
+creek_2020-09-08_r1c2.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-09-08_r2c1.png,Creek,train,2642,,wildfire,>= 10 fire pixels
+creek_2020-09-08_r2c2.png,Creek,train,6,,removed,"removed: only 6 fire pixel(s), unreliable"
+creek_2020-09-13_r0c1.png,Creek,train,5451,,wildfire,>= 10 fire pixels
+creek_2020-09-13_r0c2.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-09-13_r1c1.png,Creek,train,816,,wildfire,>= 10 fire pixels
+creek_2020-09-13_r1c2.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-09-13_r2c1.png,Creek,train,2391,,wildfire,>= 10 fire pixels
+creek_2020-09-13_r2c2.png,Creek,train,204,,wildfire,>= 10 fire pixels
+creek_2020-09-18_r0c1.png,Creek,train,46,,wildfire,>= 10 fire pixels
+creek_2020-09-18_r0c2.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-09-18_r1c1.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-09-18_r1c2.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-09-18_r2c1.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-09-18_r2c2.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-09-23_r0c1.png,Creek,train,101,,wildfire,>= 10 fire pixels
+creek_2020-09-23_r0c2.png,Creek,train,154,,wildfire,>= 10 fire pixels
+creek_2020-09-23_r1c1.png,Creek,train,859,,wildfire,>= 10 fire pixels
+creek_2020-09-23_r1c2.png,Creek,train,680,,wildfire,>= 10 fire pixels
+creek_2020-09-23_r2c1.png,Creek,train,979,,wildfire,>= 10 fire pixels
+creek_2020-09-23_r2c2.png,Creek,train,92,,wildfire,>= 10 fire pixels
+creek_2020-09-28_r0c0.png,Creek,train,168,,wildfire,>= 10 fire pixels
+creek_2020-09-28_r0c1.png,Creek,train,230,,wildfire,>= 10 fire pixels
+creek_2020-09-28_r1c0.png,Creek,train,9,,removed,"removed: only 9 fire pixel(s), unreliable"
+creek_2020-09-28_r1c1.png,Creek,train,751,,wildfire,>= 10 fire pixels
+creek_2020-09-28_r2c0.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-09-28_r2c1.png,Creek,train,415,,wildfire,>= 10 fire pixels
+creek_2020-10-03_r0c1.png,Creek,train,46,,wildfire,>= 10 fire pixels
+creek_2020-10-03_r0c2.png,Creek,train,95,,wildfire,>= 10 fire pixels
+creek_2020-10-03_r1c1.png,Creek,train,601,,wildfire,>= 10 fire pixels
+creek_2020-10-03_r1c2.png,Creek,train,594,,wildfire,>= 10 fire pixels
+creek_2020-10-03_r2c1.png,Creek,train,142,,wildfire,>= 10 fire pixels
+creek_2020-10-03_r2c2.png,Creek,train,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+creek_2020-10-08_r0c1.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-10-08_r0c2.png,Creek,train,9,,removed,"removed: only 9 fire pixel(s), unreliable"
+creek_2020-10-08_r1c1.png,Creek,train,30,,wildfire,>= 10 fire pixels
+creek_2020-10-08_r1c2.png,Creek,train,5,,removed,"removed: only 5 fire pixel(s), unreliable"
+creek_2020-10-08_r2c1.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-10-08_r2c2.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-10-13_r0c0.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-10-13_r0c1.png,Creek,train,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+creek_2020-10-13_r1c0.png,Creek,train,41,,wildfire,>= 10 fire pixels
+creek_2020-10-13_r1c1.png,Creek,train,142,,wildfire,>= 10 fire pixels
+creek_2020-10-13_r2c0.png,Creek,train,18,,wildfire,>= 10 fire pixels
+creek_2020-10-13_r2c1.png,Creek,train,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+creek_2020-10-18_r0c0.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-10-18_r0c1.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-10-18_r1c0.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-10-18_r1c1.png,Creek,train,60,,wildfire,>= 10 fire pixels
+creek_2020-10-18_r2c0.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-10-18_r2c1.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-10-23_r0c0.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-10-23_r0c1.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-10-23_r1c0.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-10-23_r1c1.png,Creek,train,20,,wildfire,>= 10 fire pixels
+creek_2020-10-23_r2c0.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-10-23_r2c1.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-10-28_r0c1.png,Creek,train,14,,wildfire,>= 10 fire pixels
+creek_2020-10-28_r0c2.png,Creek,train,490,,wildfire,>= 10 fire pixels
+creek_2020-10-28_r1c1.png,Creek,train,43,,wildfire,>= 10 fire pixels
+creek_2020-10-28_r1c2.png,Creek,train,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+creek_2020-10-28_r2c1.png,Creek,train,23,,wildfire,>= 10 fire pixels
+creek_2020-10-28_r2c2.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-11-02_r0c1.png,Creek,train,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+creek_2020-11-02_r0c2.png,Creek,train,237,,wildfire,>= 10 fire pixels
+creek_2020-11-02_r1c1.png,Creek,train,44,,wildfire,>= 10 fire pixels
+creek_2020-11-02_r1c2.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-11-02_r2c1.png,Creek,train,0,,nowildfire,no fire pixel
+creek_2020-11-02_r2c2.png,Creek,train,0,,nowildfire,no fire pixel
+dixie_2021-07-18_r0c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-07-18_r0c1.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-07-18_r0c2.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-07-18_r1c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-07-18_r1c1.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-07-18_r1c2.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-07-18_r2c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-07-18_r2c1.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-07-18_r2c2.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-07-23_r0c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-07-23_r0c1.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-07-23_r0c2.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-07-23_r1c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-07-23_r1c1.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-07-23_r1c2.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-07-23_r2c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-07-23_r2c1.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-07-23_r2c2.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-07-28_r0c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-07-28_r0c1.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-07-28_r0c2.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-07-28_r1c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-07-28_r1c1.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-07-28_r1c2.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-07-28_r2c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-07-28_r2c1.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-07-28_r2c2.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-02_r0c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-02_r0c1.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-02_r0c2.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-02_r1c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-02_r1c1.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-02_r1c2.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-02_r2c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-02_r2c1.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-02_r2c2.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-07_r0c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-07_r0c1.png,Dixie,train,7,,removed,"removed: only 7 fire pixel(s), unreliable"
+dixie_2021-08-07_r0c2.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-07_r1c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-07_r1c1.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-07_r1c2.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-07_r2c0.png,Dixie,train,156,,wildfire,>= 10 fire pixels
+dixie_2021-08-07_r2c1.png,Dixie,train,799,,wildfire,>= 10 fire pixels
+dixie_2021-08-07_r2c2.png,Dixie,train,1609,,wildfire,>= 10 fire pixels
+dixie_2021-08-12_r0c0.png,Dixie,train,232,,wildfire,>= 10 fire pixels
+dixie_2021-08-12_r0c1.png,Dixie,train,8,,removed,"removed: only 8 fire pixel(s), unreliable"
+dixie_2021-08-12_r0c2.png,Dixie,train,13,,wildfire,>= 10 fire pixels
+dixie_2021-08-12_r1c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-12_r1c1.png,Dixie,train,567,,wildfire,>= 10 fire pixels
+dixie_2021-08-12_r1c2.png,Dixie,train,96,,wildfire,>= 10 fire pixels
+dixie_2021-08-12_r2c0.png,Dixie,train,647,,wildfire,>= 10 fire pixels
+dixie_2021-08-12_r2c1.png,Dixie,train,200,,wildfire,>= 10 fire pixels
+dixie_2021-08-12_r2c2.png,Dixie,train,1842,,wildfire,>= 10 fire pixels
+dixie_2021-08-17_r0c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-17_r0c1.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-17_r0c2.png,Dixie,train,28,,wildfire,>= 10 fire pixels
+dixie_2021-08-17_r1c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-17_r1c1.png,Dixie,train,7995,,wildfire,>= 10 fire pixels
+dixie_2021-08-17_r1c2.png,Dixie,train,416,,wildfire,>= 10 fire pixels
+dixie_2021-08-17_r2c0.png,Dixie,train,202,,wildfire,>= 10 fire pixels
+dixie_2021-08-17_r2c1.png,Dixie,train,196,,wildfire,>= 10 fire pixels
+dixie_2021-08-17_r2c2.png,Dixie,train,342,,wildfire,>= 10 fire pixels
+dixie_2021-08-22_r0c0.png,Dixie,train,5,,removed,"removed: only 5 fire pixel(s), unreliable"
+dixie_2021-08-22_r0c1.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-22_r0c2.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-22_r1c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-22_r1c1.png,Dixie,train,146,,wildfire,>= 10 fire pixels
+dixie_2021-08-22_r1c2.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-22_r2c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-22_r2c1.png,Dixie,train,11,,wildfire,>= 10 fire pixels
+dixie_2021-08-22_r2c2.png,Dixie,train,122,,wildfire,>= 10 fire pixels
+dixie_2021-08-27_r0c0.png,Dixie,train,8,,removed,"removed: only 8 fire pixel(s), unreliable"
+dixie_2021-08-27_r0c1.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-27_r0c2.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-27_r1c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-27_r1c1.png,Dixie,train,9,,removed,"removed: only 9 fire pixel(s), unreliable"
+dixie_2021-08-27_r1c2.png,Dixie,train,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+dixie_2021-08-27_r2c0.png,Dixie,train,8,,removed,"removed: only 8 fire pixel(s), unreliable"
+dixie_2021-08-27_r2c1.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-08-27_r2c2.png,Dixie,train,14,,wildfire,>= 10 fire pixels
+dixie_2021-09-01_r0c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-09-01_r0c1.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-09-01_r0c2.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-09-01_r1c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-09-01_r1c1.png,Dixie,train,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+dixie_2021-09-01_r1c2.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-09-01_r2c0.png,Dixie,train,3,,removed,"removed: only 3 fire pixel(s), unreliable"
+dixie_2021-09-01_r2c1.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-09-01_r2c2.png,Dixie,train,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+dixie_2021-09-06_r0c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-09-06_r0c1.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-09-06_r0c2.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-09-06_r1c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-09-06_r1c1.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-09-06_r1c2.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-09-06_r2c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-09-06_r2c1.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-09-06_r2c2.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-09-11_r0c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-09-11_r0c1.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-09-11_r0c2.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-09-11_r1c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-09-11_r1c1.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-09-11_r1c2.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-09-11_r2c0.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-09-11_r2c1.png,Dixie,train,0,,nowildfire,no fire pixel
+dixie_2021-09-11_r2c2.png,Dixie,train,0,,nowildfire,no fire pixel
+doe_2020-08-20_r0c0.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-08-20_r0c1.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-08-20_r1c0.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-08-20_r1c1.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-08-20_r2c0.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-08-20_r2c1.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-08-25_r0c0.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-08-25_r0c1.png,DOE,train,268,,wildfire,>= 10 fire pixels
+doe_2020-08-25_r1c0.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-08-25_r1c1.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-08-25_r2c0.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-08-25_r2c1.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-08-27_r0c1.png,DOE,train,266,,wildfire,>= 10 fire pixels
+doe_2020-08-27_r0c2.png,DOE,train,1074,,wildfire,>= 10 fire pixels
+doe_2020-08-27_r1c1.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-08-27_r1c2.png,DOE,train,318,,wildfire,>= 10 fire pixels
+doe_2020-08-27_r2c1.png,DOE,train,33,,wildfire,>= 10 fire pixels
+doe_2020-08-27_r2c2.png,DOE,train,140,,wildfire,>= 10 fire pixels
+doe_2020-09-01_r0c1.png,DOE,train,1894,,wildfire,>= 10 fire pixels
+doe_2020-09-01_r0c2.png,DOE,train,2693,,wildfire,>= 10 fire pixels
+doe_2020-09-01_r1c1.png,DOE,train,145,,wildfire,>= 10 fire pixels
+doe_2020-09-01_r1c2.png,DOE,train,146,,wildfire,>= 10 fire pixels
+doe_2020-09-01_r2c1.png,DOE,train,8,,removed,"removed: only 8 fire pixel(s), unreliable"
+doe_2020-09-01_r2c2.png,DOE,train,74,,wildfire,>= 10 fire pixels
+doe_2020-09-06_r0c1.png,DOE,train,1149,,wildfire,>= 10 fire pixels
+doe_2020-09-06_r0c2.png,DOE,train,309,,wildfire,>= 10 fire pixels
+doe_2020-09-06_r1c1.png,DOE,train,1131,,wildfire,>= 10 fire pixels
+doe_2020-09-06_r1c2.png,DOE,train,185,,wildfire,>= 10 fire pixels
+doe_2020-09-06_r2c1.png,DOE,train,1053,,wildfire,>= 10 fire pixels
+doe_2020-09-06_r2c2.png,DOE,train,1417,,wildfire,>= 10 fire pixels
+doe_2020-09-09_r0c1.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-09-09_r0c2.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-09-09_r1c1.png,DOE,train,21,,wildfire,>= 10 fire pixels
+doe_2020-09-09_r1c2.png,DOE,train,5,,removed,"removed: only 5 fire pixel(s), unreliable"
+doe_2020-09-09_r2c1.png,DOE,train,26,,wildfire,>= 10 fire pixels
+doe_2020-09-09_r2c2.png,DOE,train,38,,wildfire,>= 10 fire pixels
+doe_2020-09-14_r0c1.png,DOE,train,404,,wildfire,>= 10 fire pixels
+doe_2020-09-14_r0c2.png,DOE,train,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+doe_2020-09-14_r1c1.png,DOE,train,13,,wildfire,>= 10 fire pixels
+doe_2020-09-14_r1c2.png,DOE,train,5,,removed,"removed: only 5 fire pixel(s), unreliable"
+doe_2020-09-14_r2c1.png,DOE,train,26,,wildfire,>= 10 fire pixels
+doe_2020-09-14_r2c2.png,DOE,train,16,,wildfire,>= 10 fire pixels
+doe_2020-09-19_r0c1.png,DOE,train,9,,removed,"removed: only 9 fire pixel(s), unreliable"
+doe_2020-09-19_r0c2.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-09-19_r1c1.png,DOE,train,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+doe_2020-09-19_r1c2.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-09-19_r2c1.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-09-19_r2c2.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-09-24_r0c1.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-09-24_r0c2.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-09-24_r1c1.png,DOE,train,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+doe_2020-09-24_r1c2.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-09-24_r2c1.png,DOE,train,7,,removed,"removed: only 7 fire pixel(s), unreliable"
+doe_2020-09-24_r2c2.png,DOE,train,10,,wildfire,>= 10 fire pixels
+doe_2020-09-26_r0c1.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-09-26_r0c2.png,DOE,train,6,,removed,"removed: only 6 fire pixel(s), unreliable"
+doe_2020-09-26_r1c1.png,DOE,train,3,,removed,"removed: only 3 fire pixel(s), unreliable"
+doe_2020-09-26_r1c2.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-09-26_r2c1.png,DOE,train,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+doe_2020-09-26_r2c2.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-10-01_r0c1.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-10-01_r0c2.png,DOE,train,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+doe_2020-10-01_r1c1.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-10-01_r1c2.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-10-01_r2c1.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-10-01_r2c2.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-10-06_r0c1.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-10-06_r0c2.png,DOE,train,10,,wildfire,>= 10 fire pixels
+doe_2020-10-06_r1c1.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-10-06_r1c2.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-10-06_r2c1.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-10-06_r2c2.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-10-09_r0c1.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-10-09_r0c2.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-10-09_r1c1.png,DOE,train,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+doe_2020-10-09_r1c2.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-10-09_r2c1.png,DOE,train,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+doe_2020-10-09_r2c2.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-10-14_r0c1.png,DOE,train,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+doe_2020-10-14_r0c2.png,DOE,train,3,,removed,"removed: only 3 fire pixel(s), unreliable"
+doe_2020-10-14_r1c1.png,DOE,train,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+doe_2020-10-14_r1c2.png,DOE,train,0,,nowildfire,no fire pixel
+doe_2020-10-14_r2c1.png,DOE,train,3,,removed,"removed: only 3 fire pixel(s), unreliable"
+doe_2020-10-14_r2c2.png,DOE,train,0,,nowildfire,no fire pixel
+dolan_2020-08-19_r1c1.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-08-19_r1c2.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-08-19_r2c1.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-08-19_r2c2.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-08-24_r0c1.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-08-24_r0c2.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-08-24_r1c1.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-08-24_r1c2.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-08-29_r0c1.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-08-29_r0c2.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-08-29_r1c1.png,Dolan,train,620,,wildfire,>= 10 fire pixels
+dolan_2020-08-29_r1c2.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-09-01_r0c0.png,Dolan,train,506,,wildfire,>= 10 fire pixels
+dolan_2020-09-01_r0c1.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-09-01_r0c2.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-09-01_r1c0.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-09-01_r1c1.png,Dolan,train,371,,wildfire,>= 10 fire pixels
+dolan_2020-09-01_r1c2.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-09-06_r1c0.png,Dolan,train,25,,wildfire,>= 10 fire pixels
+dolan_2020-09-06_r1c1.png,Dolan,train,2060,,wildfire,>= 10 fire pixels
+dolan_2020-09-06_r1c2.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-09-06_r2c0.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-09-06_r2c1.png,Dolan,train,30,,wildfire,>= 10 fire pixels
+dolan_2020-09-06_r2c2.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-09-13_r0c1.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-09-13_r0c2.png,Dolan,train,108,,wildfire,>= 10 fire pixels
+dolan_2020-09-13_r1c1.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-09-13_r1c2.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-09-18_r0c1.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-09-18_r0c2.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-09-18_r1c1.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-09-18_r1c2.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-09-21_r0c0.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-09-21_r0c1.png,Dolan,train,11,,wildfire,>= 10 fire pixels
+dolan_2020-09-21_r0c2.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-09-21_r1c0.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-09-21_r1c1.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-09-21_r1c2.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-09-26_r1c0.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-09-26_r1c1.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-09-26_r1c2.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-09-26_r2c0.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-09-26_r2c1.png,Dolan,train,9,,removed,"removed: only 9 fire pixel(s), unreliable"
+dolan_2020-09-26_r2c2.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-10-01_r1c0.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-10-01_r1c1.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-10-01_r1c2.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-10-01_r2c0.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-10-01_r2c1.png,Dolan,train,5,,removed,"removed: only 5 fire pixel(s), unreliable"
+dolan_2020-10-01_r2c2.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-10-06_r0c0.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-10-06_r0c1.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-10-06_r0c2.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-10-06_r1c0.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-10-06_r1c1.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-10-06_r1c2.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-10-08_r1c1.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-10-08_r1c2.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-10-08_r2c1.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-10-08_r2c2.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-10-13_r0c1.png,Dolan,train,331,,wildfire,>= 10 fire pixels
+dolan_2020-10-13_r0c2.png,Dolan,train,29,,wildfire,>= 10 fire pixels
+dolan_2020-10-13_r1c1.png,Dolan,train,159,,wildfire,>= 10 fire pixels
+dolan_2020-10-13_r1c2.png,Dolan,train,854,,wildfire,>= 10 fire pixels
+dolan_2020-10-18_r0c1.png,Dolan,train,144,,wildfire,>= 10 fire pixels
+dolan_2020-10-18_r0c2.png,Dolan,train,0,,nowildfire,no fire pixel
+dolan_2020-10-18_r1c1.png,Dolan,train,66,,wildfire,>= 10 fire pixels
+dolan_2020-10-18_r1c2.png,Dolan,train,376,,wildfire,>= 10 fire pixels
+gifford_2025-08-03_r0c0.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-08-03_r0c1.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-08-03_r0c2.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-08-03_r1c0.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-08-03_r1c1.png,Gifford,train,3568,,wildfire,>= 10 fire pixels
+gifford_2025-08-03_r1c2.png,Gifford,train,2641,,wildfire,>= 10 fire pixels
+gifford_2025-08-08_r1c0.png,Gifford,train,5,,removed,"removed: only 5 fire pixel(s), unreliable"
+gifford_2025-08-08_r1c1.png,Gifford,train,31,,wildfire,>= 10 fire pixels
+gifford_2025-08-08_r1c2.png,Gifford,train,12,,wildfire,>= 10 fire pixels
+gifford_2025-08-08_r2c0.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-08-08_r2c1.png,Gifford,train,24,,wildfire,>= 10 fire pixels
+gifford_2025-08-08_r2c2.png,Gifford,train,181,,wildfire,>= 10 fire pixels
+gifford_2025-08-13_r0c0.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-08-13_r0c1.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-08-13_r0c2.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-08-13_r1c1.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-08-13_r1c2.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-08-15_r0c0.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-08-15_r0c1.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-08-15_r0c2.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-08-15_r1c1.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-08-15_r1c2.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-08-18_r0c0.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-08-18_r0c1.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-08-18_r0c2.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-08-18_r1c1.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-08-18_r1c2.png,Gifford,train,9,,removed,"removed: only 9 fire pixel(s), unreliable"
+gifford_2025-08-23_r1c0.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-08-23_r1c1.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-08-23_r1c2.png,Gifford,train,33,,wildfire,>= 10 fire pixels
+gifford_2025-08-23_r2c0.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-08-23_r2c1.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-08-23_r2c2.png,Gifford,train,128,,wildfire,>= 10 fire pixels
+gifford_2025-08-28_r0c0.png,Gifford,train,40,,wildfire,>= 10 fire pixels
+gifford_2025-08-28_r0c1.png,Gifford,train,10,,wildfire,>= 10 fire pixels
+gifford_2025-08-28_r0c2.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-08-28_r1c0.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-08-28_r1c1.png,Gifford,train,8,,removed,"removed: only 8 fire pixel(s), unreliable"
+gifford_2025-08-28_r1c2.png,Gifford,train,52,,wildfire,>= 10 fire pixels
+gifford_2025-09-04_r0c0.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-09-04_r0c1.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-09-04_r0c2.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-09-04_r1c1.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-09-04_r1c2.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-09-07_r0c0.png,Gifford,train,100,,wildfire,>= 10 fire pixels
+gifford_2025-09-07_r0c1.png,Gifford,train,38,,wildfire,>= 10 fire pixels
+gifford_2025-09-07_r0c2.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-09-07_r1c0.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-09-07_r1c1.png,Gifford,train,14,,wildfire,>= 10 fire pixels
+gifford_2025-09-07_r1c2.png,Gifford,train,107,,wildfire,>= 10 fire pixels
+gifford_2025-09-12_r0c0.png,Gifford,train,140,,wildfire,>= 10 fire pixels
+gifford_2025-09-12_r0c1.png,Gifford,train,194,,wildfire,>= 10 fire pixels
+gifford_2025-09-12_r0c2.png,Gifford,train,26,,wildfire,>= 10 fire pixels
+gifford_2025-09-12_r1c1.png,Gifford,train,44,,wildfire,>= 10 fire pixels
+gifford_2025-09-12_r1c2.png,Gifford,train,383,,wildfire,>= 10 fire pixels
+gifford_2025-09-17_r0c0.png,Gifford,train,270,,wildfire,>= 10 fire pixels
+gifford_2025-09-17_r0c1.png,Gifford,train,104,,wildfire,>= 10 fire pixels
+gifford_2025-09-17_r0c2.png,Gifford,train,590,,wildfire,>= 10 fire pixels
+gifford_2025-09-17_r1c1.png,Gifford,train,20,,wildfire,>= 10 fire pixels
+gifford_2025-09-17_r1c2.png,Gifford,train,727,,wildfire,>= 10 fire pixels
+gifford_2025-09-22_r0c0.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-09-22_r0c1.png,Gifford,train,21,,wildfire,>= 10 fire pixels
+gifford_2025-09-22_r0c2.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-09-22_r1c1.png,Gifford,train,15,,wildfire,>= 10 fire pixels
+gifford_2025-09-22_r1c2.png,Gifford,train,34,,wildfire,>= 10 fire pixels
+gifford_2025-09-24_r1c0.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-09-24_r1c1.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-09-24_r1c2.png,Gifford,train,30,,wildfire,>= 10 fire pixels
+gifford_2025-09-24_r2c0.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-09-24_r2c1.png,Gifford,train,8,,removed,"removed: only 8 fire pixel(s), unreliable"
+gifford_2025-09-24_r2c2.png,Gifford,train,0,,nowildfire,no fire pixel
+gifford_2025-09-27_r0c0.png,Gifford,train,457,,wildfire,>= 10 fire pixels
+gifford_2025-09-27_r0c1.png,Gifford,train,426,,wildfire,>= 10 fire pixels
+gifford_2025-09-27_r0c2.png,Gifford,train,20,,wildfire,>= 10 fire pixels
+gifford_2025-09-27_r1c1.png,Gifford,train,24,,wildfire,>= 10 fire pixels
+gifford_2025-09-27_r1c2.png,Gifford,train,269,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-07-31_r0c0.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-07-31_r0c1.png,Haypress (River Complex),train,19,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-07-31_r1c0.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-07-31_r1c1.png,Haypress (River Complex),train,36,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-07-31_r2c0.png,Haypress (River Complex),train,5,,removed,"removed: only 5 fire pixel(s), unreliable"
+haypress__river_complex_2021-07-31_r2c1.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-08-05_r0c1.png,Haypress (River Complex),train,184,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-08-05_r0c2.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-08-05_r1c1.png,Haypress (River Complex),train,197,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-08-05_r1c2.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-08-05_r2c1.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-08-05_r2c2.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-08-10_r0c1.png,Haypress (River Complex),train,632,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-08-10_r0c2.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-08-10_r1c1.png,Haypress (River Complex),train,2094,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-08-10_r1c2.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-08-10_r2c1.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-08-10_r2c2.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-08-15_r0c1.png,Haypress (River Complex),train,246,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-08-15_r0c2.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-08-15_r1c1.png,Haypress (River Complex),train,1276,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-08-15_r1c2.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-08-15_r2c1.png,Haypress (River Complex),train,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+haypress__river_complex_2021-08-15_r2c2.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-08-20_r0c1.png,Haypress (River Complex),train,301,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-08-20_r0c2.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-08-20_r1c1.png,Haypress (River Complex),train,62,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-08-20_r1c2.png,Haypress (River Complex),train,191,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-08-20_r2c1.png,Haypress (River Complex),train,191,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-08-20_r2c2.png,Haypress (River Complex),train,53,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-08-25_r0c0.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-08-25_r0c1.png,Haypress (River Complex),train,416,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-08-25_r1c0.png,Haypress (River Complex),train,95,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-08-25_r1c1.png,Haypress (River Complex),train,79,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-08-25_r2c0.png,Haypress (River Complex),train,873,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-08-25_r2c1.png,Haypress (River Complex),train,571,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-08-30_r0c1.png,Haypress (River Complex),train,354,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-08-30_r0c2.png,Haypress (River Complex),train,351,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-08-30_r1c1.png,Haypress (River Complex),train,125,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-08-30_r1c2.png,Haypress (River Complex),train,1816,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-08-30_r2c1.png,Haypress (River Complex),train,107,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-08-30_r2c2.png,Haypress (River Complex),train,776,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-09-04_r0c1.png,Haypress (River Complex),train,263,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-09-04_r0c2.png,Haypress (River Complex),train,1536,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-09-04_r1c1.png,Haypress (River Complex),train,118,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-09-04_r1c2.png,Haypress (River Complex),train,1155,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-09-04_r2c1.png,Haypress (River Complex),train,114,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-09-04_r2c2.png,Haypress (River Complex),train,555,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-09-09_r0c0.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-09-09_r0c1.png,Haypress (River Complex),train,469,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-09-09_r1c0.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-09-09_r1c1.png,Haypress (River Complex),train,43,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-09-09_r2c0.png,Haypress (River Complex),train,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+haypress__river_complex_2021-09-09_r2c1.png,Haypress (River Complex),train,542,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-09-14_r0c1.png,Haypress (River Complex),train,189,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-09-14_r0c2.png,Haypress (River Complex),train,214,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-09-14_r1c1.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-09-14_r1c2.png,Haypress (River Complex),train,270,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-09-14_r2c1.png,Haypress (River Complex),train,7,,removed,"removed: only 7 fire pixel(s), unreliable"
+haypress__river_complex_2021-09-14_r2c2.png,Haypress (River Complex),train,144,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-09-19_r0c0.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-09-19_r0c1.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-09-19_r1c0.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-09-19_r1c1.png,Haypress (River Complex),train,3,,removed,"removed: only 3 fire pixel(s), unreliable"
+haypress__river_complex_2021-09-19_r2c0.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-09-19_r2c1.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-09-24_r0c1.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-09-24_r0c2.png,Haypress (River Complex),train,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+haypress__river_complex_2021-09-24_r1c1.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-09-24_r1c2.png,Haypress (River Complex),train,14,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-09-24_r2c1.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-09-24_r2c2.png,Haypress (River Complex),train,128,,wildfire,>= 10 fire pixels
+haypress__river_complex_2021-09-29_r0c0.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-09-29_r0c1.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-09-29_r1c0.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-09-29_r1c1.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-09-29_r2c0.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+haypress__river_complex_2021-09-29_r2c1.png,Haypress (River Complex),train,0,,nowildfire,no fire pixel
+hopkins_2020-08-20_r0c0.png,Hopkins,test,0,,nowildfire,no fire pixel
+hopkins_2020-08-20_r0c1.png,Hopkins,test,0,no fire,nowildfire,analyst label
+hopkins_2020-08-20_r0c2.png,Hopkins,test,0,no fire,nowildfire,analyst label
+hopkins_2020-08-20_r1c0.png,Hopkins,test,0,no fire,nowildfire,analyst label
+hopkins_2020-08-20_r1c1.png,Hopkins,test,0,,nowildfire,no fire pixel
+hopkins_2020-08-20_r1c2.png,Hopkins,test,0,,nowildfire,no fire pixel
+hopkins_2020-08-20_r2c0.png,Hopkins,test,0,,nowildfire,no fire pixel
+hopkins_2020-08-20_r2c1.png,Hopkins,test,0,,nowildfire,no fire pixel
+hopkins_2020-08-20_r2c2.png,Hopkins,test,1273,fire,wildfire,analyst label
+hopkins_2020-08-25_r0c0.png,Hopkins,test,0,,nowildfire,no fire pixel
+hopkins_2020-08-25_r0c1.png,Hopkins,test,0,,nowildfire,no fire pixel
+hopkins_2020-08-25_r0c2.png,Hopkins,test,0,,nowildfire,no fire pixel
+hopkins_2020-08-25_r1c0.png,Hopkins,test,0,,nowildfire,no fire pixel
+hopkins_2020-08-25_r1c1.png,Hopkins,test,0,,nowildfire,no fire pixel
+hopkins_2020-08-25_r1c2.png,Hopkins,test,0,,nowildfire,no fire pixel
+hopkins_2020-08-25_r2c0.png,Hopkins,test,0,,nowildfire,no fire pixel
+hopkins_2020-08-25_r2c1.png,Hopkins,test,0,no fire,nowildfire,analyst label
+hopkins_2020-08-25_r2c2.png,Hopkins,test,419,,wildfire,>= 10 fire pixels
+hopkins_2020-08-30_r0c0.png,Hopkins,test,0,no fire,nowildfire,analyst label
+hopkins_2020-08-30_r0c1.png,Hopkins,test,0,,nowildfire,no fire pixel
+hopkins_2020-08-30_r0c2.png,Hopkins,test,0,,nowildfire,no fire pixel
+hopkins_2020-08-30_r1c0.png,Hopkins,test,0,,nowildfire,no fire pixel
+hopkins_2020-08-30_r1c1.png,Hopkins,test,0,no fire,nowildfire,analyst label
+hopkins_2020-08-30_r1c2.png,Hopkins,test,0,no fire,nowildfire,analyst label
+hopkins_2020-08-30_r2c0.png,Hopkins,test,0,,nowildfire,no fire pixel
+hopkins_2020-08-30_r2c1.png,Hopkins,test,0,,nowildfire,no fire pixel
+hopkins_2020-08-30_r2c2.png,Hopkins,test,474,fire,wildfire,analyst label
+hopkins_2020-09-04_r0c0.png,Hopkins,test,0,,nowildfire,no fire pixel
+hopkins_2020-09-04_r0c1.png,Hopkins,test,0,,nowildfire,no fire pixel
+hopkins_2020-09-04_r0c2.png,Hopkins,test,0,no fire,nowildfire,analyst label
+hopkins_2020-09-04_r1c0.png,Hopkins,test,0,no fire,nowildfire,analyst label
+hopkins_2020-09-04_r1c1.png,Hopkins,test,0,,nowildfire,no fire pixel
+hopkins_2020-09-04_r1c2.png,Hopkins,test,0,,nowildfire,no fire pixel
+hopkins_2020-09-04_r2c0.png,Hopkins,test,0,,nowildfire,no fire pixel
+hopkins_2020-09-04_r2c1.png,Hopkins,test,0,,nowildfire,no fire pixel
+hopkins_2020-09-04_r2c2.png,Hopkins,test,6698,fire,wildfire,analyst label
+hopkins_2020-09-14_r0c0.png,Hopkins,test,1832,,wildfire,>= 10 fire pixels
+hopkins_2020-09-14_r0c1.png,Hopkins,test,1293,fire,wildfire,analyst label
+hopkins_2020-09-14_r0c2.png,Hopkins,test,0,,nowildfire,no fire pixel
+hopkins_2020-09-14_r1c0.png,Hopkins,test,909,,wildfire,>= 10 fire pixels
+hopkins_2020-09-14_r1c1.png,Hopkins,test,872,,wildfire,>= 10 fire pixels
+hopkins_2020-09-14_r1c2.png,Hopkins,test,19,fire,wildfire,analyst label
+hopkins_2020-09-14_r2c0.png,Hopkins,test,3,,removed,"removed: only 3 fire pixel(s), unreliable"
+hopkins_2020-09-14_r2c1.png,Hopkins,test,110,no fire,nowildfire,analyst label
+hopkins_2020-09-14_r2c2.png,Hopkins,test,368,fire,wildfire,analyst label
+hopkins_2020-09-19_r0c0.png,Hopkins,test,432,,wildfire,>= 10 fire pixels
+hopkins_2020-09-19_r0c1.png,Hopkins,test,455,,wildfire,>= 10 fire pixels
+hopkins_2020-09-19_r0c2.png,Hopkins,test,0,no fire,nowildfire,analyst label
+hopkins_2020-09-19_r1c0.png,Hopkins,test,74,,wildfire,>= 10 fire pixels
+hopkins_2020-09-19_r1c1.png,Hopkins,test,42,,wildfire,>= 10 fire pixels
+hopkins_2020-09-19_r1c2.png,Hopkins,test,0,,nowildfire,no fire pixel
+hopkins_2020-09-19_r2c0.png,Hopkins,test,3,,removed,"removed: only 3 fire pixel(s), unreliable"
+hopkins_2020-09-19_r2c1.png,Hopkins,test,10,,wildfire,>= 10 fire pixels
+hopkins_2020-09-19_r2c2.png,Hopkins,test,174,,wildfire,>= 10 fire pixels
+hopkins_2020-09-24_r0c0.png,Hopkins,test,242,,wildfire,>= 10 fire pixels
+hopkins_2020-09-24_r0c1.png,Hopkins,test,716,,wildfire,>= 10 fire pixels
+hopkins_2020-09-24_r0c2.png,Hopkins,test,0,,nowildfire,no fire pixel
+hopkins_2020-09-24_r1c0.png,Hopkins,test,0,,nowildfire,no fire pixel
+hopkins_2020-09-24_r1c1.png,Hopkins,test,53,,wildfire,>= 10 fire pixels
+hopkins_2020-09-24_r1c2.png,Hopkins,test,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+hopkins_2020-09-24_r2c0.png,Hopkins,test,50,,wildfire,>= 10 fire pixels
+hopkins_2020-09-24_r2c1.png,Hopkins,test,6,,removed,"removed: only 6 fire pixel(s), unreliable"
+hopkins_2020-09-24_r2c2.png,Hopkins,test,26,,wildfire,>= 10 fire pixels
+hopkins_2020-09-29_r0c0.png,Hopkins,test,1482,,wildfire,>= 10 fire pixels
+hopkins_2020-09-29_r0c1.png,Hopkins,test,145,fire,wildfire,analyst label
+hopkins_2020-09-29_r0c2.png,Hopkins,test,140,,wildfire,>= 10 fire pixels
+hopkins_2020-09-29_r1c0.png,Hopkins,test,819,fire,wildfire,analyst label
+hopkins_2020-09-29_r1c1.png,Hopkins,test,113,,wildfire,>= 10 fire pixels
+hopkins_2020-09-29_r1c2.png,Hopkins,test,72,,wildfire,>= 10 fire pixels
+hopkins_2020-09-29_r2c0.png,Hopkins,test,7,fire,wildfire,analyst label
+hopkins_2020-09-29_r2c1.png,Hopkins,test,4,no fire,nowildfire,analyst label
+hopkins_2020-09-29_r2c2.png,Hopkins,test,262,fire,wildfire,analyst label
+kelly_2023-08-15_r0c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-08-15_r0c1.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-08-15_r0c2.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-08-15_r1c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-08-15_r1c1.png,Kelly,train,176,,wildfire,>= 10 fire pixels
+kelly_2023-08-15_r1c2.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-08-15_r2c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-08-15_r2c1.png,Kelly,train,26,,wildfire,>= 10 fire pixels
+kelly_2023-08-15_r2c2.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-08-23_r0c0.png,Kelly,train,12,,wildfire,>= 10 fire pixels
+kelly_2023-08-23_r0c1.png,Kelly,train,924,,wildfire,>= 10 fire pixels
+kelly_2023-08-23_r0c2.png,Kelly,train,281,,wildfire,>= 10 fire pixels
+kelly_2023-08-23_r1c0.png,Kelly,train,439,,wildfire,>= 10 fire pixels
+kelly_2023-08-23_r1c1.png,Kelly,train,848,,wildfire,>= 10 fire pixels
+kelly_2023-08-23_r1c2.png,Kelly,train,131,,wildfire,>= 10 fire pixels
+kelly_2023-08-23_r2c0.png,Kelly,train,245,,wildfire,>= 10 fire pixels
+kelly_2023-08-23_r2c1.png,Kelly,train,863,,wildfire,>= 10 fire pixels
+kelly_2023-08-23_r2c2.png,Kelly,train,24,,wildfire,>= 10 fire pixels
+kelly_2023-08-25_r0c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-08-25_r0c1.png,Kelly,train,199,,wildfire,>= 10 fire pixels
+kelly_2023-08-25_r0c2.png,Kelly,train,44,,wildfire,>= 10 fire pixels
+kelly_2023-08-25_r1c0.png,Kelly,train,46,,wildfire,>= 10 fire pixels
+kelly_2023-08-25_r1c1.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-08-25_r1c2.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-08-25_r2c0.png,Kelly,train,30,,wildfire,>= 10 fire pixels
+kelly_2023-08-25_r2c1.png,Kelly,train,6,,removed,"removed: only 6 fire pixel(s), unreliable"
+kelly_2023-08-25_r2c2.png,Kelly,train,33,,wildfire,>= 10 fire pixels
+kelly_2023-08-30_r0c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-08-30_r0c1.png,Kelly,train,853,,wildfire,>= 10 fire pixels
+kelly_2023-08-30_r0c2.png,Kelly,train,373,,wildfire,>= 10 fire pixels
+kelly_2023-08-30_r1c0.png,Kelly,train,772,,wildfire,>= 10 fire pixels
+kelly_2023-08-30_r1c1.png,Kelly,train,751,,wildfire,>= 10 fire pixels
+kelly_2023-08-30_r1c2.png,Kelly,train,43,,wildfire,>= 10 fire pixels
+kelly_2023-08-30_r2c0.png,Kelly,train,608,,wildfire,>= 10 fire pixels
+kelly_2023-08-30_r2c1.png,Kelly,train,1981,,wildfire,>= 10 fire pixels
+kelly_2023-08-30_r2c2.png,Kelly,train,282,,wildfire,>= 10 fire pixels
+kelly_2023-09-02_r0c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-02_r0c1.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-02_r0c2.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-02_r1c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-02_r1c1.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-02_r1c2.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-02_r2c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-02_r2c1.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-02_r2c2.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-07_r0c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-07_r0c1.png,Kelly,train,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+kelly_2023-09-07_r0c2.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-07_r1c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-07_r1c1.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-07_r1c2.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-07_r2c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-07_r2c1.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-07_r2c2.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-09_r0c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-09_r0c1.png,Kelly,train,94,,wildfire,>= 10 fire pixels
+kelly_2023-09-09_r0c2.png,Kelly,train,39,,wildfire,>= 10 fire pixels
+kelly_2023-09-09_r1c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-09_r1c1.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-09_r1c2.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-09_r2c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-09_r2c1.png,Kelly,train,18,,wildfire,>= 10 fire pixels
+kelly_2023-09-09_r2c2.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-14_r0c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-14_r0c1.png,Kelly,train,336,,wildfire,>= 10 fire pixels
+kelly_2023-09-14_r0c2.png,Kelly,train,51,,wildfire,>= 10 fire pixels
+kelly_2023-09-14_r1c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-14_r1c1.png,Kelly,train,8,,removed,"removed: only 8 fire pixel(s), unreliable"
+kelly_2023-09-14_r1c2.png,Kelly,train,23,,wildfire,>= 10 fire pixels
+kelly_2023-09-14_r2c0.png,Kelly,train,13,,wildfire,>= 10 fire pixels
+kelly_2023-09-14_r2c1.png,Kelly,train,47,,wildfire,>= 10 fire pixels
+kelly_2023-09-14_r2c2.png,Kelly,train,122,,wildfire,>= 10 fire pixels
+kelly_2023-09-17_r0c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-17_r0c1.png,Kelly,train,76,,wildfire,>= 10 fire pixels
+kelly_2023-09-17_r0c2.png,Kelly,train,88,,wildfire,>= 10 fire pixels
+kelly_2023-09-17_r1c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-17_r1c1.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-17_r1c2.png,Kelly,train,15,,wildfire,>= 10 fire pixels
+kelly_2023-09-17_r2c0.png,Kelly,train,83,,wildfire,>= 10 fire pixels
+kelly_2023-09-17_r2c1.png,Kelly,train,122,,wildfire,>= 10 fire pixels
+kelly_2023-09-17_r2c2.png,Kelly,train,38,,wildfire,>= 10 fire pixels
+kelly_2023-09-22_r0c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-22_r0c1.png,Kelly,train,5,,removed,"removed: only 5 fire pixel(s), unreliable"
+kelly_2023-09-22_r0c2.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-22_r1c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-22_r1c1.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-22_r1c2.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-22_r2c0.png,Kelly,train,36,,wildfire,>= 10 fire pixels
+kelly_2023-09-22_r2c1.png,Kelly,train,53,,wildfire,>= 10 fire pixels
+kelly_2023-09-22_r2c2.png,Kelly,train,215,,wildfire,>= 10 fire pixels
+kelly_2023-09-27_r0c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-27_r0c1.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-27_r0c2.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-27_r1c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-27_r1c1.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-27_r1c2.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-27_r2c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-27_r2c1.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-09-27_r2c2.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-10-04_r0c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-10-04_r0c1.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-10-04_r0c2.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-10-04_r1c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-10-04_r1c1.png,Kelly,train,3,,removed,"removed: only 3 fire pixel(s), unreliable"
+kelly_2023-10-04_r1c2.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-10-04_r2c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-10-04_r2c1.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-10-04_r2c2.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-10-07_r0c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-10-07_r0c1.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-10-07_r0c2.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-10-07_r1c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-10-07_r1c1.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-10-07_r1c2.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-10-07_r2c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-10-07_r2c1.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-10-07_r2c2.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-10-14_r0c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-10-14_r0c1.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-10-14_r0c2.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-10-14_r1c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-10-14_r1c1.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-10-14_r1c2.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-10-14_r2c0.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-10-14_r2c1.png,Kelly,train,0,,nowildfire,no fire pixel
+kelly_2023-10-14_r2c2.png,Kelly,train,0,,nowildfire,no fire pixel
+madre_2025-07-04_r0c0.png,Madre,train,8069,,wildfire,>= 10 fire pixels
+madre_2025-07-04_r0c1.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-04_r0c2.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-04_r1c0.png,Madre,train,584,,wildfire,>= 10 fire pixels
+madre_2025-07-04_r1c1.png,Madre,train,91,,wildfire,>= 10 fire pixels
+madre_2025-07-04_r1c2.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-06_r0c0.png,Madre,train,5,,removed,"removed: only 5 fire pixel(s), unreliable"
+madre_2025-07-06_r0c1.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-06_r0c2.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-06_r1c0.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-06_r1c1.png,Madre,train,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+madre_2025-07-06_r1c2.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-09_r0c0.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-09_r0c1.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-09_r0c2.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-09_r1c0.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-09_r1c1.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-09_r1c2.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-14_r0c0.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-14_r0c1.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-14_r0c2.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-14_r1c0.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-14_r1c1.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-14_r1c2.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-19_r0c0.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-19_r0c1.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-19_r0c2.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-19_r1c0.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-19_r1c1.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-19_r1c2.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-26_r0c0.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-26_r0c1.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-26_r0c2.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-26_r1c0.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-26_r1c1.png,Madre,train,0,,nowildfire,no fire pixel
+madre_2025-07-26_r1c2.png,Madre,train,0,,nowildfire,no fire pixel
+mccash_2021-08-05_r0c0.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-08-05_r0c1.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-08-05_r0c2.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-08-05_r1c0.png,McCash,valid,15,,wildfire,>= 10 fire pixels
+mccash_2021-08-05_r1c1.png,McCash,valid,283,,wildfire,>= 10 fire pixels
+mccash_2021-08-05_r1c2.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-08-10_r0c0.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-08-10_r0c1.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-08-10_r0c2.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-08-10_r1c0.png,McCash,valid,248,,wildfire,>= 10 fire pixels
+mccash_2021-08-10_r1c1.png,McCash,valid,53,,wildfire,>= 10 fire pixels
+mccash_2021-08-10_r1c2.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-08-15_r0c0.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-08-15_r0c1.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-08-15_r0c2.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-08-15_r1c0.png,McCash,valid,183,,wildfire,>= 10 fire pixels
+mccash_2021-08-15_r1c1.png,McCash,valid,58,,wildfire,>= 10 fire pixels
+mccash_2021-08-15_r1c2.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-08-20_r0c0.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-08-20_r0c1.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-08-20_r0c2.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-08-20_r1c0.png,McCash,valid,1105,,wildfire,>= 10 fire pixels
+mccash_2021-08-20_r1c1.png,McCash,valid,2289,,wildfire,>= 10 fire pixels
+mccash_2021-08-20_r1c2.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-08-25_r0c0.png,McCash,valid,83,,wildfire,>= 10 fire pixels
+mccash_2021-08-25_r0c1.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-08-25_r0c2.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-08-25_r1c0.png,McCash,valid,785,,wildfire,>= 10 fire pixels
+mccash_2021-08-25_r1c1.png,McCash,valid,1749,,wildfire,>= 10 fire pixels
+mccash_2021-08-25_r1c2.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-08-30_r0c0.png,McCash,valid,609,,wildfire,>= 10 fire pixels
+mccash_2021-08-30_r0c1.png,McCash,valid,1392,,wildfire,>= 10 fire pixels
+mccash_2021-08-30_r0c2.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-08-30_r1c0.png,McCash,valid,118,,wildfire,>= 10 fire pixels
+mccash_2021-08-30_r1c1.png,McCash,valid,1199,,wildfire,>= 10 fire pixels
+mccash_2021-08-30_r1c2.png,McCash,valid,20,,wildfire,>= 10 fire pixels
+mccash_2021-09-04_r0c0.png,McCash,valid,74,,wildfire,>= 10 fire pixels
+mccash_2021-09-04_r0c1.png,McCash,valid,272,,wildfire,>= 10 fire pixels
+mccash_2021-09-04_r0c2.png,McCash,valid,182,,wildfire,>= 10 fire pixels
+mccash_2021-09-04_r1c0.png,McCash,valid,21,,wildfire,>= 10 fire pixels
+mccash_2021-09-04_r1c1.png,McCash,valid,296,,wildfire,>= 10 fire pixels
+mccash_2021-09-04_r1c2.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-09-09_r0c0.png,McCash,valid,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+mccash_2021-09-09_r0c1.png,McCash,valid,820,,wildfire,>= 10 fire pixels
+mccash_2021-09-09_r0c2.png,McCash,valid,268,,wildfire,>= 10 fire pixels
+mccash_2021-09-09_r1c0.png,McCash,valid,19,,wildfire,>= 10 fire pixels
+mccash_2021-09-09_r1c1.png,McCash,valid,444,,wildfire,>= 10 fire pixels
+mccash_2021-09-09_r1c2.png,McCash,valid,5,,removed,"removed: only 5 fire pixel(s), unreliable"
+mccash_2021-09-14_r0c0.png,McCash,valid,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+mccash_2021-09-14_r0c1.png,McCash,valid,457,,wildfire,>= 10 fire pixels
+mccash_2021-09-14_r0c2.png,McCash,valid,339,,wildfire,>= 10 fire pixels
+mccash_2021-09-14_r1c0.png,McCash,valid,5,,removed,"removed: only 5 fire pixel(s), unreliable"
+mccash_2021-09-14_r1c1.png,McCash,valid,268,,wildfire,>= 10 fire pixels
+mccash_2021-09-14_r1c2.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-09-19_r0c0.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-09-19_r0c1.png,McCash,valid,8,,removed,"removed: only 8 fire pixel(s), unreliable"
+mccash_2021-09-19_r0c2.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-09-19_r1c0.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-09-19_r1c1.png,McCash,valid,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+mccash_2021-09-19_r1c2.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-09-24_r0c0.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-09-24_r0c1.png,McCash,valid,148,,wildfire,>= 10 fire pixels
+mccash_2021-09-24_r0c2.png,McCash,valid,220,,wildfire,>= 10 fire pixels
+mccash_2021-09-24_r1c0.png,McCash,valid,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+mccash_2021-09-24_r1c1.png,McCash,valid,5,,removed,"removed: only 5 fire pixel(s), unreliable"
+mccash_2021-09-24_r1c2.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-09-29_r0c0.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-09-29_r0c1.png,McCash,valid,14,,wildfire,>= 10 fire pixels
+mccash_2021-09-29_r0c2.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-09-29_r1c0.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-09-29_r1c1.png,McCash,valid,0,,nowildfire,no fire pixel
+mccash_2021-09-29_r1c2.png,McCash,valid,0,,nowildfire,no fire pixel
+mcfarland_2021-07-31_r0c1.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-07-31_r0c2.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-07-31_r1c1.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-07-31_r1c2.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-07-31_r2c1.png,MCFARLAND,train,41,,wildfire,>= 10 fire pixels
+mcfarland_2021-07-31_r2c2.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-08-05_r0c1.png,MCFARLAND,train,469,,wildfire,>= 10 fire pixels
+mcfarland_2021-08-05_r0c2.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-08-05_r1c1.png,MCFARLAND,train,152,,wildfire,>= 10 fire pixels
+mcfarland_2021-08-05_r1c2.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-08-05_r2c1.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-08-05_r2c2.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-08-10_r0c1.png,MCFARLAND,train,7,,removed,"removed: only 7 fire pixel(s), unreliable"
+mcfarland_2021-08-10_r0c2.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-08-10_r1c1.png,MCFARLAND,train,714,,wildfire,>= 10 fire pixels
+mcfarland_2021-08-10_r1c2.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-08-10_r2c1.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-08-10_r2c2.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-08-15_r0c0.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-08-15_r0c1.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-08-15_r1c0.png,MCFARLAND,train,36,,wildfire,>= 10 fire pixels
+mcfarland_2021-08-15_r1c1.png,MCFARLAND,train,2281,,wildfire,>= 10 fire pixels
+mcfarland_2021-08-15_r2c0.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-08-15_r2c1.png,MCFARLAND,train,783,,wildfire,>= 10 fire pixels
+mcfarland_2021-08-20_r0c1.png,MCFARLAND,train,473,,wildfire,>= 10 fire pixels
+mcfarland_2021-08-20_r0c2.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-08-20_r1c1.png,MCFARLAND,train,48,,wildfire,>= 10 fire pixels
+mcfarland_2021-08-20_r1c2.png,MCFARLAND,train,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+mcfarland_2021-08-20_r2c1.png,MCFARLAND,train,11,,wildfire,>= 10 fire pixels
+mcfarland_2021-08-20_r2c2.png,MCFARLAND,train,122,,wildfire,>= 10 fire pixels
+mcfarland_2021-08-25_r0c1.png,MCFARLAND,train,210,,wildfire,>= 10 fire pixels
+mcfarland_2021-08-25_r0c2.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-08-25_r1c1.png,MCFARLAND,train,468,,wildfire,>= 10 fire pixels
+mcfarland_2021-08-25_r1c2.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-08-25_r2c1.png,MCFARLAND,train,9,,removed,"removed: only 9 fire pixel(s), unreliable"
+mcfarland_2021-08-25_r2c2.png,MCFARLAND,train,6,,removed,"removed: only 6 fire pixel(s), unreliable"
+mcfarland_2021-08-30_r0c1.png,MCFARLAND,train,6,,removed,"removed: only 6 fire pixel(s), unreliable"
+mcfarland_2021-08-30_r0c2.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-08-30_r1c1.png,MCFARLAND,train,5,,removed,"removed: only 5 fire pixel(s), unreliable"
+mcfarland_2021-08-30_r1c2.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-08-30_r2c1.png,MCFARLAND,train,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+mcfarland_2021-08-30_r2c2.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-09-04_r0c1.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-09-04_r0c2.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-09-04_r1c1.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-09-04_r1c2.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-09-04_r2c1.png,MCFARLAND,train,5,,removed,"removed: only 5 fire pixel(s), unreliable"
+mcfarland_2021-09-04_r2c2.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-09-09_r0c0.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-09-09_r0c1.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-09-09_r1c0.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-09-09_r1c1.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-09-09_r2c0.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-09-09_r2c1.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-09-14_r0c1.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-09-14_r0c2.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-09-14_r1c1.png,MCFARLAND,train,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+mcfarland_2021-09-14_r1c2.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-09-14_r2c1.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+mcfarland_2021-09-14_r2c2.png,MCFARLAND,train,0,,nowildfire,no fire pixel
+monument_2021-07-31_r0c0.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-07-31_r0c1.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-07-31_r0c2.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-07-31_r1c0.png,MONUMENT,train,218,,wildfire,>= 10 fire pixels
+monument_2021-07-31_r1c1.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-07-31_r1c2.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-07-31_r2c0.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-07-31_r2c1.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-07-31_r2c2.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-08-05_r0c0.png,MONUMENT,train,2892,,wildfire,>= 10 fire pixels
+monument_2021-08-05_r0c1.png,MONUMENT,train,34,,wildfire,>= 10 fire pixels
+monument_2021-08-05_r0c2.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-08-05_r1c0.png,MONUMENT,train,1125,,wildfire,>= 10 fire pixels
+monument_2021-08-05_r1c1.png,MONUMENT,train,643,,wildfire,>= 10 fire pixels
+monument_2021-08-05_r1c2.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-08-05_r2c0.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-08-05_r2c1.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-08-05_r2c2.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-08-10_r0c0.png,MONUMENT,train,322,,wildfire,>= 10 fire pixels
+monument_2021-08-10_r0c1.png,MONUMENT,train,323,,wildfire,>= 10 fire pixels
+monument_2021-08-10_r0c2.png,MONUMENT,train,526,,wildfire,>= 10 fire pixels
+monument_2021-08-10_r1c0.png,MONUMENT,train,651,,wildfire,>= 10 fire pixels
+monument_2021-08-10_r1c1.png,MONUMENT,train,1181,,wildfire,>= 10 fire pixels
+monument_2021-08-10_r1c2.png,MONUMENT,train,1045,,wildfire,>= 10 fire pixels
+monument_2021-08-10_r2c0.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-08-10_r2c1.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-08-10_r2c2.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-08-15_r0c0.png,MONUMENT,train,194,,wildfire,>= 10 fire pixels
+monument_2021-08-15_r0c1.png,MONUMENT,train,330,,wildfire,>= 10 fire pixels
+monument_2021-08-15_r0c2.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-08-15_r1c0.png,MONUMENT,train,56,,wildfire,>= 10 fire pixels
+monument_2021-08-15_r1c1.png,MONUMENT,train,287,,wildfire,>= 10 fire pixels
+monument_2021-08-15_r1c2.png,MONUMENT,train,2338,,wildfire,>= 10 fire pixels
+monument_2021-08-15_r2c0.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-08-15_r2c1.png,MONUMENT,train,704,,wildfire,>= 10 fire pixels
+monument_2021-08-15_r2c2.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-08-20_r0c0.png,MONUMENT,train,48,,wildfire,>= 10 fire pixels
+monument_2021-08-20_r0c1.png,MONUMENT,train,298,,wildfire,>= 10 fire pixels
+monument_2021-08-20_r0c2.png,MONUMENT,train,14,,wildfire,>= 10 fire pixels
+monument_2021-08-20_r1c0.png,MONUMENT,train,16,,wildfire,>= 10 fire pixels
+monument_2021-08-20_r1c1.png,MONUMENT,train,26,,wildfire,>= 10 fire pixels
+monument_2021-08-20_r1c2.png,MONUMENT,train,65,,wildfire,>= 10 fire pixels
+monument_2021-08-20_r2c0.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-08-20_r2c1.png,MONUMENT,train,91,,wildfire,>= 10 fire pixels
+monument_2021-08-20_r2c2.png,MONUMENT,train,445,,wildfire,>= 10 fire pixels
+monument_2021-08-25_r0c0.png,MONUMENT,train,143,,wildfire,>= 10 fire pixels
+monument_2021-08-25_r0c1.png,MONUMENT,train,697,,wildfire,>= 10 fire pixels
+monument_2021-08-25_r0c2.png,MONUMENT,train,774,,wildfire,>= 10 fire pixels
+monument_2021-08-25_r1c0.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-08-25_r1c1.png,MONUMENT,train,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+monument_2021-08-25_r1c2.png,MONUMENT,train,140,,wildfire,>= 10 fire pixels
+monument_2021-08-25_r2c0.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-08-25_r2c1.png,MONUMENT,train,765,,wildfire,>= 10 fire pixels
+monument_2021-08-25_r2c2.png,MONUMENT,train,256,,wildfire,>= 10 fire pixels
+monument_2021-08-30_r0c0.png,MONUMENT,train,129,,wildfire,>= 10 fire pixels
+monument_2021-08-30_r0c1.png,MONUMENT,train,325,,wildfire,>= 10 fire pixels
+monument_2021-08-30_r0c2.png,MONUMENT,train,178,,wildfire,>= 10 fire pixels
+monument_2021-08-30_r1c0.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-08-30_r1c1.png,MONUMENT,train,86,,wildfire,>= 10 fire pixels
+monument_2021-08-30_r1c2.png,MONUMENT,train,41,,wildfire,>= 10 fire pixels
+monument_2021-08-30_r2c0.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-08-30_r2c1.png,MONUMENT,train,2268,,wildfire,>= 10 fire pixels
+monument_2021-08-30_r2c2.png,MONUMENT,train,72,,wildfire,>= 10 fire pixels
+monument_2021-09-04_r0c0.png,MONUMENT,train,34,,wildfire,>= 10 fire pixels
+monument_2021-09-04_r0c1.png,MONUMENT,train,17,,wildfire,>= 10 fire pixels
+monument_2021-09-04_r0c2.png,MONUMENT,train,64,,wildfire,>= 10 fire pixels
+monument_2021-09-04_r1c0.png,MONUMENT,train,6,,removed,"removed: only 6 fire pixel(s), unreliable"
+monument_2021-09-04_r1c1.png,MONUMENT,train,280,,wildfire,>= 10 fire pixels
+monument_2021-09-04_r1c2.png,MONUMENT,train,3,,removed,"removed: only 3 fire pixel(s), unreliable"
+monument_2021-09-04_r2c0.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-09-04_r2c1.png,MONUMENT,train,681,,wildfire,>= 10 fire pixels
+monument_2021-09-04_r2c2.png,MONUMENT,train,24,,wildfire,>= 10 fire pixels
+monument_2021-09-09_r0c0.png,MONUMENT,train,7,,removed,"removed: only 7 fire pixel(s), unreliable"
+monument_2021-09-09_r0c1.png,MONUMENT,train,6,,removed,"removed: only 6 fire pixel(s), unreliable"
+monument_2021-09-09_r0c2.png,MONUMENT,train,5,,removed,"removed: only 5 fire pixel(s), unreliable"
+monument_2021-09-09_r1c0.png,MONUMENT,train,3,,removed,"removed: only 3 fire pixel(s), unreliable"
+monument_2021-09-09_r1c1.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-09-09_r1c2.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-09-09_r2c0.png,MONUMENT,train,130,,wildfire,>= 10 fire pixels
+monument_2021-09-09_r2c1.png,MONUMENT,train,8,,removed,"removed: only 8 fire pixel(s), unreliable"
+monument_2021-09-09_r2c2.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-09-14_r0c0.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-09-14_r0c1.png,MONUMENT,train,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+monument_2021-09-14_r0c2.png,MONUMENT,train,104,,wildfire,>= 10 fire pixels
+monument_2021-09-14_r1c0.png,MONUMENT,train,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+monument_2021-09-14_r1c1.png,MONUMENT,train,6,,removed,"removed: only 6 fire pixel(s), unreliable"
+monument_2021-09-14_r1c2.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-09-14_r2c0.png,MONUMENT,train,186,,wildfire,>= 10 fire pixels
+monument_2021-09-14_r2c1.png,MONUMENT,train,6,,removed,"removed: only 6 fire pixel(s), unreliable"
+monument_2021-09-14_r2c2.png,MONUMENT,train,12,,wildfire,>= 10 fire pixels
+monument_2021-09-19_r0c0.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-09-19_r0c1.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-09-19_r0c2.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-09-19_r1c0.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-09-19_r1c1.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-09-19_r1c2.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-09-19_r2c0.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-09-19_r2c1.png,MONUMENT,train,3,,removed,"removed: only 3 fire pixel(s), unreliable"
+monument_2021-09-19_r2c2.png,MONUMENT,train,14,,wildfire,>= 10 fire pixels
+monument_2021-09-24_r0c0.png,MONUMENT,train,9,,removed,"removed: only 9 fire pixel(s), unreliable"
+monument_2021-09-24_r0c1.png,MONUMENT,train,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+monument_2021-09-24_r0c2.png,MONUMENT,train,6,,removed,"removed: only 6 fire pixel(s), unreliable"
+monument_2021-09-24_r1c0.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-09-24_r1c1.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-09-24_r1c2.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-09-24_r2c0.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-09-24_r2c1.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-09-24_r2c2.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-09-29_r0c0.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-09-29_r0c1.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-09-29_r0c2.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-09-29_r1c0.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-09-29_r1c1.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-09-29_r1c2.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-09-29_r2c0.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-09-29_r2c1.png,MONUMENT,train,0,,nowildfire,no fire pixel
+monument_2021-09-29_r2c2.png,MONUMENT,train,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+park_2024-07-27_r0c1.png,PARK,train,397,,wildfire,>= 10 fire pixels
+park_2024-07-27_r0c2.png,PARK,train,1340,,wildfire,>= 10 fire pixels
+park_2024-07-27_r1c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-07-27_r1c2.png,PARK,train,3068,,wildfire,>= 10 fire pixels
+park_2024-07-27_r2c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-07-27_r2c2.png,PARK,train,1419,,wildfire,>= 10 fire pixels
+park_2024-08-01_r0c0.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-01_r0c1.png,PARK,train,8,,removed,"removed: only 8 fire pixel(s), unreliable"
+park_2024-08-01_r1c0.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-01_r1c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-01_r2c0.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-01_r2c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-06_r0c1.png,PARK,train,3,,removed,"removed: only 3 fire pixel(s), unreliable"
+park_2024-08-06_r0c2.png,PARK,train,1428,,wildfire,>= 10 fire pixels
+park_2024-08-06_r1c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-06_r1c2.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-06_r2c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-06_r2c2.png,PARK,train,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+park_2024-08-11_r0c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-11_r0c2.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-11_r1c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-11_r1c2.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-11_r2c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-11_r2c2.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-16_r0c0.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-16_r0c1.png,PARK,train,106,,wildfire,>= 10 fire pixels
+park_2024-08-16_r1c0.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-16_r1c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-16_r2c0.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-16_r2c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-21_r0c0.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-21_r0c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-21_r1c0.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-21_r1c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-21_r2c0.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-21_r2c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-26_r0c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-26_r0c2.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-26_r1c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-26_r1c2.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-26_r2c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-26_r2c2.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-31_r0c0.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-31_r0c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-31_r1c0.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-31_r1c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-31_r2c0.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-08-31_r2c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-09-05_r0c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-09-05_r0c2.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-09-05_r1c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-09-05_r1c2.png,PARK,train,10,,wildfire,>= 10 fire pixels
+park_2024-09-05_r2c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-09-05_r2c2.png,PARK,train,7,,removed,"removed: only 7 fire pixel(s), unreliable"
+park_2024-09-10_r0c0.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-09-10_r0c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-09-10_r1c0.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-09-10_r1c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-09-10_r2c0.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-09-10_r2c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-09-15_r0c0.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-09-15_r0c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-09-15_r1c0.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-09-15_r1c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-09-15_r2c0.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-09-15_r2c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-09-20_r0c0.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-09-20_r0c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-09-20_r1c0.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-09-20_r1c1.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-09-20_r2c0.png,PARK,train,0,,nowildfire,no fire pixel
+park_2024-09-20_r2c1.png,PARK,train,0,,nowildfire,no fire pixel
+red_2020-07-31_r0c0.png,Red,train,47,,wildfire,>= 10 fire pixels
+red_2020-07-31_r0c1.png,Red,train,244,,wildfire,>= 10 fire pixels
+red_2020-07-31_r0c2.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-07-31_r1c0.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-07-31_r1c1.png,Red,train,106,,wildfire,>= 10 fire pixels
+red_2020-07-31_r1c2.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-07-31_r2c0.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-07-31_r2c1.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-07-31_r2c2.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-05_r0c0.png,Red,train,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+red_2020-08-05_r0c1.png,Red,train,112,,wildfire,>= 10 fire pixels
+red_2020-08-05_r0c2.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-05_r1c0.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-05_r1c1.png,Red,train,30,,wildfire,>= 10 fire pixels
+red_2020-08-05_r1c2.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-05_r2c0.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-05_r2c1.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-05_r2c2.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-10_r0c0.png,Red,train,184,,wildfire,>= 10 fire pixels
+red_2020-08-10_r0c1.png,Red,train,173,,wildfire,>= 10 fire pixels
+red_2020-08-10_r0c2.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-10_r1c0.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-10_r1c1.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-10_r1c2.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-10_r2c0.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-10_r2c1.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-10_r2c2.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-15_r0c0.png,Red,train,437,,wildfire,>= 10 fire pixels
+red_2020-08-15_r0c1.png,Red,train,1686,,wildfire,>= 10 fire pixels
+red_2020-08-15_r0c2.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-15_r1c0.png,Red,train,234,,wildfire,>= 10 fire pixels
+red_2020-08-15_r1c1.png,Red,train,16,,wildfire,>= 10 fire pixels
+red_2020-08-15_r1c2.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-15_r2c0.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-15_r2c1.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-15_r2c2.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-20_r0c0.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-20_r0c1.png,Red,train,447,,wildfire,>= 10 fire pixels
+red_2020-08-20_r0c2.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-20_r1c0.png,Red,train,263,,wildfire,>= 10 fire pixels
+red_2020-08-20_r1c1.png,Red,train,152,,wildfire,>= 10 fire pixels
+red_2020-08-20_r1c2.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-20_r2c0.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-20_r2c1.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-20_r2c2.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-25_r0c0.png,Red,train,6,,removed,"removed: only 6 fire pixel(s), unreliable"
+red_2020-08-25_r0c1.png,Red,train,233,,wildfire,>= 10 fire pixels
+red_2020-08-25_r0c2.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-25_r1c0.png,Red,train,323,,wildfire,>= 10 fire pixels
+red_2020-08-25_r1c1.png,Red,train,120,,wildfire,>= 10 fire pixels
+red_2020-08-25_r1c2.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-25_r2c0.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-25_r2c1.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-25_r2c2.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-30_r0c0.png,Red,train,5,,removed,"removed: only 5 fire pixel(s), unreliable"
+red_2020-08-30_r0c1.png,Red,train,311,,wildfire,>= 10 fire pixels
+red_2020-08-30_r0c2.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-30_r1c0.png,Red,train,36,,wildfire,>= 10 fire pixels
+red_2020-08-30_r1c1.png,Red,train,404,,wildfire,>= 10 fire pixels
+red_2020-08-30_r1c2.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-30_r2c0.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-30_r2c1.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-08-30_r2c2.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-09-04_r0c0.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-09-04_r0c1.png,Red,train,1151,,wildfire,>= 10 fire pixels
+red_2020-09-04_r0c2.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-09-04_r1c0.png,Red,train,2791,,wildfire,>= 10 fire pixels
+red_2020-09-04_r1c1.png,Red,train,2158,,wildfire,>= 10 fire pixels
+red_2020-09-04_r1c2.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-09-04_r2c0.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-09-04_r2c1.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-09-04_r2c2.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-09-09_r0c0.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-09-09_r0c1.png,Red,train,458,,wildfire,>= 10 fire pixels
+red_2020-09-09_r0c2.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-09-09_r1c0.png,Red,train,191,,wildfire,>= 10 fire pixels
+red_2020-09-09_r1c1.png,Red,train,1204,,wildfire,>= 10 fire pixels
+red_2020-09-09_r1c2.png,Red,train,862,,wildfire,>= 10 fire pixels
+red_2020-09-09_r2c0.png,Red,train,856,,wildfire,>= 10 fire pixels
+red_2020-09-09_r2c1.png,Red,train,787,,wildfire,>= 10 fire pixels
+red_2020-09-09_r2c2.png,Red,train,109,,wildfire,>= 10 fire pixels
+red_2020-09-14_r0c0.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-09-14_r0c1.png,Red,train,350,,wildfire,>= 10 fire pixels
+red_2020-09-14_r0c2.png,Red,train,677,,wildfire,>= 10 fire pixels
+red_2020-09-14_r1c0.png,Red,train,387,,wildfire,>= 10 fire pixels
+red_2020-09-14_r1c1.png,Red,train,27,,wildfire,>= 10 fire pixels
+red_2020-09-14_r1c2.png,Red,train,557,,wildfire,>= 10 fire pixels
+red_2020-09-14_r2c0.png,Red,train,1220,,wildfire,>= 10 fire pixels
+red_2020-09-14_r2c1.png,Red,train,662,,wildfire,>= 10 fire pixels
+red_2020-09-14_r2c2.png,Red,train,23,,wildfire,>= 10 fire pixels
+red_2020-09-19_r0c0.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-09-19_r0c1.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-09-19_r0c2.png,Red,train,101,,wildfire,>= 10 fire pixels
+red_2020-09-19_r1c0.png,Red,train,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+red_2020-09-19_r1c1.png,Red,train,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+red_2020-09-19_r1c2.png,Red,train,81,,wildfire,>= 10 fire pixels
+red_2020-09-19_r2c0.png,Red,train,77,,wildfire,>= 10 fire pixels
+red_2020-09-19_r2c1.png,Red,train,6,,removed,"removed: only 6 fire pixel(s), unreliable"
+red_2020-09-19_r2c2.png,Red,train,5,,removed,"removed: only 5 fire pixel(s), unreliable"
+red_2020-09-24_r0c0.png,Red,train,3,,removed,"removed: only 3 fire pixel(s), unreliable"
+red_2020-09-24_r0c1.png,Red,train,0,,nowildfire,no fire pixel
+red_2020-09-24_r0c2.png,Red,train,31,,wildfire,>= 10 fire pixels
+red_2020-09-24_r1c0.png,Red,train,7,,removed,"removed: only 7 fire pixel(s), unreliable"
+red_2020-09-24_r1c1.png,Red,train,7,,removed,"removed: only 7 fire pixel(s), unreliable"
+red_2020-09-24_r1c2.png,Red,train,94,,wildfire,>= 10 fire pixels
+red_2020-09-24_r2c0.png,Red,train,12,,wildfire,>= 10 fire pixels
+red_2020-09-24_r2c1.png,Red,train,3,,removed,"removed: only 3 fire pixel(s), unreliable"
+red_2020-09-24_r2c2.png,Red,train,0,,nowildfire,no fire pixel
+slater_2020-09-09_r0c0.png,Slater,test,4669,,wildfire,>= 10 fire pixels
+slater_2020-09-09_r0c1.png,Slater,test,3761,fire,wildfire,analyst label
+slater_2020-09-09_r0c2.png,Slater,test,4427,fire,wildfire,analyst label
+slater_2020-09-09_r1c0.png,Slater,test,4603,fire,wildfire,analyst label
+slater_2020-09-09_r1c1.png,Slater,test,3208,fire,wildfire,analyst label
+slater_2020-09-09_r1c2.png,Slater,test,878,,wildfire,>= 10 fire pixels
+slater_2020-09-09_r2c0.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-09-09_r2c1.png,Slater,test,57,,wildfire,>= 10 fire pixels
+slater_2020-09-09_r2c2.png,Slater,test,365,fire,wildfire,analyst label
+slater_2020-09-14_r0c0.png,Slater,test,1561,fire,wildfire,analyst label
+slater_2020-09-14_r0c1.png,Slater,test,289,fire,wildfire,analyst label
+slater_2020-09-14_r0c2.png,Slater,test,442,fire,wildfire,analyst label
+slater_2020-09-14_r1c0.png,Slater,test,845,fire,wildfire,analyst label
+slater_2020-09-14_r1c1.png,Slater,test,210,fire,wildfire,analyst label
+slater_2020-09-14_r1c2.png,Slater,test,323,,wildfire,>= 10 fire pixels
+slater_2020-09-14_r2c0.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-09-14_r2c1.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-09-14_r2c2.png,Slater,test,24,,wildfire,>= 10 fire pixels
+slater_2020-09-19_r0c0.png,Slater,test,135,,wildfire,>= 10 fire pixels
+slater_2020-09-19_r0c1.png,Slater,test,15,,wildfire,>= 10 fire pixels
+slater_2020-09-19_r0c2.png,Slater,test,31,,wildfire,>= 10 fire pixels
+slater_2020-09-19_r1c0.png,Slater,test,49,fire,wildfire,analyst label
+slater_2020-09-19_r1c1.png,Slater,test,10,,wildfire,>= 10 fire pixels
+slater_2020-09-19_r1c2.png,Slater,test,41,,wildfire,>= 10 fire pixels
+slater_2020-09-19_r2c0.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-09-19_r2c1.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-09-19_r2c2.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-09-24_r0c0.png,Slater,test,0,,nowildfire,no fire pixel
+slater_2020-09-24_r0c1.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-09-24_r0c2.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-09-24_r1c0.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-09-24_r1c1.png,Slater,test,0,,nowildfire,no fire pixel
+slater_2020-09-24_r1c2.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-09-24_r2c0.png,Slater,test,0,,nowildfire,no fire pixel
+slater_2020-09-24_r2c1.png,Slater,test,0,,nowildfire,no fire pixel
+slater_2020-09-24_r2c2.png,Slater,test,0,,nowildfire,no fire pixel
+slater_2020-09-29_r0c0.png,Slater,test,0,,nowildfire,no fire pixel
+slater_2020-09-29_r0c1.png,Slater,test,6,fire,wildfire,analyst label
+slater_2020-09-29_r0c2.png,Slater,test,50,,wildfire,>= 10 fire pixels
+slater_2020-09-29_r1c0.png,Slater,test,19,,wildfire,>= 10 fire pixels
+slater_2020-09-29_r1c1.png,Slater,test,0,,nowildfire,no fire pixel
+slater_2020-09-29_r1c2.png,Slater,test,22,,wildfire,>= 10 fire pixels
+slater_2020-09-29_r2c0.png,Slater,test,0,,nowildfire,no fire pixel
+slater_2020-09-29_r2c1.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-09-29_r2c2.png,Slater,test,5,,removed,"removed: only 5 fire pixel(s), unreliable"
+slater_2020-10-04_r0c0.png,Slater,test,2,fire,wildfire,analyst label
+slater_2020-10-04_r0c1.png,Slater,test,20,,wildfire,>= 10 fire pixels
+slater_2020-10-04_r0c2.png,Slater,test,109,,wildfire,>= 10 fire pixels
+slater_2020-10-04_r1c0.png,Slater,test,8,fire,wildfire,analyst label
+slater_2020-10-04_r1c1.png,Slater,test,3,,removed,"removed: only 3 fire pixel(s), unreliable"
+slater_2020-10-04_r1c2.png,Slater,test,47,fire,wildfire,analyst label
+slater_2020-10-04_r2c0.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-10-04_r2c1.png,Slater,test,0,,nowildfire,no fire pixel
+slater_2020-10-04_r2c2.png,Slater,test,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+slater_2020-10-09_r0c0.png,Slater,test,3,fire,wildfire,analyst label
+slater_2020-10-09_r0c1.png,Slater,test,5,fire,wildfire,analyst label
+slater_2020-10-09_r0c2.png,Slater,test,103,,wildfire,>= 10 fire pixels
+slater_2020-10-09_r1c0.png,Slater,test,11,fire,wildfire,analyst label
+slater_2020-10-09_r1c1.png,Slater,test,7,,removed,"removed: only 7 fire pixel(s), unreliable"
+slater_2020-10-09_r1c2.png,Slater,test,39,,wildfire,>= 10 fire pixels
+slater_2020-10-09_r2c0.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-10-09_r2c1.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-10-09_r2c2.png,Slater,test,0,fire,wildfire,analyst label
+slater_2020-10-14_r0c0.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-10-14_r0c1.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-10-14_r0c2.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-10-14_r1c0.png,Slater,test,6,no fire,nowildfire,analyst label
+slater_2020-10-14_r1c1.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-10-14_r1c2.png,Slater,test,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+slater_2020-10-14_r2c0.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-10-14_r2c1.png,Slater,test,0,,nowildfire,no fire pixel
+slater_2020-10-14_r2c2.png,Slater,test,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+slater_2020-10-19_r0c0.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-10-19_r0c1.png,Slater,test,7,,removed,"removed: only 7 fire pixel(s), unreliable"
+slater_2020-10-19_r0c2.png,Slater,test,7,,removed,"removed: only 7 fire pixel(s), unreliable"
+slater_2020-10-19_r1c0.png,Slater,test,0,,nowildfire,no fire pixel
+slater_2020-10-19_r1c1.png,Slater,test,9,no fire,nowildfire,analyst label
+slater_2020-10-19_r1c2.png,Slater,test,32,fire,wildfire,analyst label
+slater_2020-10-19_r2c0.png,Slater,test,0,,nowildfire,no fire pixel
+slater_2020-10-19_r2c1.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-10-19_r2c2.png,Slater,test,10,,wildfire,>= 10 fire pixels
+slater_2020-10-24_r0c0.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-10-24_r0c1.png,Slater,test,7,,removed,"removed: only 7 fire pixel(s), unreliable"
+slater_2020-10-24_r0c2.png,Slater,test,0,,nowildfire,no fire pixel
+slater_2020-10-24_r1c0.png,Slater,test,0,,nowildfire,no fire pixel
+slater_2020-10-24_r1c1.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-10-24_r1c2.png,Slater,test,18,,wildfire,>= 10 fire pixels
+slater_2020-10-24_r2c0.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-10-24_r2c1.png,Slater,test,7,no fire,nowildfire,analyst label
+slater_2020-10-24_r2c2.png,Slater,test,15,no fire,nowildfire,analyst label
+slater_2020-10-29_r0c0.png,Slater,test,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+slater_2020-10-29_r0c1.png,Slater,test,6,fire,wildfire,analyst label
+slater_2020-10-29_r0c2.png,Slater,test,54,,wildfire,>= 10 fire pixels
+slater_2020-10-29_r1c0.png,Slater,test,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+slater_2020-10-29_r1c1.png,Slater,test,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+slater_2020-10-29_r1c2.png,Slater,test,18,fire,wildfire,analyst label
+slater_2020-10-29_r2c0.png,Slater,test,0,,nowildfire,no fire pixel
+slater_2020-10-29_r2c1.png,Slater,test,0,,nowildfire,no fire pixel
+slater_2020-10-29_r2c2.png,Slater,test,12,,wildfire,>= 10 fire pixels
+slater_2020-11-03_r0c0.png,Slater,test,4,no fire,nowildfire,analyst label
+slater_2020-11-03_r0c1.png,Slater,test,13,no fire,nowildfire,analyst label
+slater_2020-11-03_r0c2.png,Slater,test,90,fire,wildfire,analyst label
+slater_2020-11-03_r1c0.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-11-03_r1c1.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-11-03_r1c2.png,Slater,test,26,,wildfire,>= 10 fire pixels
+slater_2020-11-03_r2c0.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-11-03_r2c1.png,Slater,test,0,no fire,nowildfire,analyst label
+slater_2020-11-03_r2c2.png,Slater,test,6,fire,wildfire,analyst label
+sugar_2021-07-05_r0c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-05_r0c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-05_r0c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-05_r1c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-05_r1c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-05_r1c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-05_r2c0.png,Sugar,train,8,,removed,"removed: only 8 fire pixel(s), unreliable"
+sugar_2021-07-05_r2c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-05_r2c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-10_r0c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-10_r0c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-10_r0c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-10_r1c0.png,Sugar,train,566,,wildfire,>= 10 fire pixels
+sugar_2021-07-10_r1c1.png,Sugar,train,7972,,wildfire,>= 10 fire pixels
+sugar_2021-07-10_r1c2.png,Sugar,train,1614,,wildfire,>= 10 fire pixels
+sugar_2021-07-10_r2c0.png,Sugar,train,449,,wildfire,>= 10 fire pixels
+sugar_2021-07-10_r2c1.png,Sugar,train,3944,,wildfire,>= 10 fire pixels
+sugar_2021-07-10_r2c2.png,Sugar,train,2603,,wildfire,>= 10 fire pixels
+sugar_2021-07-13_r0c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-13_r0c1.png,Sugar,train,95,,wildfire,>= 10 fire pixels
+sugar_2021-07-13_r0c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-13_r1c0.png,Sugar,train,3455,,wildfire,>= 10 fire pixels
+sugar_2021-07-13_r1c1.png,Sugar,train,10,,wildfire,>= 10 fire pixels
+sugar_2021-07-13_r1c2.png,Sugar,train,16,,wildfire,>= 10 fire pixels
+sugar_2021-07-13_r2c0.png,Sugar,train,29,,wildfire,>= 10 fire pixels
+sugar_2021-07-13_r2c1.png,Sugar,train,21,,wildfire,>= 10 fire pixels
+sugar_2021-07-13_r2c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-18_r0c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-18_r0c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-18_r0c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-18_r1c0.png,Sugar,train,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+sugar_2021-07-18_r1c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-18_r1c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-18_r2c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-18_r2c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-18_r2c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-20_r0c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-20_r0c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-20_r0c2.png,Sugar,train,2,,removed,"removed: only 2 fire pixel(s), unreliable"
+sugar_2021-07-20_r1c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-20_r1c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-20_r1c2.png,Sugar,train,20,,wildfire,>= 10 fire pixels
+sugar_2021-07-20_r2c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-20_r2c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-20_r2c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-25_r0c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-25_r0c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-25_r0c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-25_r1c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-25_r1c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-25_r1c2.png,Sugar,train,76,,wildfire,>= 10 fire pixels
+sugar_2021-07-25_r2c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-25_r2c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-07-25_r2c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-02_r0c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-02_r0c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-02_r0c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-02_r1c0.png,Sugar,train,3,,removed,"removed: only 3 fire pixel(s), unreliable"
+sugar_2021-08-02_r1c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-02_r1c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-02_r2c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-02_r2c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-02_r2c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-04_r0c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-04_r0c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-04_r0c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-04_r1c0.png,Sugar,train,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+sugar_2021-08-04_r1c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-04_r1c2.png,Sugar,train,12,,wildfire,>= 10 fire pixels
+sugar_2021-08-04_r2c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-04_r2c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-04_r2c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-09_r0c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-09_r0c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-09_r0c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-09_r1c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-09_r1c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-09_r1c2.png,Sugar,train,25,,wildfire,>= 10 fire pixels
+sugar_2021-08-09_r2c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-09_r2c1.png,Sugar,train,18,,wildfire,>= 10 fire pixels
+sugar_2021-08-09_r2c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-14_r0c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-14_r0c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-14_r0c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-14_r1c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-14_r1c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-14_r1c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-14_r2c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-14_r2c1.png,Sugar,train,31,,wildfire,>= 10 fire pixels
+sugar_2021-08-14_r2c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-17_r0c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-17_r0c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-17_r0c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-17_r1c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-17_r1c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-17_r1c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-17_r2c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-17_r2c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-17_r2c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-22_r0c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-22_r0c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-22_r0c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-22_r1c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-22_r1c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-22_r1c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-22_r2c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-22_r2c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-22_r2c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-24_r0c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-24_r0c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-24_r0c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-24_r1c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-24_r1c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-24_r1c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-24_r2c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-24_r2c1.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-24_r2c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-29_r0c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-29_r0c1.png,Sugar,train,12,,wildfire,>= 10 fire pixels
+sugar_2021-08-29_r0c2.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-29_r1c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-29_r1c1.png,Sugar,train,39,,wildfire,>= 10 fire pixels
+sugar_2021-08-29_r1c2.png,Sugar,train,166,,wildfire,>= 10 fire pixels
+sugar_2021-08-29_r2c0.png,Sugar,train,0,,nowildfire,no fire pixel
+sugar_2021-08-29_r2c1.png,Sugar,train,54,,wildfire,>= 10 fire pixels
+sugar_2021-08-29_r2c2.png,Sugar,train,89,,wildfire,>= 10 fire pixels
+w_5_cold_springs_2020-08-22_r0c0.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-08-22_r0c1.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-08-22_r0c2.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-08-22_r1c0.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-08-22_r1c1.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-08-22_r1c2.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-08-22_r2c0.png,W-5 Cold Springs,train,3441,,wildfire,>= 10 fire pixels
+w_5_cold_springs_2020-08-22_r2c1.png,W-5 Cold Springs,train,1942,,wildfire,>= 10 fire pixels
+w_5_cold_springs_2020-08-22_r2c2.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-08-27_r0c0.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-08-27_r0c1.png,W-5 Cold Springs,train,55,,wildfire,>= 10 fire pixels
+w_5_cold_springs_2020-08-27_r0c2.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-08-27_r1c0.png,W-5 Cold Springs,train,6,,removed,"removed: only 6 fire pixel(s), unreliable"
+w_5_cold_springs_2020-08-27_r1c1.png,W-5 Cold Springs,train,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+w_5_cold_springs_2020-08-27_r1c2.png,W-5 Cold Springs,train,81,,wildfire,>= 10 fire pixels
+w_5_cold_springs_2020-08-27_r2c0.png,W-5 Cold Springs,train,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+w_5_cold_springs_2020-08-27_r2c1.png,W-5 Cold Springs,train,4,,removed,"removed: only 4 fire pixel(s), unreliable"
+w_5_cold_springs_2020-08-27_r2c2.png,W-5 Cold Springs,train,112,,wildfire,>= 10 fire pixels
+w_5_cold_springs_2020-09-01_r0c0.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-09-01_r0c1.png,W-5 Cold Springs,train,5,,removed,"removed: only 5 fire pixel(s), unreliable"
+w_5_cold_springs_2020-09-01_r0c2.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-09-01_r1c0.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-09-01_r1c1.png,W-5 Cold Springs,train,31,,wildfire,>= 10 fire pixels
+w_5_cold_springs_2020-09-01_r1c2.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-09-01_r2c0.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-09-01_r2c1.png,W-5 Cold Springs,train,13,,wildfire,>= 10 fire pixels
+w_5_cold_springs_2020-09-01_r2c2.png,W-5 Cold Springs,train,101,,wildfire,>= 10 fire pixels
+w_5_cold_springs_2020-09-06_r0c0.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-09-06_r0c1.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-09-06_r0c2.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-09-06_r1c0.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-09-06_r1c1.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-09-06_r1c2.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-09-06_r2c0.png,W-5 Cold Springs,train,3,,removed,"removed: only 3 fire pixel(s), unreliable"
+w_5_cold_springs_2020-09-06_r2c1.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-09-06_r2c2.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-09-11_r0c0.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-09-11_r0c1.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-09-11_r0c2.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-09-11_r1c0.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-09-11_r1c1.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-09-11_r1c2.png,W-5 Cold Springs,train,9,,removed,"removed: only 9 fire pixel(s), unreliable"
+w_5_cold_springs_2020-09-11_r2c0.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-09-11_r2c1.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+w_5_cold_springs_2020-09-11_r2c2.png,W-5 Cold Springs,train,0,,nowildfire,no fire pixel
+windy_2021-09-10_r0c0.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-09-10_r0c1.png,Windy,test,398,fire,wildfire,analyst label
+windy_2021-09-10_r0c2.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-09-10_r1c0.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-09-10_r1c1.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-09-10_r1c2.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-09-10_r2c0.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-09-10_r2c1.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-09-10_r2c2.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-09-15_r0c0.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-09-15_r0c1.png,Windy,test,1392,fire,wildfire,analyst label
+windy_2021-09-15_r0c2.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-09-15_r1c0.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-09-15_r1c1.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-09-15_r1c2.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-09-15_r2c0.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-09-15_r2c1.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-09-15_r2c2.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-09-20_r0c0.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-09-20_r0c1.png,Windy,test,639,,wildfire,>= 10 fire pixels
+windy_2021-09-20_r0c2.png,Windy,test,1023,fire,wildfire,analyst label
+windy_2021-09-20_r1c0.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-09-20_r1c1.png,Windy,test,1168,,wildfire,>= 10 fire pixels
+windy_2021-09-20_r1c2.png,Windy,test,329,,wildfire,>= 10 fire pixels
+windy_2021-09-20_r2c0.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-09-20_r2c1.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-09-20_r2c2.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-09-25_r0c0.png,Windy,test,12,,wildfire,>= 10 fire pixels
+windy_2021-09-25_r0c1.png,Windy,test,41,fire,wildfire,analyst label
+windy_2021-09-25_r0c2.png,Windy,test,3443,fire,wildfire,analyst label
+windy_2021-09-25_r1c0.png,Windy,test,329,fire,wildfire,analyst label
+windy_2021-09-25_r1c1.png,Windy,test,189,fire,wildfire,analyst label
+windy_2021-09-25_r1c2.png,Windy,test,201,fire,wildfire,analyst label
+windy_2021-09-25_r2c0.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-09-25_r2c1.png,Windy,test,1960,fire,wildfire,analyst label
+windy_2021-09-25_r2c2.png,Windy,test,1363,,wildfire,>= 10 fire pixels
+windy_2021-09-28_r0c0.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-09-28_r0c1.png,Windy,test,25,no fire,nowildfire,analyst label
+windy_2021-09-28_r0c2.png,Windy,test,42,,wildfire,>= 10 fire pixels
+windy_2021-09-28_r1c0.png,Windy,test,183,,wildfire,>= 10 fire pixels
+windy_2021-09-28_r1c1.png,Windy,test,28,,wildfire,>= 10 fire pixels
+windy_2021-09-28_r1c2.png,Windy,test,103,no fire,nowildfire,analyst label
+windy_2021-09-28_r2c0.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-09-28_r2c1.png,Windy,test,96,fire,wildfire,analyst label
+windy_2021-09-28_r2c2.png,Windy,test,1519,fire,wildfire,analyst label
+windy_2021-10-03_r0c0.png,Windy,test,27,,wildfire,>= 10 fire pixels
+windy_2021-10-03_r0c1.png,Windy,test,123,fire,wildfire,analyst label
+windy_2021-10-03_r0c2.png,Windy,test,24,,wildfire,>= 10 fire pixels
+windy_2021-10-03_r1c0.png,Windy,test,2361,fire,wildfire,analyst label
+windy_2021-10-03_r1c1.png,Windy,test,208,,wildfire,>= 10 fire pixels
+windy_2021-10-03_r1c2.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-10-03_r2c0.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-10-03_r2c1.png,Windy,test,131,fire,wildfire,analyst label
+windy_2021-10-03_r2c2.png,Windy,test,457,fire,wildfire,analyst label
+windy_2021-10-08_r0c0.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-10-08_r0c1.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-08_r0c2.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-08_r1c0.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-08_r1c1.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-10-08_r1c2.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-08_r2c0.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-08_r2c1.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-10-08_r2c2.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-10-13_r0c0.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-13_r0c1.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-13_r0c2.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-10-13_r1c0.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-13_r1c1.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-10-13_r1c2.png,Windy,test,9,no fire,nowildfire,analyst label
+windy_2021-10-13_r2c0.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-13_r2c1.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-13_r2c2.png,Windy,test,6,,removed,"removed: only 6 fire pixel(s), unreliable"
+windy_2021-10-18_r0c0.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-18_r0c1.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-18_r0c2.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-18_r1c0.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-18_r1c1.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-18_r1c2.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-18_r2c0.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-18_r2c1.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-18_r2c2.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-10-23_r0c0.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-10-23_r0c1.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-10-23_r0c2.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-10-23_r1c0.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-10-23_r1c1.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-23_r1c2.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-23_r2c0.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-10-23_r2c1.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-23_r2c2.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-25_r0c0.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-25_r0c1.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-25_r0c2.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-25_r1c0.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-10-25_r1c1.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-25_r1c2.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-10-25_r2c0.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-25_r2c1.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-25_r2c2.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-30_r0c0.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-30_r0c1.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-10-30_r0c2.png,Windy,test,7,no fire,nowildfire,analyst label
+windy_2021-10-30_r1c0.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-30_r1c1.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-30_r1c2.png,Windy,test,293,,wildfire,>= 10 fire pixels
+windy_2021-10-30_r2c0.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-10-30_r2c1.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-10-30_r2c2.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-11-04_r0c0.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-11-04_r0c1.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-11-04_r0c2.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-11-04_r1c0.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-11-04_r1c1.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-11-04_r1c2.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-11-04_r2c0.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-11-04_r2c1.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-11-04_r2c2.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-11-09_r0c0.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-11-09_r0c1.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-11-09_r0c2.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-11-09_r1c0.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-11-09_r1c1.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-11-09_r1c2.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-11-09_r2c0.png,Windy,test,0,,nowildfire,no fire pixel
+windy_2021-11-09_r2c1.png,Windy,test,0,no fire,nowildfire,analyst label
+windy_2021-11-09_r2c2.png,Windy,test,0,,nowildfire,no fire pixel
+york_2023-07-29_r0c0.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-07-29_r0c1.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-07-29_r0c2.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-07-29_r1c0.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-07-29_r1c1.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-07-29_r1c2.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-07-29_r2c0.png,YORK,train,7324,,wildfire,>= 10 fire pixels
+york_2023-07-29_r2c1.png,YORK,train,21672,,wildfire,>= 10 fire pixels
+york_2023-07-29_r2c2.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-03_r0c0.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-03_r0c1.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-03_r0c2.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-03_r1c0.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-03_r1c1.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-03_r1c2.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-03_r2c0.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-03_r2c1.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-03_r2c2.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-08_r0c0.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-08_r0c1.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-08_r0c2.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-08_r1c0.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-08_r1c1.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-08_r1c2.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-08_r2c0.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-08_r2c1.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-08_r2c2.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-13_r0c0.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-13_r0c1.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-13_r0c2.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-13_r1c0.png,YORK,train,13,,wildfire,>= 10 fire pixels
+york_2023-08-13_r1c1.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-13_r1c2.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-13_r2c0.png,YORK,train,21,,wildfire,>= 10 fire pixels
+york_2023-08-13_r2c1.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-13_r2c2.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-18_r0c0.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-18_r0c1.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-18_r0c2.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-18_r1c0.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-18_r1c1.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-18_r1c2.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-18_r2c0.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-18_r2c1.png,YORK,train,0,,nowildfire,no fire pixel
+york_2023-08-18_r2c2.png,YORK,train,0,,nowildfire,no fire pixel

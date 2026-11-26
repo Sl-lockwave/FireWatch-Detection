@@ -23,7 +23,7 @@ seaborn>=0.13.0
 
 # --- Utilities ---
 tqdm>=4.66.0
-kagglehub>=0.3.0          # dataset download (no API key needed)
+# (dataset downloaded from Zenodo with the standard library, see cnn/src/download_dataset.py)
 jupyter>=1.0.0            # notebooks
 
 # --- Interface ---

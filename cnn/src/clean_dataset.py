@@ -1,9 +1,8 @@
 """
-Find and remove corrupted images from the Kaggle dataset.
+Find and remove corrupted images from the dataset.
 
-A few files in the Wildfire Prediction Dataset are truncated and crash
-PIL in the middle of training. This script opens every image and
-deletes the ones that cannot be fully decoded.
+A truncated image file crashes PIL in the middle of training. This script
+opens every image and deletes the ones that cannot be fully decoded.
 
 Usage:
     python -m src.clean_dataset            # list corrupted files and delete them

@@ -20,6 +20,8 @@ TEST_DIR = DATA_DIR / "test"
 
 MODELS_DIR = ROOT_DIR / "models"
 RESULTS_DIR = ROOT_DIR / "results"
+
+
 def best_model_path(model_name: str) -> Path:
     """Each architecture gets its own checkpoint, e.g. models/best_efficientnet_b0.pt."""
     return MODELS_DIR / f"best_{model_name}.pt"
@@ -29,6 +31,7 @@ def best_model_path(model_name: str) -> Path:
 # Classes
 # torchvision ImageFolder sorts folder names alphabetically:
 #   "nowildfire" -> 0, "wildfire" -> 1   (fire is the positive class)
+# An image is "wildfire" when its mask contains at least one active-fire pixel.
 # --------------------------------------------------------------------------- #
 CLASS_NAMES = ["nowildfire", "wildfire"]
 FIRE_CLASS_IDX = 1
@@ -36,10 +39,10 @@ FIRE_CLASS_IDX = 1
 # --------------------------------------------------------------------------- #
 # Hyper-parameters
 # --------------------------------------------------------------------------- #
-IMG_SIZE = 224
-BATCH_SIZE = 32
-EPOCHS = 15
-LEARNING_RATE = 1e-4
+IMG_SIZE = 384          # Sentinel-2 chips are 512 px; fires are small, so keep a high resolution
+BATCH_SIZE = 16
+EPOCHS = 10
+LEARNING_RATE = 3e-4
 WEIGHT_DECAY = 1e-4
 EARLY_STOPPING_PATIENCE = 4
 NUM_WORKERS = 2          # set to 0 on Windows if you get DataLoader errors

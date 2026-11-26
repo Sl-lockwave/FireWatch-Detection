@@ -1,8 +1,8 @@
 """
 Data loading and augmentation.
 
-The Kaggle dataset already uses the ImageFolder layout:
-    data/{train,valid,test}/{nowildfire,wildfire}/*.jpg
+download_dataset.py builds the ImageFolder layout:
+    data/{train,valid,test}/{nowildfire,wildfire}/*.png
 so torchvision.datasets.ImageFolder reads it directly.
 """
 
