@@ -2,8 +2,8 @@
 Train a CNN fire detector.
 
 Usage:
-    python -m src.train --model efficientnet_b0 --epochs 15
-    python -m src.train --model baseline --epochs 20 --lr 1e-3
+    python -m src.train --model efficientnet_b0
+    python -m src.train --model baseline --lr 1e-3
 
 Output:
     models/best_<model>.pt               best weights (highest validation F1)
@@ -103,7 +103,7 @@ def main() -> None:
     parser.add_argument("--patience", type=int, default=config.EARLY_STOPPING_PATIENCE)
     parser.add_argument("--num-workers", type=int, default=config.NUM_WORKERS)
     parser.add_argument("--img-size", type=int, default=config.IMG_SIZE,
-                        help="input resolution (128 is ~3x faster than 224 on CPU)")
+                        help="input resolution in pixels")
     parser.add_argument("--output", type=Path, default=None,
                         help="checkpoint path (default: models/best_<model>.pt)")
     args = parser.parse_args()
@@ -117,8 +117,16 @@ def main() -> None:
     valid_loader = make_loader(config.VALID_DIR, False, args.batch_size, args.img_size, args.num_workers)
     print(f"Train: {len(train_loader.dataset)} images | Valid: {len(valid_loader.dataset)} images")
 
+    # The classes are imbalanced (fewer fire images): weight the fire class
+    # by n_nofire / n_fire so that missing a fire costs as much as a false alarm.
+    targets = torch.tensor(train_loader.dataset.targets)
+    n_fire = int((targets == config.FIRE_CLASS_IDX).sum())
+    n_nofire = len(targets) - n_fire
+    pos_weight = torch.tensor([n_nofire / max(n_fire, 1)], device=config.DEVICE)
+    print(f"Fire images: {n_fire} | No-fire images: {n_nofire} | pos_weight = {pos_weight.item():.2f}")
+
     model = build_model(args.model).to(config.DEVICE)
-    criterion = nn.BCEWithLogitsLoss()
+    criterion = nn.BCEWithLogitsLoss(pos_weight=pos_weight)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=config.WEIGHT_DECAY)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.epochs)
 

@@ -3,6 +3,7 @@ Evaluate a trained model on the test set.
 
 Usage:
     python -m src.evaluate --weights models/best_efficientnet_b0.pt
+    python -m src.evaluate --analyst-only    # only the 233 hand-labelled test chips
 
 Output (in results/):
     metrics_<model>.json           accuracy, precision, recall, F1, AUC
@@ -11,6 +12,7 @@ Output (in results/):
 """
 
 import argparse
+import csv
 import json
 from pathlib import Path
 
@@ -87,12 +89,26 @@ def main() -> None:
     parser.add_argument("--threshold", type=float, default=config.FIRE_THRESHOLD)
     parser.add_argument("--batch-size", type=int, default=config.BATCH_SIZE)
     parser.add_argument("--num-workers", type=int, default=config.NUM_WORKERS)
+    parser.add_argument("--analyst-only", action="store_true",
+                        help="evaluate only on the test chips labelled by hand by an analyst")
     args = parser.parse_args()
 
     config.ensure_dirs()
     model, ckpt = load_checkpoint(args.weights)
     name = ckpt["model_name"]
     loader = make_loader(config.TEST_DIR, False, args.batch_size, ckpt["img_size"], args.num_workers)
+
+    if args.analyst_only:
+        # Keep only the chips whose label comes from the analyst review
+        with open(config.RESULTS_DIR / "dataset_cleaning.csv", newline="") as f:
+            reviewed = {row["file_name"] for row in csv.DictReader(f)
+                        if row["reason"] == "analyst label"}
+        dataset = loader.dataset
+        dataset.samples = [s for s in dataset.samples if Path(s[0]).name in reviewed]
+        dataset.imgs = dataset.samples
+        dataset.targets = [label for _, label in dataset.samples]
+        name = f"{name}_analyst"
+        print(f"Analyst-reviewed test chips: {len(dataset.samples)}")
 
     y_true, y_prob = predict_loader(model, loader)
     metrics = compute_metrics(y_true, y_prob, args.threshold)

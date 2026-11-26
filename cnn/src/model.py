@@ -27,7 +27,7 @@ class BaselineCNN(nn.Module):
     Simple CNN built from scratch:
         4 x [Conv3x3 -> BatchNorm -> ReLU -> MaxPool]  then  GAP -> Dropout -> FC
 
-    Input  : (B, 3, 224, 224)
+    Input  : (B, 3, H, W)   any size (each block halves H and W)
     Output : (B, 1) logit
     """
 
@@ -43,10 +43,10 @@ class BaselineCNN(nn.Module):
             )
 
         self.features = nn.Sequential(
-            block(3, 32),     # 224 -> 112
-            block(32, 64),    # 112 -> 56
-            block(64, 128),   # 56  -> 28
-            block(128, 256),  # 28  -> 14
+            block(3, 32),     # H   -> H/2
+            block(32, 64),    # H/2 -> H/4
+            block(64, 128),   # H/4 -> H/8
+            block(128, 256),  # H/8 -> H/16
         )
         self.pool = nn.AdaptiveAvgPool2d(1)
         self.classifier = nn.Sequential(
