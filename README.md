@@ -16,40 +16,47 @@ Satellite image ──► [CNN] ──► fire / no fire ──► [LSTM] ──
 
 ## Module 1/3 — CNN Fire Detection on Satellite Imagery
 
-*Owner: OUALI Ahmed Yacine*
+*Owner: OUALI Ahmed Yacine* · full documentation: [cnn/README.md](cnn/README.md)
 
 ### 🎯 Objective
 
-- **Input:** a satellite image.
+- **Input:** a Sentinel-2 satellite image.
 - **Output:** **fire** or **no fire** (`wildfire` / `nowildfire`), with the probability `P(fire)`.
 
 ### 📦 Dataset
 
-**Wildfire Prediction Dataset (Satellite Images)** on Kaggle  
-<https://www.kaggle.com/datasets/abdelghaniaaba/wildfire-prediction-dataset>
+**California Sentinel-2 Active-Fire Dataset** (v1.0, CC BY 4.0) — Zenodo: <https://zenodo.org/records/22713948>
 
-- About 42,850 RGB images, 350×350 px, from Québec, Canada
-- 2 classes: `wildfire`, `nowildfire`
-- Already split into `train/`, `valid/` and `test/`
+- 2,148 Sentinel-2 images of **25 California wildfires** (2020–2026), 512 × 512 px at 20 m per pixel
+- **False colour** (SWIR2, SWIR1, NIR): active fire appears bright orange / red
+- A mask of the burning pixels for each image, and 233 test images re-labelled by hand by an analyst
+- **Split by fire**: 18 fires for training, 3 for validation, 4 for test, so the test fires are never seen during training
 
-#### Download
-
-From the `cnn/` folder (no Kaggle API key needed):
+From the `cnn/` folder:
 
 ```bash
 python -m src.download_dataset
 ```
 
-Expected structure:
+The script downloads the archive (937 MB, md5 checked), converts each mask into a label (`wildfire` if the image contains burning pixels, otherwise `nowildfire`), cleans the labels and builds `cnn/data/{train,valid,test}/{wildfire,nowildfire}/`.
 
-```
-cnn/data/
-├── train/{wildfire,nowildfire}/   30,249 images
-├── valid/{wildfire,nowildfire}/    6,300 images
-└── test/{wildfire,nowildfire}/     6,299 images
-```
+### 🧹 Cleaning
 
-> ⚠️ 2 images in the dataset are corrupted. Run `python -m src.clean_dataset` to remove them before training.
+| Check | Result |
+|---|---|
+| Corrupted images / exact duplicates | 0 / 0 |
+| Masks consistent with the dataset's summary table | 2,148 / 2,148 |
+| Automatic fire labels confirmed by the analyst | 38 % for fires < 10 px, 60 % for 10–99 px, 95 % for ≥ 100 px |
+
+- Images with **1 to 9 fire pixels are removed** (unreliable labels): −151 in train / valid, −20 in test.
+- On the test set, the **analyst's hand labels replace the automatic labels** (24 corrections).
+- Every decision is logged in [`cnn/results/dataset_cleaning.csv`](cnn/results/dataset_cleaning.csv).
+
+| Set | wildfire | nowildfire | Total |
+|---|---|---|---|
+| train | 419 | 922 | 1,341 |
+| valid | 115 | 109 | 224 |
+| test | 114 | 298 | 412 |
 
 ### 🧠 Model
 
@@ -60,27 +67,29 @@ Two approaches are compared:
 
 | Setting | Baseline CNN | EfficientNet-B0 |
 |---|---|---|
-| Input size | 128 × 128 | 128 × 128 |
+| Input size | 384 × 384 | 384 × 384 |
 | Augmentation | flips, rotation, colour jitter | flips, rotation, colour jitter |
-| Loss | Binary Cross-Entropy | Binary Cross-Entropy |
+| Loss | Binary Cross-Entropy, fire class weighted × 2.2 | Binary Cross-Entropy, fire class weighted × 2.2 |
 | Optimizer | AdamW, lr = 1e-3 | AdamW, lr = 3e-4 |
 | Scheduler | Cosine annealing | Cosine annealing |
-| Epochs | 8 | 4 |
-| Batch size | 32 | 32 |
-| Parameters | ~0.4 M | ~4 M |
+| Epochs | 6 (early stopping) | 8 |
+| Batch size | 16 | 16 |
+| Parameters | 0.39 M | 4.01 M |
 
-Both models were trained on CPU (AMD Ryzen 7 PRO 4750U, no GPU). The input size was reduced from 224 to 128 px to keep training time reasonable (about 1h30 for the baseline and 2 to 3 hours for EfficientNet-B0). The best epoch is selected on the validation F1 score.
+Both models were trained on CPU (AMD Ryzen 7 PRO 4750U, no GPU). The best epoch is selected on the validation F1 score.
 
 ### 📊 Results
 
-Test set: 6,299 images never seen during training (3,479 `wildfire`, 2,820 `nowildfire`), decision threshold 0.5.
+Test set: 412 images from 4 fires never seen during training (114 `wildfire`, 298 `nowildfire`), decision threshold 0.5.
 
 | Model | Accuracy | Precision | Recall | F1 | AUC |
 |---|---|---|---|---|---|
-| Baseline CNN | 97.59 % | 98.37 % | 97.24 % | 0.978 | 0.9973 |
-| **EfficientNet-B0** | **98.70 %** | **99.42 %** | **98.22 %** | **0.988** | **0.9993** |
+| Baseline CNN | 76.70 % | 55.42 % | 80.70 % | 0.657 | 0.8767 |
+| **EfficientNet-B0** | **93.20 %** | **85.25 %** | **91.23 %** | **0.881** | **0.9821** |
 
-> In fire detection, **recall** is the priority metric: a missed fire (false negative) costs far more than a false alarm. EfficientNet-B0 misses 62 of the 3,479 fire images, against 96 for the baseline, so it is the model used by the rest of the pipeline.
+On the 233 test images labelled by hand by the analyst, EfficientNet-B0 reaches 93.13 % accuracy and **94.55 % recall** (52 of 55 fires detected).
+
+> In fire detection, **recall** is the priority metric: a missed fire costs far more than a false alarm. EfficientNet-B0 misses 10 of the 114 test fires, against 22 for the baseline, and raises 18 false alarms against 74, so it is the model used by the rest of the pipeline.
 
 | Training curves | Confusion matrix | ROC curve |
 |---|---|---|
@@ -88,14 +97,16 @@ Test set: 6,299 images never seen during training (3,479 `wildfire`, 2,820 `nowi
 
 #### Grad-CAM (explanation of the decisions)
 
-Grad-CAM is not an output of the module. It is used only to explain the decisions: it shows which regions of the image drove the "fire" prediction, to check that the model looks at sensible areas.
+Grad-CAM is not an output of the module. It shows which regions of the image drove the "fire" prediction: on fire images, the highlighted areas are on the active fires.
 
 ![Grad-CAM examples](cnn/results/gradcam_examples.png)
 
 #### ⚠️ Limitations
 
-- The `wildfire` images show **areas where wildfires occurred** (mostly forest), while most `nowildfire` images show urban areas. Part of what the model learns is therefore "forest vs. city", not active flames.
-- Images were resized to 128 px for CPU training; a GPU and 224 px inputs would likely improve the results further.
+- All images are Sentinel-2 false colour over California: other sensors, colours or regions are outside the training data.
+- The training labels come from an automatic infrared rule, even after cleaning.
+- Small dataset (1,341 training images, 18 fires); the test set covers 4 fires.
+- Most false alarms are recent burn scars or bright clouds, which also look bright in the infrared.
 
 ---
 

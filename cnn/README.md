@@ -2,99 +2,134 @@
 
 *Owner: OUALI Ahmed Yacine — FireWatch-AI project (ING4)*
 
-This document explains everything done for the CNN module: the data, the models, the training, the tests and the results.
+This document explains everything done for the CNN module: the data and its cleaning, the models, the training, the tests and the results.
 
 ---
 
-## 1. Role of the module in the project
+## 1. Role of the module
 
-The CNN is the **first step** of the FireWatch-AI pipeline:
+- **Input:** a Sentinel-2 satellite image.
+- **Output:** **fire** or **no fire** (`wildfire` / `nowildfire`), with the probability `P(fire)` between 0 and 1.
 
 ```
 Satellite image ──► [CNN] ──► fire / no fire ──► [LSTM] ──► predicted spread ──► [Decision Tree] ──► Alert level
 ```
 
-- **Input:** a satellite image.
-- **Output:** **fire** or **no fire** (`wildfire` / `nowildfire`), with the probability `P(fire)` between 0 and 1.
-
 ---
 
 ## 2. Dataset
 
-**Wildfire Prediction Dataset (Satellite Images)** — Kaggle, author *abdelghaniaaba*  
-<https://www.kaggle.com/datasets/abdelghaniaaba/wildfire-prediction-dataset>
+**California Sentinel-2 Active-Fire Dataset** (v1.0, CC BY 4.0) — Zenodo: <https://zenodo.org/records/22713948> · paper: <https://arxiv.org/abs/2609.16199>
 
-- RGB satellite images, 350 × 350 px, from Québec, Canada
-- 2 classes: `wildfire` (an area where a wildfire occurred) and `nowildfire`
-- Already split into 3 folders
+- 2,148 Sentinel-2 image chips of **25 California wildfires** (2020–2026)
+- **512 × 512 px at 20 m per pixel** (about 10 km × 10 km per image)
+- **False colour: R = B12 (SWIR2), G = B11 (SWIR1), B = B8A (NIR)**. Active fire emits strongly in the short-wave infrared, so flames appear bright orange / red
+- One mask per image marking the burning pixels (`0` background, `1` active fire, `255` no data), and **233 test images re-labelled by hand** by an analyst
 
-### 2.1 Download
+### 2.1 Download and preparation
 
-The dataset is downloaded with `kagglehub`, which does not need a Kaggle API key:
+From the `cnn/` folder:
 
 ```bash
 python -m src.download_dataset
 ```
 
-The script downloads the archive and copies `train/`, `valid/` and `test/` into `cnn/data/`. This folder is ignored by Git (about 1.5 GB).
+The script downloads the archive (937 MB, md5 checked), converts the masks into fire / no-fire labels, cleans the labels (section 2.3) and builds:
 
-### 2.2 Cleaning
+```
+cnn/data/
+├── train/{wildfire,nowildfire}/
+├── valid/{wildfire,nowildfire}/
+└── test/{wildfire,nowildfire}/
+```
 
-Some files of the dataset are truncated and crash the image reader during training. `src/clean_dataset.py` opens and fully decodes every image, and deletes the ones that fail.
+**Label of an image:** `wildfire` if its mask contains active-fire pixels, `nowildfire` if it contains none. The no-fire images come from the same areas and dates as the fire images (forest, shrubland, burn scars, smoke, clouds), so the model has to find the fire itself, not a type of landscape.
 
-**Result: 2 corrupted images out of 42,850** were found and removed:
+### 2.2 Split by fire
 
-- `test/wildfire/-73.15884,46.38819.jpg`
-- `train/nowildfire/-114.152378,51.027198.jpg`
+The official split is kept. It puts **whole fires** in each set, so the test fires are **never seen during training**:
 
-### 2.3 Final split
+| Set | Fires |
+|---|---|
+| train | 18 fires |
+| valid | 3 fires (Castle, McCash, Bobcat) |
+| test | 4 fires (Slater, Hopkins, Caldwell, Windy) |
 
-| Split | wildfire | nowildfire | Total | Role |
-|---|---|---|---|---|
-| train | 15,750 | 14,499 | **30,249** | the model learns from these images |
-| valid | 3,480 | 2,820 | **6,300** | checked after each epoch, selects the best model |
-| test | 3,479 | 2,820 | **6,299** | final score, never seen during training |
+### 2.3 Cleaning
 
-The classes are roughly balanced (52 % / 48 % in train), so no class weighting was needed.
+**Integrity checks:**
+
+| Check | Result |
+|---|---|
+| Archive (md5) | correct |
+| Corrupted images | 0 |
+| Exact duplicate images (MD5 hash) | 0 |
+| Masks consistent with the dataset's summary table | 2,148 / 2,148 |
+| No-data areas | always < 50 % of the image (4 % on average) |
+
+**Reliability of the automatic fire labels**, measured against the analyst's hand labels (233 test images):
+
+| Size of the fire in the automatic mask | Confirmed by the analyst |
+|---|---|
+| fewer than 10 pixels | **38 %** (9 / 24) |
+| 10 to 99 pixels | 60 % (9 / 15) |
+| 100 pixels or more | **95 %** (36 / 38) |
+
+Very small automatic "fires" are mostly bright clouds, smoke or reflections. **Cleaning rules:**
+
+1. Images with **1 to 9 fire pixels are removed** from train and valid (151 images): they cannot be trusted as fire nor as no fire.
+2. On the test set, the **analyst label replaces the automatic label** for the 233 hand-checked images (**24 labels corrected**).
+3. Uncertain test images (1 to 9 fire pixels) not checked by the analyst are removed (20 images).
+
+Every image and every decision is logged in [`results/dataset_cleaning.csv`](results/dataset_cleaning.csv).
+
+**Final dataset (1,977 images):**
+
+| Set | wildfire | nowildfire | Total |
+|---|---|---|---|
+| train | 419 | 922 | **1,341** |
+| valid | 115 | 109 | **224** |
+| test | 114 | 298 | **412** |
+
+The 233 analyst-checked test images (55 fire, 178 no fire) are also evaluated separately as a **hand-verified subset**.
 
 ### 2.4 Pre-processing and augmentation
 
 | Step | Train | Valid / Test |
 |---|---|---|
-| Resize | 128 × 128 | 128 × 128 |
+| Resize 512 → 384 × 384 | ✅ | ✅ |
 | Horizontal + vertical flip | ✅ random | – |
 | Rotation (up to 90°) | ✅ random | – |
 | Colour jitter (brightness, contrast, saturation ±20 %) | ✅ random | – |
 | Normalisation (ImageNet mean / std) | ✅ | ✅ |
 
-Satellite images have no fixed "up" direction, so flips and rotations create realistic new examples. Colour jitter makes the model robust to lighting and sensor differences.
+The fires are small (median 79 burning pixels out of 262,144), so the images are kept at a high resolution (384 px).
 
 ---
 
 ## 3. Models
 
-Two approaches were compared. Both output **one logit**, and `P(fire) = sigmoid(logit)`.
+Two approaches are compared. Both output **one logit**, and `P(fire) = sigmoid(logit)`.
 
 ### 3.1 Baseline CNN (built from scratch)
 
 ```
-Input (3 × 128 × 128)
- → [Conv 3×3, 32]  → BatchNorm → ReLU → MaxPool   (64 × 64)
- → [Conv 3×3, 64]  → BatchNorm → ReLU → MaxPool   (32 × 32)
- → [Conv 3×3, 128] → BatchNorm → ReLU → MaxPool   (16 × 16)
- → [Conv 3×3, 256] → BatchNorm → ReLU → MaxPool   (8 × 8)
+Input (3 × 384 × 384)
+ → [Conv 3×3, 32]  → BatchNorm → ReLU → MaxPool   (192 × 192)
+ → [Conv 3×3, 64]  → BatchNorm → ReLU → MaxPool   (96 × 96)
+ → [Conv 3×3, 128] → BatchNorm → ReLU → MaxPool   (48 × 48)
+ → [Conv 3×3, 256] → BatchNorm → ReLU → MaxPool   (24 × 24)
  → Global Average Pooling → Dropout(0.5) → Linear(256 → 1)
 ```
 
-**0.39 M parameters.** It is the reference: what a simple CNN can learn on its own.
+**0.39 M parameters.** The reference: what a simple CNN can learn on its own.
 
 ### 3.2 EfficientNet-B0 (transfer learning)
 
-- Pre-trained on ImageNet (1.2 M natural images), loaded with the `timm` library.
-- The original 1000-class head is replaced by a single output.
-- The whole network is fine-tuned on the wildfire images.
+- Pre-trained on ImageNet, loaded with the `timm` library.
+- The 1000-class head is replaced by a single output, and the whole network is fine-tuned.
 
-**4.01 M parameters.** The pre-trained filters already recognise textures and shapes, so the model learns faster and better than the baseline.
+**4.01 M parameters.**
 
 ---
 
@@ -104,144 +139,126 @@ Input (3 × 128 × 128)
 
 | Setting | Baseline CNN | EfficientNet-B0 |
 |---|---|---|
-| Input size | 128 × 128 | 128 × 128 |
-| Loss | Binary Cross-Entropy (with logits) | Binary Cross-Entropy (with logits) |
+| Input size | 384 × 384 | 384 × 384 |
+| Loss | Binary Cross-Entropy (with logits), fire class weighted × 2.2 | same |
 | Optimizer | AdamW, lr = 1e-3, weight decay 1e-4 | AdamW, lr = 3e-4, weight decay 1e-4 |
 | Scheduler | Cosine annealing | Cosine annealing |
-| Epochs | 8 | 4 |
-| Batch size | 32 | 32 |
+| Epochs | 8 max, early stopping (patience 4) → stopped after 6 | 8 |
+| Batch size | 16 | 16 |
 | Model selection | best validation F1 | best validation F1 |
-| Early stopping | patience 4 (not triggered) | patience 4 (not triggered) |
 | Random seed | 42 | 42 |
 
-### 4.2 Hardware and why 128 px
+**Class weighting:** the training set has 2.2 times more no-fire images (922) than fire images (419). The fire class is weighted by `n_nofire / n_fire = 2.2` in the loss, so that the model does not neglect fires.
 
-Training ran on a laptop **CPU** (AMD Ryzen 7 PRO 4750U, 8 cores, no NVIDIA GPU). Speed per epoch (224 px: estimated with a benchmark before training; 128 px: measured during the real training):
+**Hardware:** laptop CPU (AMD Ryzen 7 PRO 4750U, no GPU). About 15 to 18 min per epoch for EfficientNet-B0 and 11 to 13 min for the baseline.
 
-| Model | 224 px (estimated) | 128 px (measured) |
-|---|---|---|
-| Baseline CNN | ~28 min / epoch | ~11 min / epoch |
-| EfficientNet-B0 | ~60 min / epoch | ~30 min / epoch |
-
-At 224 px, training EfficientNet-B0 properly would have taken about 10 hours, so the input size was reduced to **128 px**. Real training time: about **1h30** for the baseline and **2 to 3 hours** for EfficientNet-B0.
-
-### 4.3 Training history (validation set)
-
-**Baseline CNN**
-
-| Epoch | Train loss | Train F1 | Valid loss | Valid accuracy | Valid precision | Valid recall | Valid F1 |
-|---|---|---|---|---|---|---|---|
-| 1 | 0.2305 | 0.9148 | 0.4323 | 0.8089 | 0.9699 | 0.6750 | 0.7960 |
-| 2 | 0.1903 | 0.9307 | 0.1420 | 0.9524 | 0.9441 | 0.9713 | 0.9575 |
-| 3 | 0.1743 | 0.9367 | 0.2359 | 0.9048 | 0.9915 | 0.8348 | 0.9064 |
-| 4 | 0.1616 | 0.9414 | 0.2014 | 0.9197 | 0.9837 | 0.8690 | 0.9228 |
-| 5 | 0.1477 | 0.9472 | 0.1309 | 0.9495 | 0.9294 | 0.9833 | 0.9556 |
-| 6 | 0.1359 | 0.9526 | 0.1115 | 0.9606 | 0.9496 | 0.9807 | 0.9649 |
-| 7 | 0.1233 | 0.9576 | 0.1026 | 0.9641 | 0.9808 | 0.9537 | 0.9671 |
-| **8** | 0.1154 | 0.9585 | **0.0901** | **0.9678** | 0.9740 | 0.9675 | **0.9707** ✅ |
-
-The validation score goes up and down during the first epochs (normal with a high learning rate), then stabilises as the cosine scheduler lowers the learning rate. The best model is the last epoch.
-
-![Baseline training curves](results/training_curves_baseline.png)
+### 4.2 Training history (validation set)
 
 **EfficientNet-B0**
 
-| Epoch | Train loss | Train F1 | Valid loss | Valid accuracy | Valid precision | Valid recall | Valid F1 |
-|---|---|---|---|---|---|---|---|
-| 1 | 0.2890 | 0.9395 | 0.1169 | 0.9563 | 0.9917 | 0.9287 | 0.9592 |
-| 2 | 0.1090 | 0.9660 | 0.0599 | 0.9797 | 0.9864 | 0.9767 | 0.9815 |
-| 3 | 0.0687 | 0.9773 | 0.0521 | 0.9810 | 0.9915 | 0.9739 | 0.9826 |
-| **4** | 0.0529 | 0.9817 | **0.0499** | **0.9832** | 0.9918 | 0.9776 | **0.9847** ✅ |
-
-After a single epoch, EfficientNet-B0 is already close to the best baseline result, thanks to pre-training. The validation loss decreases at every epoch and stays close to the training loss: **no sign of overfitting**.
+| Epoch | Train loss | Train F1 | Valid loss | Valid F1 | Valid recall |
+|---|---|---|---|---|---|
+| 1 | 1.8468 | 0.6254 | 2.2452 | 0.7006 | 0.9565 |
+| 2 | 0.8110 | 0.7566 | 0.3841 | 0.9474 | 0.9391 |
+| 3 | 0.5403 | 0.8205 | 0.5381 | 0.8880 | 0.9304 |
+| 4 | 0.5892 | 0.8081 | 0.4546 | 0.8340 | 0.9391 |
+| 5 | 0.3741 | 0.8581 | 0.4247 | 0.8807 | 0.9304 |
+| **6** | 0.2801 | 0.8894 | **0.2971** | **0.9511** ✅ | 0.9304 |
+| 7 | 0.2598 | 0.8975 | 0.2856 | 0.9185 | 0.9304 |
+| 8 | 0.2328 | 0.9023 | 0.2892 | 0.9351 | 0.9391 |
 
 ![EfficientNet-B0 training curves](results/training_curves_efficientnet_b0.png)
 
-The full log of both trainings is in [`results/training_log.txt`](results/training_log.txt).
+**Baseline CNN**
+
+| Epoch | Train loss | Train F1 | Valid loss | Valid F1 | Valid recall |
+|---|---|---|---|---|---|
+| 1 | 0.8897 | 0.5300 | 1.0246 | 0.6631 | 0.5391 |
+| **2** | 0.8151 | 0.5894 | **0.7210** | **0.7769** ✅ | 0.8783 |
+| 3 | 0.7501 | 0.6378 | 0.8593 | 0.7219 | 0.9478 |
+| 4 | 0.6954 | 0.6644 | 0.8525 | 0.7128 | 0.5826 |
+| 5 | 0.6891 | 0.6674 | 0.7323 | 0.7357 | 0.8957 |
+| 6 | 0.6563 | 0.6720 | 0.7674 | 0.7708 | 0.6435 |
+
+Early stopping after epoch 6 (no improvement for 4 epochs).
+
+![Baseline training curves](results/training_curves_baseline.png)
+
+The validation scores vary from one epoch to the next because the validation set is small (224 images, 3 fires). The full log is in [`results/training_log.txt`](results/training_log.txt).
 
 ---
 
-## 5. Results on the test set
+## 5. Results
 
-Test set: **6,299 images never seen during training** (3,479 `wildfire`, 2,820 `nowildfire`). Decision threshold: `P(fire) ≥ 0.5`.
-
-### 5.1 Metrics
+### 5.1 Test set (412 images, 4 fires never seen during training)
 
 | Model | Accuracy | Precision | Recall | F1 | AUC |
 |---|---|---|---|---|---|
-| Baseline CNN | 97.59 % | 98.37 % | 97.24 % | 0.978 | 0.9973 |
-| **EfficientNet-B0** | **98.70 %** | **99.42 %** | **98.22 %** | **0.988** | **0.9993** |
+| Baseline CNN | 76.70 % | 55.42 % | 80.70 % | 0.657 | 0.8767 |
+| **EfficientNet-B0** | **93.20 %** | **85.25 %** | **91.23 %** | **0.881** | **0.9821** |
 
-- **Accuracy**: share of images classified correctly.
-- **Precision**: when the model says "fire", how often it is right.
-- **Recall**: share of real fires that the model detects. **This is the most important metric**: a missed fire is much more dangerous than a false alarm.
-- **AUC**: quality of the ranking of probabilities, whatever the threshold (1.0 = perfect).
+### 5.2 Hand-verified subset (233 test images labelled by an analyst)
 
-### 5.2 Confusion matrices
+| Model | Accuracy | Precision | Recall | F1 | AUC |
+|---|---|---|---|---|---|
+| Baseline CNN | 78.54 % | 52.81 % | 85.45 % | 0.653 | 0.8962 |
+| **EfficientNet-B0** | **93.13 %** | **80.00 %** | **94.55 %** | **0.867** | **0.9855** |
+
+- **Recall** (share of real fires detected) is the most important metric: a missed fire is much more dangerous than a false alarm.
+- **Precision** is lower than recall: the model raises some false alarms. Looking at the 18 false alarms of EfficientNet-B0 on the test set: most are **recent burn scars** (dark burned ground just after a fire), a few contain **bright clouds or haze**, and many are borderline (P(fire) between 0.50 and 0.65).
+
+### 5.3 Confusion matrices (test set)
 
 | | Baseline CNN | EfficientNet-B0 |
 |---|---|---|
-| Fires detected (true positives) | 3,383 | **3,417** |
-| **Fires missed (false negatives)** | 96 | **62** |
-| False alarms (false positives) | 56 | **20** |
-| No-fire correct (true negatives) | 2,764 | **2,800** |
-
-EfficientNet-B0 misses **35 % fewer fires** (62 vs 96) and raises **64 % fewer false alarms** (20 vs 56).
+| Fires detected (true positives) | 92 | **104** |
+| **Fires missed (false negatives)** | 22 | **10** |
+| False alarms (false positives) | 74 | **18** |
+| No-fire correct (true negatives) | 224 | **280** |
 
 | Baseline CNN | EfficientNet-B0 |
 |---|---|
 | ![](results/confusion_matrix_baseline.png) | ![](results/confusion_matrix_efficientnet_b0.png) |
 | ![](results/roc_curve_baseline.png) | ![](results/roc_curve_efficientnet_b0.png) |
 
-### 5.3 Model chosen
+### 5.4 Model chosen
 
-**EfficientNet-B0** is better on every metric, so it is the default model of the module (`models/best_efficientnet_b0.pt`) and the one used by the rest of the pipeline.
+**EfficientNet-B0** is better on every metric: it misses fewer than half as many fires (10 vs 22) and raises four times fewer false alarms (18 vs 74). Pre-training on ImageNet makes the difference on a small dataset (1,341 training images). It is the default model of the module (`models/best_efficientnet_b0.pt`).
 
 ---
 
-## 6. Explaining the decisions with Grad-CAM
+## 6. Does the model look at the fire? (Grad-CAM)
 
-The output of the module is only **fire / no fire**. Grad-CAM is not an output: it is used to **explain** the decisions and check that the model looks at sensible areas of the image.
-
-### 6.1 How it works
+Grad-CAM shows which regions of the image drove the "fire" decision (red = strong contribution). It is not an output of the module: it is used to check that the model looks at sensible areas.
 
 1. Take the last convolutional layer of the network (`conv_head` for EfficientNet-B0).
 2. Compute the gradient of the "fire" output with respect to this layer.
-3. Weight each feature map by its average gradient and sum them → a heatmap of the regions that drove the "fire" decision (red = strong contribution).
-
-### 6.2 Examples
-
-Left: image with its true label and the prediction. Right: Grad-CAM heatmap.
+3. Weight each feature map by its average gradient and sum them → heatmap.
 
 ![Grad-CAM examples](results/gradcam_examples.png)
 
-On fire images, the heatmap covers the burned areas. On no-fire images (urban areas), `P(fire)` is 0.00 and the heatmap stays empty.
+On fire images, the red areas are **on the active fire** (the small orange / red spots). On no-fire images, `P(fire)` stays close to 0; Grad-CAM still highlights the "most suspicious" region of the image, because the heatmap is normalised per image.
+
+**Test on an image from outside the dataset:** on a real satellite image of an active wildfire found online (false colour, different date and place), the crop centred on the fire gets **P(fire) = 100 %**, and crops of forest, mountains or smoke without fire get **less than 5 %**. Grad-CAM points to the flames.
 
 ---
 
 ## 7. Using the model
 
-The public function of the module is `detect_fire()` in `src/predict.py`:
-
 ```python
 from src.predict import detect_fire
 
-result = detect_fire("tile.jpg")
+result = detect_fire("chip.png")
 
 result["label"]             # "wildfire" | "nowildfire"
-result["fire_probability"]  # float in [0, 1]
+result["fire_probability"]  # float in [0, 1], 4 decimals (e.g. 0.9807 = 98.07 %)
 ```
-
-- The model is loaded once and kept in memory, so repeated calls are fast.
-- By default it uses `models/best_efficientnet_b0.pt`.
 
 From the command line:
 
 ```bash
-python -m src.predict --image path/to/tile.jpg
+python -m src.predict --image path/to/chip.png
 ```
-
-This prints the result as JSON, for example:
 
 ```json
 {
@@ -250,29 +267,31 @@ This prints the result as JSON, for example:
 }
 ```
 
+The model expects **Sentinel-2 images in the same false colour** (B12, B11, B8A). Normal-colour photos are outside what it was trained on.
+
 ---
 
 ## 8. Tests and checks
 
 | Check | Result |
 |---|---|
-| All 10 Python files compile | ✅ |
-| Full pipeline on a small fake dataset (train → evaluate → Grad-CAM → predict) before using the real data | ✅ |
-| Same pipeline after moving the code into `cnn/` (paths, loaders, both models, save / reload, `detect_fire`) | ✅ |
-| Training and evaluation of both models finished without error | ✅ (exit code 0) |
-| `detect_fire()` on 40 random `wildfire` test images | **40 / 40** detected |
-| `detect_fire()` on 40 random `nowildfire` test images | **39 / 40** correct |
-| Output of `detect_fire()` | only `label` and `fire_probability` |
-| Command line on one fire / one no-fire image | `wildfire` (1.00) / `nowildfire` (0.002) |
-| Grad-CAM figure checked visually | heatmaps on burned areas, none on urban images |
+| All Python files compile | ✅ |
+| Dataset cleaning: corrupted, duplicates, masks vs summary table | 0 / 0 / 2,148 consistent |
+| Training and evaluation of both models | finished without error (exit code 0) |
+| Test metrics recomputed and compared with the saved JSON files | identical |
+| Grad-CAM on fire images | red areas on the active fires |
+| `detect_fire()` on the 3 example images of the interface | large fire 100 %, small fire (145 px) 100 %, no fire 0.00 % |
+| Image from outside the dataset (real active wildfire) | fire crop 100 %, forest / mountains / smoke < 5 % |
 
 ---
 
 ## 9. Limitations
 
-- **What "wildfire" means in this dataset.** The `wildfire` images show areas where wildfires occurred (mostly forest), and most `nowildfire` images show cities and industrial areas. Part of what the model learns is therefore "forest vs. city" and not active flames or smoke. A dataset with active fires and more forest images in the `nowildfire` class would be a harder and more realistic test.
-- **Reduced resolution.** Images were resized from 350 to 128 px to train on CPU. A GPU and 224 px inputs would likely improve the results.
-- **Fixed threshold.** The threshold 0.5 was not tuned. Lowering it would increase recall (fewer missed fires) at the cost of more false alarms.
+- **One region, one satellite.** All images are Sentinel-2 false colour over California. Other sensors, colours or regions are outside the training data.
+- **Automatic training labels.** Even after cleaning, the training labels come from an infrared rule, not from a human. The rule is confirmed for 95 % of large fires but only 60 % of medium ones (10 to 99 pixels).
+- **Small dataset.** 1,341 training images from 18 fires; the test set covers 4 fires. The scores would vary with other fires.
+- **False alarms on burn scars and clouds.** Recently burned ground and bright clouds can look like active fire in the infrared; they cause most false alarms. The images are not cloud-masked.
+- **Fixed threshold.** The threshold 0.5 was not tuned. Lowering it would increase recall at the cost of more false alarms.
 
 ---
 
@@ -284,12 +303,12 @@ From the project root, with the virtual environment created from `requirements.t
 venv\Scripts\activate
 cd cnn
 python -m src.download_dataset
-python -m src.clean_dataset
-python -m src.train --model baseline --epochs 8 --lr 1e-3 --img-size 128
-python -m src.evaluate --weights models/best_baseline.pt
-python -m src.train --model efficientnet_b0 --epochs 4 --lr 3e-4 --img-size 128
+python -m src.train --model efficientnet_b0 --epochs 8
 python -m src.evaluate --weights models/best_efficientnet_b0.pt
-python -m src.gradcam --weights models/best_efficientnet_b0.pt --n 8
+python -m src.evaluate --weights models/best_efficientnet_b0.pt --analyst-only
+python -m src.train --model baseline --epochs 8 --lr 1e-3
+python -m src.evaluate --weights models/best_baseline.pt
+python -m src.gradcam --n 8
 ```
 
 On Windows, add `--num-workers 0` if the data loaders fail to start.
@@ -300,16 +319,16 @@ On Windows, add `--num-workers 0` if the data loaders fail to start.
 cnn/
 ├── src/
 │   ├── config.py            paths and hyper-parameters
-│   ├── download_dataset.py  dataset download (kagglehub)
-│   ├── clean_dataset.py     removes corrupted images
+│   ├── download_dataset.py  download, label conversion and cleaning
+│   ├── clean_dataset.py     checks for corrupted images
 │   ├── dataset.py           data loaders and augmentations
 │   ├── model.py             baseline CNN, EfficientNet-B0, save / load
-│   ├── train.py             training loop, early stopping, curves
+│   ├── train.py             training loop, class weighting, early stopping, curves
 │   ├── evaluate.py          test metrics, confusion matrix, ROC curve
 │   ├── gradcam.py           Grad-CAM heatmaps (explanation figure)
-│   └── predict.py           detect_fire(): API for the other modules
-├── results/                 curves, metrics, figures, training log
-├── models/                  trained weights (.pt, not on GitHub)
+│   └── predict.py           detect_fire(): fire / no fire for one image
+├── results/                 curves, metrics, figures, training log, cleaning log
+├── models/                  trained weights (best_efficientnet_b0.pt is on GitHub)
 └── data/                    dataset (not on GitHub)
 ```
 

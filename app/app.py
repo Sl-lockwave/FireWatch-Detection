@@ -2,7 +2,7 @@
 FireWatch-AI — test interface for the 3 models.
 
 Choose a model in the sidebar and test it:
-    - CNN            : satellite image  -> fire / no fire
+    - CNN            : Sentinel-2 image -> fire / no fire
     - LSTM           : starting fire + weather -> fire spread
     - Decision Tree  : situation values -> alert level
 
@@ -32,9 +32,13 @@ CNN_MODELS = {
     "EfficientNet-B0 (best)": ROOT / "cnn" / "models" / "best_efficientnet_b0.pt",
     "Baseline CNN": ROOT / "cnn" / "models" / "best_baseline.pt",
 }
+# Test chips of the California Sentinel-2 Active-Fire dataset (CC BY 4.0),
+# from fires never seen during training
+EXAMPLES_DIR = Path(__file__).resolve().parent / "examples"
 EXAMPLES = {
-    "Example: fire": ROOT / "decision_tree" / "demo_images" / "feu.jpg",
-    "Example: no fire": ROOT / "decision_tree" / "demo_images" / "sans_feu.jpg",
+    "Example: large fire": EXAMPLES_DIR / "fire_large_windy_2021-09-25.png",
+    "Example: small fire": EXAMPLES_DIR / "fire_small_hopkins_2020-09-29.png",
+    "Example: no fire": EXAMPLES_DIR / "no_fire_caldwell_2020-08-15.png",
 }
 TEST_DIR = ROOT / "cnn" / "data" / "test"
 
@@ -76,7 +80,8 @@ def show_error(module: str, error: Exception) -> None:
 # --------------------------------------------------------------------------- #
 def page_cnn() -> None:
     st.header("CNN — Fire detection")
-    st.write("Input: a satellite image. Output: **fire** or **no fire**.")
+    st.write("Input: a Sentinel-2 satellite image (false colour: SWIR2, SWIR1, NIR). "
+             "Output: **fire** or **no fire**.")
 
     available = {name: path for name, path in CNN_MODELS.items() if path.exists()}
     if not available:
@@ -90,7 +95,7 @@ def page_cnn() -> None:
     st.session_state.previous_source = source
     image_file = None
     if source == "Upload an image":
-        image_file = st.file_uploader("Satellite image", type=["jpg", "jpeg", "png"])
+        image_file = st.file_uploader("Sentinel-2 image", type=["jpg", "jpeg", "png"])
     elif source == "Example image":
         image_file = EXAMPLES[st.selectbox("Example", list(EXAMPLES))]
     else:
@@ -102,7 +107,9 @@ def page_cnn() -> None:
         # Changing the model keeps the same image, so both models can be compared on it.
         if st.button("Pick another image") or just_selected or "random_image" not in st.session_state:
             cls = random.choice(["wildfire", "nowildfire"])
-            st.session_state.random_image = random.choice(list((TEST_DIR / cls).glob("*.jpg")))
+            images = [p for p in (TEST_DIR / cls).iterdir()
+                      if p.suffix.lower() in (".png", ".jpg", ".jpeg")]
+            st.session_state.random_image = random.choice(images)
         image_file = st.session_state.random_image
         st.caption(f"True class: **{image_file.parent.name}** · file `{image_file.name}`")
 
