@@ -225,10 +225,6 @@ def page_vlm() -> None:
         show_error("VLM", error)
         return
     gpu = vlm.model_available()
-    if not gpu:
-        st.info("No GPU on this computer: LLaVA-1.5-7B (14 GB) cannot run here. The interface "
-                "shows the answers precomputed on a GPU for the 1,000 analysed photos; "
-                "any other photo gets the default value (Medium / Medium).")
 
     photo = choose_ground_photo("vlm")
     if photo is None:
