@@ -1,85 +1,65 @@
 """
-Build the training table of the decision tree.
+generate_data.py - Genere les scenarios d'entrainement de l'arbre.
 
-Each row = one scenario:
-  - a fire mask (random blobs, same size range as the CNN output)
-  - weather values drawn in the range of the Algerian Forest Fires dataset
-  - the spread predicted by the REAL LSTM of member 2
-  - the alert level given by the expert rules of alert_core.py
+Aucun dataset ne contient de niveaux d'alerte : le tableau est GENERE.
+Chaque ligne = un scenario (3 variables) + le niveau donne par les regles expertes.
 
-Run from the repo root:
-    python decision_tree/generate_data.py            # 3000 scenarios
-    python decision_tree/generate_data.py --n 5000
+    fire_probability : comme la sortie du CNN
+    wind_speed_kmh   : comme la sortie du VLM (10 / 25 / 45) ou continu (0-60)
+    humidity_percent : comme la sortie du VLM (25 / 50 / 80) ou continu (10-95)
+
+Usage :  python decision_tree/generate_data.py [--n 3000] [--seed 42]
 """
-
 import argparse
 
 import numpy as np
 import pandas as pd
 
-from alert_core import DATA_DIR, make_features, rule_based_level, load_lstm
+from alert_core import (DATA_DIR, SCENARIOS_CSV, HUMIDITY_PCT, WIND_KMH,
+                        rule_alert)
+
+NO_FIRE_SHARE = 0.20       # 20 % de scenarios sans feu
+VLM_VALUES_SHARE = 0.50    # moitie des scenarios avec les valeurs exactes du VLM
 
 
-def random_fire_mask(grid, rng):
-    """
-    Irregular fire mask like the CNN Grad-CAM output: 1 to 3 blobs, with an area
-    between 136 and 819 cells out of 1024 (range measured in cnn/README.md).
-    """
-    area = int(136 + 683 * rng.beta(1.5, 2.5))          # mean ~ 390 cells
-    yy, xx = np.mgrid[:grid, :grid]
-    field = np.zeros((grid, grid))
-    for _ in range(rng.integers(1, 4)):
-        cy, cx = rng.uniform(0, grid, size=2)
-        sigma = rng.uniform(3, 8)
-        field += rng.uniform(0.5, 1.0) * np.exp(-((yy - cy) ** 2 + (xx - cx) ** 2) / (2 * sigma ** 2))
-    cutoff = np.sort(field.ravel())[-area]               # keep the `area` highest cells
-    return (field >= cutoff).astype(np.uint8)
-
-
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--n", type=int, default=3000, help="number of scenarios")
-    parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--fire-share", type=float, default=0.8,
-                        help="share of scenarios where the CNN detects a fire")
-    args = parser.parse_args()
-
-    rng = np.random.default_rng(args.seed)
-    lstm = load_lstm()
-    grid = lstm.GRID
-
+def generate(n=3000, seed=42):
+    rng = np.random.default_rng(seed)
     rows = []
-    for i in range(args.n):
-        # Weather in the range of the Algerian dataset (the LSTM was trained on it)
-        wind = rng.uniform(6, 29)
-        humidity = rng.uniform(21, 90)
-        temperature = rng.uniform(22, 42)
-        wind_dir = rng.uniform(0, 360)
+    for _ in range(n):
+        # --- sortie du CNN
+        if rng.random() < NO_FIRE_SHARE:
+            p = rng.uniform(0.0, 0.5)                      # pas de feu
+        else:
+            if rng.random() < 0.5:
+                p = rng.uniform(0.5, 1.0)                  # feu, confirmation variable
+            else:
+                p = 0.5 + 0.5 * rng.beta(5, 1.5)           # feu, souvent bien confirme
 
-        if rng.random() < args.fire_share:            # the CNN detects a fire
-            prob = 0.5 + 0.5 * rng.beta(3, 1)
-            spread = lstm.predict_spread(random_fire_mask(grid, rng),
-                                         wind, wind_dir, humidity, steps=3)
-        else:                                          # the CNN sees no fire
-            prob = 0.5 * rng.beta(1, 3)
-            spread = None
+        # --- sortie du VLM (valeurs discretes) ou meteo continue
+        if rng.random() < VLM_VALUES_SHARE:
+            wind = rng.choice(list(WIND_KMH.values()))
+            hum = rng.choice(list(HUMIDITY_PCT.values()))
+        else:
+            wind = rng.uniform(0, 60)       # le VLM peut renvoyer 45 : plage elargie
+            hum = rng.uniform(10, 95)
 
-        f = make_features(prob, wind, humidity, temperature, spread)
-        f["niveau_alerte"] = rule_based_level(f)
-        rows.append(f)
-
-        if (i + 1) % 500 == 0:
-            print(f"  {i + 1}/{args.n} scenarios")
-
-    df = pd.DataFrame(rows).round(4)
-    DATA_DIR.mkdir(exist_ok=True)
-    out = DATA_DIR / "scenarios.csv"
-    df.to_csv(out, index=False)
-
-    print(f"\nSaved {len(df)} scenarios -> {out}")
-    print("\nAlert level distribution:")
-    print(df["niveau_alerte"].value_counts())
+        rows.append({
+            "fire_probability": round(float(p), 4),
+            "wind_speed_kmh": round(float(wind), 1),
+            "humidity_percent": round(float(hum), 1),
+            "alert": rule_alert(p, wind, hum),
+        })
+    return pd.DataFrame(rows)
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--n", type=int, default=3000)
+    ap.add_argument("--seed", type=int, default=42)
+    args = ap.parse_args()
+
+    df = generate(args.n, args.seed)
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    df.to_csv(SCENARIOS_CSV, index=False)
+    print(f"{len(df)} scenarios -> {SCENARIOS_CSV}")
+    print(df["alert"].value_counts().to_string())
