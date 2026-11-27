@@ -3,8 +3,8 @@ FireWatch-AI — test interface for the 3 models.
 
 Choose a model in the sidebar and test it:
     - CNN            : Sentinel-2 image -> fire / no fire
-    - LSTM           : starting fire + weather -> fire spread
-    - Decision Tree  : situation values -> alert level
+    - VLM            : ground-level photo -> wind speed and humidity
+    - Decision Tree  : fire_probability, wind_speed_kmh, humidity_percent -> alert level
 
 Run from the project root:
     streamlit run app/app.py
@@ -12,18 +12,15 @@ Run from the project root:
 
 import random
 import sys
+import tempfile
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import numpy as np
 import streamlit as st
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 # Each module is imported from its own folder, without changing its code
-for folder in ("cnn", "lstm/src", "decision_tree"):
+for folder in ("cnn", "vlm/src", "decision_tree"):
     path = str(ROOT / folder)
     if path not in sys.path:
         sys.path.insert(0, path)
@@ -41,6 +38,12 @@ EXAMPLES = {
     "Example: no fire": EXAMPLES_DIR / "no_fire_caldwell_2020-08-15.png",
 }
 TEST_DIR = ROOT / "cnn" / "data" / "test"
+# Ground-level photos analysed by the VLM (downloaded with app/download_ground_photos.py,
+# not on GitHub: the Kaggle licence of these photos is unknown)
+GROUND_DIR = ROOT / "vlm" / "data" / "analysed"
+VLM_CACHE_CSV = ROOT / "vlm" / "outputs" / "vlm_predictions.csv"
+# One example per (wind, humidity) combination produced by the VLM
+EXAMPLE_COMBINATIONS = [("Low", "High"), ("Medium", "Medium"), ("High", "Low"), ("Low", "Low")]
 
 LEVEL_COLORS = {"faible": "#2e7d32", "modéré": "#f9a825", "élevé": "#ef6c00", "critique": "#c62828"}
 
@@ -58,16 +61,16 @@ def load_cnn():
 
 
 @st.cache_resource
-def load_lstm():
-    import predict as lstm_predict
-    return lstm_predict
+def load_vlm():
+    import vlm_module
+    return vlm_module
 
 
 @st.cache_resource
 def load_tree():
-    import joblib
-    import alert_core
-    return joblib.load(alert_core.TREE_PATH), alert_core
+    import pipeline
+    pipeline.load_tree()          # loads the tree once
+    return pipeline
 
 
 def show_error(module: str, error: Exception) -> None:
@@ -137,106 +140,153 @@ def page_cnn() -> None:
 
 
 # --------------------------------------------------------------------------- #
-# 2. LSTM — fire spread
+# 2. VLM — weather from a ground-level photo
 # --------------------------------------------------------------------------- #
-def page_lstm() -> None:
-    st.header("LSTM — Fire spread")
-    st.write("Input: a starting fire and the weather. Output: how the fire spreads.")
+SOURCE_TEXT = {
+    "model": "LLaVA-1.5-7B, run now on the GPU",
+    "cache": "precomputed answer of LLaVA-1.5-7B for this photo (one of the 1,000 analysed photos)",
+    "fallback": "default value: this photo is not among the 1,000 analysed photos "
+                "and LLaVA cannot run without a GPU",
+}
+
+
+def save_upload(uploaded) -> Path:
+    """Save an uploaded file under its original name (the VLM cache matches on it)."""
+    folder = Path(tempfile.gettempdir()) / "firewatch_uploads"
+    folder.mkdir(exist_ok=True)
+    path = folder / Path(uploaded.name).name
+    path.write_bytes(uploaded.getvalue())
+    return path
+
+
+@st.cache_data
+def ground_examples() -> dict:
+    """One photo per (wind, humidity) combination, among the downloaded photos.
+    Landscape photos come first; close-ups of flames (train_fire) are used only
+    when no landscape photo has that answer (the case of wind High / humidity Low)."""
+    import pandas as pd
+    df = pd.read_csv(VLM_CACHE_CSV)
+    df["close_up"] = df["image_name"].str.startswith("train_fire")
+    df = df.sort_values(["close_up", "image_name"])
+    examples = {}
+    for wind, humidity in EXAMPLE_COMBINATIONS:
+        rows = df[(df["wind_speed"] == wind) & (df["humidity"] == humidity)]
+        for name in rows["image_name"]:
+            if (GROUND_DIR / name).exists():
+                examples[f"Example: wind {wind} · humidity {humidity}"] = GROUND_DIR / name
+                break
+    return examples
+
+
+def choose_ground_photo(key: str):
+    """Upload a ground-level photo, pick an example, or draw a random analysed photo."""
+    source = st.radio("Ground-level photo", ["Upload a photo", "Example photo", "Random photo"],
+                      horizontal=True, key=f"{key}_source")
+    just_selected = st.session_state.get(f"{key}_previous_source") != source
+    st.session_state[f"{key}_previous_source"] = source
+
+    if source == "Upload a photo":
+        uploaded = st.file_uploader("Photo of the scene (smoke plume visible)",
+                                    type=["jpg", "jpeg", "png"], key=f"{key}_upload")
+        return save_upload(uploaded) if uploaded else None
+
+    photos = sorted(GROUND_DIR.glob("*.jpg")) if GROUND_DIR.exists() else []
+    if not photos:
+        st.info("The 1,000 photos analysed by the VLM are not on this computer. "
+                "Download them once (about 15 min) from the project root:")
+        st.code("python app/download_ground_photos.py", language="bash")
+        return None
+
+    if source == "Example photo":
+        examples = ground_examples()
+        if not examples:
+            st.info("No example photo found among the downloaded photos.")
+            return None
+        return examples[st.selectbox("Example", list(examples), key=f"{key}_example")]
+
+    # Random photo: a new one each time the mode is selected or the button is clicked
+    if (st.button("Pick another photo", key=f"{key}_another") or just_selected
+            or f"{key}_random" not in st.session_state):
+        st.session_state[f"{key}_random"] = random.choice(photos)
+    photo = st.session_state[f"{key}_random"]
+    st.caption(f"Photo `{photo.name}` (one of the {len(photos)} analysed photos)")
+    return photo
+
+
+def page_vlm() -> None:
+    st.header("VLM — Weather from a ground photo")
+    st.write("Input: a **ground-level photo** of the scene, with the smoke plume visible "
+             "(not a satellite image). Output: the **wind speed** and the **air humidity** "
+             "(Low / Medium / High), estimated by LLaVA-1.5-7B.")
 
     try:
-        lstm = load_lstm()
+        vlm = load_vlm()
     except Exception as error:  # noqa: BLE001
-        show_error("LSTM", error)
+        show_error("VLM", error)
         return
-    grid = lstm.GRID
+    gpu = vlm.model_available()
+    if not gpu:
+        st.info("No GPU on this computer: LLaVA-1.5-7B (14 GB) cannot run here. The interface "
+                "shows the answers precomputed on a GPU for the 1,000 analysed photos; "
+                "any other photo gets the default value (Medium / Medium).")
 
-    st.subheader("Starting fire")
-    c1, c2, c3 = st.columns(3)
-    x = c1.slider("Position x", 0, grid - 1, grid // 2)
-    y = c2.slider("Position y", 0, grid - 1, grid // 2)
-    radius = c3.slider("Size (radius)", 1, grid // 4, 2)
-
-    st.subheader("Weather")
-    c1, c2, c3, c4 = st.columns(4)
-    wind = c1.slider("Wind (km/h)", 0, 40, 20)
-    direction = c2.selectbox("Wind blows toward", ["East", "South", "West", "North"])
-    humidity = c3.slider("Humidity (%)", 0, 100, 30)
-    steps = c4.slider("Steps ahead", 1, 6, 3)
-
-    yy, xx = np.mgrid[0:grid, 0:grid]
-    start = ((xx - x) ** 2 + (yy - y) ** 2 <= radius ** 2).astype(np.float32)
-    angle = {"East": 0, "South": 90, "West": 180, "North": 270}[direction]
-
-    try:
-        result = lstm.predict_spread(start, wind, angle, humidity, steps=steps)
-    except Exception as error:  # noqa: BLE001
-        show_error("LSTM", error)
+    photo = choose_ground_photo("vlm")
+    if photo is None:
         return
 
-    masks = [result["start_mask"]] + list(result["masks"])
-    fig, axes = plt.subplots(1, len(masks), figsize=(2.2 * len(masks), 2.4))
-    for t, (ax, mask) in enumerate(zip(np.atleast_1d(axes), masks)):
-        ax.imshow(mask, cmap="hot", vmin=0, vmax=1)
-        ax.set_title("now" if t == 0 else f"t+{t}", fontsize=10)
-        ax.axis("off")
-    fig.tight_layout()
-    st.pyplot(fig)
-    plt.close(fig)
+    result = vlm.estimate_weather(str(photo), cache_csv=str(VLM_CACHE_CSV), allow_model=gpu)
+    numeric = vlm.weather_to_numeric(result)
 
-    cells = result["burning_cells"]
-    total = grid * grid
-    c1, c2 = st.columns(2)
-    c1.metric("Burning area now", f"{cells[0] / total * 100:.1f} %")
-    c2.metric(f"Burning area at t+{steps}", f"{cells[-1] / total * 100:.1f} %",
-              delta=f"+{(cells[-1] - cells[0]) / total * 100:.1f} %", delta_color="inverse")
+    left, right = st.columns([1, 1])
+    left.image(Image.open(photo).convert("RGB"), caption="Ground-level photo", width="stretch")
+    with right:
+        st.metric("Wind speed", result["wind_speed"], f"{numeric['wind_kmh']} km/h", delta_color="off")
+        st.metric("Air humidity", result["humidity"], f"{numeric['humidity_pct']} %", delta_color="off")
+        source_note = SOURCE_TEXT.get(result["source"], result["source"])
+        if result["fallback"]:
+            st.warning(f"Source: {source_note}.")
+        else:
+            st.caption(f"Source: {source_note}.")
+        st.caption("The km/h and % values are the team's conventions for each level, "
+                   "not measurements.")
 
 
 # --------------------------------------------------------------------------- #
 # 3. Decision Tree — alert level
 # --------------------------------------------------------------------------- #
-def page_tree() -> None:
-    st.header("Decision Tree — Alert level")
-    st.write("Input: the situation. Output: the **alert level** and the action to take.")
-
-    try:
-        bundle, alert_core = load_tree()
-    except Exception as error:  # noqa: BLE001
-        show_error("Decision Tree", error)
-        return
-
-    c1, c2 = st.columns(2)
-    fire_prob = c1.slider("Fire probability (CNN)", 0.0, 1.0, 0.95, 0.01)
-    burning_now = c2.slider("Burning area now (%)", 0, 100, 10)
-    burning_t3 = c1.slider("Burning area at t+3 (%)", 0, 100, 40)
-    temperature = c2.slider("Temperature (°C)", 10, 50, 35)
-    wind = c1.slider("Wind (km/h)", 0, 40, 20)
-    humidity = c2.slider("Humidity (%)", 0, 100, 30)
-
-    burning_t3 = max(burning_t3, burning_now)   # a fire does not shrink
-    features = {
-        "fire_probability": fire_prob,
-        "burning_now": burning_now / 100,
-        "burning_t3": burning_t3 / 100,
-        "spread_gain": (burning_t3 - burning_now) / 100,
-        "wind_speed_kmh": float(wind),
-        "humidity_percent": float(humidity),
-        "temperature_c": float(temperature),
-    }
-
-    try:
-        import pandas as pd
-        level = bundle["model"].predict(pd.DataFrame([features])[bundle["features"]])[0]
-    except Exception as error:  # noqa: BLE001
-        show_error("Decision Tree", error)
-        return
-
+def show_alert(decision: dict) -> None:
+    level = decision["niveau"]
     color = LEVEL_COLORS.get(level, "#555")
     st.markdown(
         f"<div style='background:{color};color:white;padding:18px;border-radius:10px;"
         f"text-align:center;font-size:28px;font-weight:700'>Alert level: {level.upper()}</div>",
         unsafe_allow_html=True)
     st.write("")
-    st.info(alert_core.ACTIONS.get(level, ""))
+    st.info(decision["action"])
+
+
+def page_tree() -> None:
+    st.header("Decision Tree — Alert level")
+    st.write("Input: the fire probability, the wind speed and the air humidity. "
+             "Output: the **alert level** and the action to take.")
+
+    try:
+        pipeline = load_tree()
+    except Exception as error:  # noqa: BLE001
+        show_error("Decision Tree", error)
+        return
+
+    c1, c2, c3 = st.columns(3)
+    fire_prob = c1.slider("fire_probability", 0.0, 1.0, 0.95, 0.01)
+    wind = c2.slider("wind_speed_kmh", 0, 60, 25)
+    humidity = c3.slider("humidity_percent", 10, 95, 50)
+
+    try:
+        decision = pipeline.decide_alert(fire_prob, wind, humidity)
+    except Exception as error:  # noqa: BLE001
+        show_error("Decision Tree", error)
+        return
+    show_alert(decision)
 
 
 # --------------------------------------------------------------------------- #
@@ -244,13 +294,13 @@ def page_tree() -> None:
 # --------------------------------------------------------------------------- #
 st.sidebar.title("🔥 FireWatch-AI")
 choice = st.sidebar.radio("Choose the model",
-                          ["CNN — Fire detection", "LSTM — Fire spread", "Decision Tree — Alert level"])
+                          ["CNN — Fire detection", "VLM — Weather from a photo", "Decision Tree — Alert level"])
 st.sidebar.divider()
-st.sidebar.caption("CNN: OUALI Ahmed Yacine\n\nLSTM: TOUDJI Yousra\n\nDecision Tree: BOUNOUA Serine")
+st.sidebar.caption("CNN: OUALI Ahmed Yacine\n\nVLM: TOUDJI Yousra\n\nDecision Tree: BOUNOUA Serine")
 
 if choice.startswith("CNN"):
     page_cnn()
-elif choice.startswith("LSTM"):
-    page_lstm()
+elif choice.startswith("VLM"):
+    page_vlm()
 else:
     page_tree()
