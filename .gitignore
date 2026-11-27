@@ -14,9 +14,6 @@ venv/
 kaggle.json
 
 
-lstm/venv/
-lstm/data/fire_data.npz
-
 # Node.js (Three.js / GSAP demo)
 node_modules/
 
@@ -25,3 +22,17 @@ decision_tree/demo_images/candidates/
 
 .DS_Store
 decision_tree/demo_images/candidates/
+
+
+# ==========================================
+# VLM Module
+# ==========================================
+# vlm/outputs/ (CSV results, figures) IS committed: the app reads it.
+# Only images, raw data and model files are ignored.
+vlm/clean_data_all_folders/
+vlm/data/
+vlm/**/*.jpg
+vlm/*.zip
+vlm/*.pt
+vlm/*.bin
+vlm/*.safetensors

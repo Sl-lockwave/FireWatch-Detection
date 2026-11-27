@@ -1,0 +1,10 @@
+# Needed only to run the LLaVA model (GPU with about 16 GB, e.g. Kaggle T4).
+# On a laptop the app reads precomputed results and does not need this file.
+# Versions come from the Kaggle environment where the module was tested.
+accelerate==1.15.0
+kagglehub==1.0.3
+pandas==2.3.3
+pillow==13.0.0
+torch==2.11.0
+tqdm==4.67.3
+transformers==5.20.2

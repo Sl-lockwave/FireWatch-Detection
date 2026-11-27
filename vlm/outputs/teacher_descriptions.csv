@@ -1,0 +1,117 @@
+image_name,teacher_json
+train-smoke_011582.jpg,"{
+  ""wind_speed"": ""Low"",
+  ""humidity"": ""High""
+}"
+train-smoke_011603.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"
+train-smoke_001997.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"
+test_big_001506.jpg,"{
+  ""wind_speed"": ""Low"",
+  ""humidity"": ""High""
+}"
+train_fire_fire-7026.99436311.jpg,"{
+  ""wind_speed"": ""Low"",
+  ""humidity"": ""Medium""
+}"
+test_big_000594.jpg,"{
+  ""wind_speed"": ""Low"",
+  ""humidity"": ""Medium""
+}"
+test_big_000545.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""Medium""}"
+train-smoke_002002.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"
+train_fire_fire-2918.193312.jpg,"{""wind_speed"": ""Medium"", ""humidity"": ""Low""}"
+test_big_000537.jpg,"{
+  ""wind_speed"": ""Low"",
+  ""humidity"": ""Medium""
+}"
+train-smoke_005449.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"
+test_big_003131.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"
+train-smoke_006288.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"
+train-smoke_003910.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"
+test_big_003156.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"
+train_fire_fire-419.489892804.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""Low""}"
+test_big_002407.jpg,"{
+  ""wind_speed"": ""Low"",
+  ""humidity"": ""High""
+}"
+test_big_002537.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"
+train-smoke_12.jpg,"{
+  ""wind_speed"": ""Low"",
+  ""humidity"": ""Medium""
+}"
+train_fire_fire-5230.52366474.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""Low""}"
+train-smoke_002094.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"
+test_big_001843.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"
+train-smoke_000794.jpg,"{
+  ""wind_speed"": ""Low"",
+  ""humidity"": ""High""
+}"
+train_fire_fire-3860.09016666.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""Low""}"
+train-smoke_009086.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"
+train-smoke_001291.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"
+train-smoke_006032.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"
+test_big_003032.jpg,"{
+  ""wind_speed"": ""Low"",
+  ""humidity"": ""High""
+}"
+train-smoke_000375.jpg,"{
+  ""wind_speed"": ""Low"",
+  ""humidity"": ""High""
+}"
+test_big_004518.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"
+train-smoke_005945.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"
+train_fire_fire-3296.21074404.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""Low""}"
+train-smoke_010446.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"
+test_big_001523.jpg,"{
+  ""wind_speed"": ""Low"",
+  ""humidity"": ""High""
+}"
+train_fire_fire-8651.93757339.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""Low""}"
+train-smoke_009297.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"
+train_fire_fire-4518.14040087.jpg,"{
+  ""wind_speed"": ""Low"",
+  ""humidity"": ""Medium""
+}"
+test_big_004313.jpg,"{
+  ""wind_speed"": ""Low"",
+  ""humidity"": ""High""
+}"
+test_big_000774.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"
+train-smoke_000471.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"
+train-smoke_009408.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"
+test_big_002094.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"
+train_fire_fire-3317.46209168.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""Low""}"
+train-smoke_003219.jpg,"{
+  ""wind_speed"": ""Low"",
+  ""humidity"": ""High""
+}"
+train-smoke_009893.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"
+train-smoke_005305.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"
+test_big_000096.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""Medium""}"
+test_big_004086.jpg,"{
+  ""wind_speed"": ""Low"",
+  ""humidity"": ""High""
+}"
+train-smoke_010406.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"
+test_big_004523.jpg,"{
+  ""wind_speed"": ""Low"",
+  ""humidity"": ""High""
+}"
+train-smoke_000768.jpg,"{
+  ""wind_speed"": ""Low"",
+  ""humidity"": ""High""
+}"
+train_fire_fire-9170.34416227.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""Low""}"
+train_fire_fire-987.32356999.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""Low""}"
+test_big_004666.jpg,"{
+  ""wind_speed"": ""Low"",
+  ""humidity"": ""High""
+}"
+train_fire_fire-2178.01322708.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""Low""}"
+test_big_003807.jpg,"{
+  ""wind_speed"": ""Low"",
+  ""humidity"": ""High""
+}"
+train-smoke_007311.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"
+train-smoke_008843.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"
+train-smoke_006122.jpg,"{""wind_speed"": ""Low"", ""humidity"": ""High""}"

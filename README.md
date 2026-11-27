@@ -1,15 +1,17 @@
 # FireWatch-AI — Autonomous Forest Fire Surveillance & Containment
 
-This 3-member project detects forest fires early, models how they spread, and triggers evacuation alerts.
+This 3-member project detects forest fires early, estimates weather conditions from ground-level imagery, and triggers evacuation alerts.
 
 | Module | Technique | Role | Owner |
 |---|---|---|---|
 | **1. Detection** | **CNN** (binary classification) | Is there a fire in this satellite image? | OUALI Ahmed Yacine |
-| **2. Spread modelling** | **RNN / LSTM** | How will the fire spread given wind and humidity? | TOUDJI Yousra |
+| **2. Weather estimation** | **VLM** (LLaVA-1.5-7B, few-shot ICL) | What are the wind speed and air humidity from a ground-level photo? | TOUDJI Yousra |
 | **3. Alert decision** | **Decision Tree** | Which alert level should be triggered? | BOUNOUA Serine |
 
 ```
-Satellite image ──► [CNN] ──► fire / no fire ──► [LSTM] ──► predicted spread ──► [Decision Tree] ──► Alert level
+Satellite image    ──► [CNN] ──► fire / no fire ──────────\
+                                                           +──► [Decision Tree] ──► Alert level
+Ground-level photo ──► [VLM] ──► wind / humidity levels ──/
 ```
 
 ---
@@ -110,150 +112,125 @@ Grad-CAM is not an output of the module. It shows which regions of the image dro
 
 ---
 
-## Module 2/3 — Fire Spread Prediction with RNN / LSTM
+## Module 2/3 — Wind & Humidity Estimation with a VLM
 
-*Owner: TOUDJI Yousra*
+*Owner: TOUDJI Yousra* · full documentation: [vlm/README.md](vlm/README.md)
 
 ### 🎯 Objective
 
-- **Take** the fire mask exported by the CNN module as the starting state.
-- **Predict** how the fire spreads over the next time steps, according to **wind** and **humidity**.
-- **Export** a sequence of predicted fire masks (t+1, t+2, t+3, …) that the Decision Tree module uses to choose the alert level.
+- **Input:** **one ground-level photo** of a wildfire scene with a visible smoke plume.
+- **Output:** an estimate of **wind speed** and **air humidity** as three levels (`Low`, `Medium`, `High`), converted to numeric values (`wind_kmh`, `humidity_pct`) and passed to the Decision Tree together with the CNN output.
+
+> The outputs are **visual estimates (pseudo-labels), not measurements.** The dataset has no weather ground truth, so they could not be evaluated quantitatively. See [Limitations](#️-limitations-1).
+
+Because the CNN only works on Sentinel-2 false-colour satellite images and the VLM only makes sense on a ground-level photo with a visible smoke plume, each scenario takes **two inputs**, one for each module.
 
 ### 📦 Dataset
 
-**Algerian Forest Fires Dataset** On Kaggle: <https://www.kaggle.com/datasets/nitinchoudhary012/algerian-forest-fires-dataset>
+**Forest Fire Dataset** on Kaggle: `kutaykutlu/forest-fire`
 
-- About 244 daily records from two regions of Algeria (Bejaia and Sidi Bel-Abbès), June to September 2012
-- Real weather values: temperature, relative humidity (`RH`), wind speed (`Ws`), rain
-- Fire Weather Index components (FFMC, DMC, DC, ISI, BUI, FWI) and a fire / not fire label
+- 1,000 ground-level images sampled from the dataset (the images themselves are not stored in the repository due to size; `image_name` in the output CSVs identifies the exact subset used).
+- Contains **no weather ground truth** (no wind speed or humidity labels).
+- 200 of the 1,000 images are close-ups of flames rather than full smoke plumes.
 
-#### Why a simulation is needed
+### 🧠 Model & Approach
 
-This dataset has **no spatial information** (no coordinates, no burned area, no fire maps over time), and the CNN dataset contains single images, not sequences. Neither can teach a model *how a fire moves*. So we **generate fire-spread sequences with a simulation**, and use the real weather of the Algerian dataset to drive it.
+- **Model:** `llava-hf/llava-1.5-7b-hf` (LLaVA-1.5-7B), run in `float16` with no quantization (~14 GB VRAM; tested on a 16 GB Kaggle T4 GPU).
+- **Preprocessing:** RGB conversion and resizing to 512 × 512 (Lanczos).
+- **Prompting (Few-Shot ICL):** five written in-context examples, an instruction to always provide a best estimate, and a pre-filled JSON response prefix (`{"wind_speed": "`) so the model is constrained to continue with a valid level.
+- **Decoding:** greedy (`do_sample=False`), 25 new tokens for deterministic outputs; levels are extracted via a regex accepting only `Low`, `Medium`, or `High`.
 
-#### Fire-spread simulation (grid model)
+#### Mapping levels to numbers
 
-- The terrain is a square grid. Each cell is either `0` (not burning) or `1` (burning).
-- At each time step, every burning cell can ignite its 4 neighbours with a probability. A burning cell stays burning.
-- **Wind** increases that probability in the wind direction and decreases it against the wind.
-- **Humidity** decreases the probability everywhere.
-- Each simulated fire starts from 1 to 3 burning cells and runs for a fixed number of steps.
-- **Wind speed and humidity** come from randomly chosen real days of the Algerian dataset: wind strength = `Ws / max(Ws)`, humidity = `RH / 100 × 0.7`. The **wind direction** is not in the dataset, so it is drawn randomly.
+<!-- TODO: check these values against the weather ranges used to train the decision tree -->
 
-| Setting | Value |
-|---|---|
-| Grid size | 32 × 32 |
-| Steps per fire | 10 (11 pictures per fire) |
-| Base spread chance | 0.25 |
-| Humidity effect | 0.7 |
-| Number of simulated fires | 2000 |
-
-Generated data (`fire_data.npz`, not tracked by Git):
-
-| Array | Shape | Meaning |
+| Level | Wind speed (km/h) | Humidity (%) |
 |---|---|---|
-| `pictures` | (2000, 11, 32, 32) | The fire mask at each time step |
-| `conditions` | (2000, 3) | Wind x, wind y, humidity |
+| Low | 10 | 25 |
+| Medium | 25 | 50 |
+| High | 45 | 80 |
 
-### 🧠 Model
-
-A **ConvLSTM** built with PyTorch. It reads 3 past fire masks together with the wind and humidity, and predicts the next mask.
-
-- **Input:** 3 time steps × 4 channels × 32 × 32. The channels are the fire mask, and three constant maps filled with wind x, wind y and humidity.
-- **ConvLSTM cell:** 16 hidden channels, 3 × 3 kernel.
-- **Output layer:** 1 × 1 convolution giving one score per cell. A sigmoid turns the scores into ignition probabilities.
-- **Parameters:** 11,601.
-- **Data split:** 70% train / 15% validation / 15% test, **split by fire** to avoid data leakage (1400 / 300 / 300 fires).
-
-| Setting | Value |
-|---|---|
-| Loss | Binary cross-entropy (with logits) |
-| Optimizer | Adam, lr = 1e-3 |
-| Epochs | 15 (the model with the best validation loss is kept) |
-| Batch size | 32 |
+These are conventions chosen by the team, not physical measurements.
 
 ### ▶️ How to run
 
+Run from the **repository root**:
+
 ```bash
-cd lstm
-python src/data_pipeline.py   # generate the simulated fires -> data/fire_data.npz
-python src/train_lstm.py      # train -> outputs/lstm_model.pt and outputs/loss_curve.png
-python src/evaluate.py        # test on unseen fires -> outputs/test_examples.png
-python src/wind_test.py       # check that the model uses wind and humidity
-python src/predict.py         # demo of the prediction function
+pip install -r vlm/requirements.txt   # only needed to run LLaVA on GPU; use a separate environment from the app
 ```
+
+The Groq teacher experiment in `vlm/src/data.ipynb` requires `GROQ_API_KEY` set as an environment variable (**never hardcode keys in the code**).
 
 | File | Role |
 |---|---|
-| `src/data_pipeline.py` | Loads and cleans the Algerian dataset, simulates the fires |
-| `src/train_lstm.py` | Prepares the training examples and trains the model |
-| `src/lstm_model.py` | The ConvLSTM cell and the full model |
-| `src/evaluate.py` | Tests the model and compares it with a baseline |
-| `src/wind_test.py` | Checks the effect of wind and humidity |
-| `src/predict.py` | The function used by the other modules |
+| `vlm/src/vlm_module.py` | The module used by the app (`estimate_weather`, `weather_to_numeric`) |
+| `vlm/src/data.ipynb` | Experiments: sampling, teacher run, prompts, tests |
+| `vlm/outputs/vlm_predictions.csv` | Final precomputed results for the 1,000 images |
+| `vlm/outputs/vlm_predictions_first_prompt.csv` | First prompt results (869 parse errors), kept for the report |
+| `vlm/outputs/vlm_sensitivity_100.csv` | Sensitivity test asking wind and humidity separately (100 images) |
+| `vlm/outputs/teacher_descriptions.csv` | 59 descriptions from the abandoned Groq teacher experiment |
+| `vlm/outputs/dataset_exploration.png` | Dataset exploration figure for the report |
 
 #### Interface with the other modules
 
 ```python
-from predict import predict_spread
+import sys
+sys.path.append("vlm/src")
+from vlm_module import estimate_weather, weather_to_numeric
 
-result = predict_spread(mask, wind_speed_kmh=20, wind_dir_deg=0, humidity_percent=45, steps=3)
+# Laptop / demo (no GPU): read the precomputed answer
+r = estimate_weather("some_image.jpg",
+                     cache_csv="vlm/outputs/vlm_predictions.csv",
+                     allow_model=False)
+
+# GPU machine (Kaggle, Colab): run the model on any image
+r = estimate_weather("some_image.jpg")
+
+print(r)                      # {'wind_speed': 'Low', 'humidity': 'High', 'fallback': False, 'source': 'cache'}
+print(weather_to_numeric(r))  # {'wind_kmh': 10, 'humidity_pct': 80, 'fallback': False}
 ```
 
-- **`mask`** (from the CNN): a fire mask of any size, with 0/1 values (or probabilities, which are cut at 0.5). It is resized to 32 × 32.
-- **`wind_dir_deg`**: direction the wind blows **toward**, with north up in the mask. 0 = right, 90 = down, 180 = left, 270 = up.
-- **Returns** a dictionary:
+`estimate_weather` tries, in order:
 
-| Key | Meaning |
-|---|---|
-| `start_mask` | The input mask resized to 32 × 32 |
-| `probabilities` | Ignition probabilities at t+1 … t+steps, shape (steps, 32, 32) |
-| `masks` | Predicted fire masks at t+1 … t+steps (0/1), shape (steps, 32, 32) |
-| `burning_cells` | Number of burning cells now, t+1, t+2, … (for the Decision Tree) |
+1. **Precomputed CSV** (matched by filename; works on any machine without a GPU),
+2. **LLaVA model** (only if a GPU is detected),
+3. **Fallback:** `Medium` / `Medium` with `fallback=True`.
+
+It never raises an exception and never returns a missing value, guaranteeing a valid input for the Decision Tree (`source` indicates `cache`, `model`, or `fallback`). **Note:** The cache only covers the 1,000 images in the CSV; demo images on CPU must come from that set, otherwise the fallback is returned.
 
 ### 📊 Results
 
-Training: the training and validation losses both fall quickly and end at about 0.007, with no sign of overfitting (`outputs/loss_curve.png`).
+Evaluated on 1,000 images with **0 parse errors**:
 
-Test on the 300 unseen fires (2400 examples). The probabilities are cut at 0.2, a threshold chosen on the validation fires. The baseline copies the last mask.
+| Variable | Low | Medium | High |
+|---|---|---|---|
+| Wind speed | 680 | 256 | 64 |
+| Humidity | 337 | 256 | 407 |
 
-| Method | Whole-page IoU | Whole-page F1 | New cells: precision | New cells: recall | New cells: F1 |
-|---|---|---|---|---|---|
-| Copy last mask (baseline) | 0.815 | 0.898 | 0.000 | 0.000 | 0.000 |
-| ConvLSTM | 0.723 | 0.839 | 0.278 | 0.564 | 0.372 |
+**Joint distribution (Wind \ Humidity):**
 
-"New cells" are the cells that were empty on the last mask, which is where the fire actually spreads. The copy baseline scores well on the whole page because most cells do not change, but it can never predict a new burning cell. The ConvLSTM finds 56% of the new burning cells, at the price of false alarms, which suits a safety system where a missed fire costs more than a false alarm.
+| Wind \ Humidity | Low | Medium | High |
+|---|---|---|---|
+| **Low** | 273 | 0 | 407 |
+| **Medium** | 0 | 256 | 0 |
+| **High** | 64 | 0 | 0 |
 
-**Effect of the weather** (`src/wind_test.py`, a 3 × 3 fire, prediction at t+3):
-
-| Wind (29 km/h) | Center moves right / left | Center moves down / up |
-|---|---|---|
-| to the right | +1.46 | +0.36 |
-| to the down | −0.27 | +1.24 |
-| to the left | −1.35 | +0.10 |
-| to the up | −0.36 | −1.46 |
-
-| Humidity | Burning cells at now, t+1, t+2, t+3 |
-|---|---|
-| 20% | 9, 16, 24, 34 |
-| 50% | 9, 10, 12, 14 |
-| 90% | 9, 9, 9, 9 |
-
-The fire moves in the direction of the wind, and higher humidity slows the spread, as in the simulation.
+**Verification checks:** `estimate_weather` reproduces saved results (20 / 20 identical images, 5 per combination), and missing or corrupted files cleanly return the fallback.
 
 ### ⚠️ Limitations
 
-- The training sequences are **simulated**, so the model learns the behaviour of the simulation, not real fire dynamics.
-- The spread in the simulation is random. The model predicts ignition **probabilities**, and the remaining error comes from that randomness.
-- The Algerian dataset is small (about 244 days), so the number of distinct real weather combinations is limited.
-- The wind direction is not available in the dataset and is drawn randomly.
-- The model is trained on 3 past masks, but the CNN gives only one. At prediction time, the single mask is repeated 3 times.
-- Each predicted step is fed back as input, so errors add up: t+3 is less reliable than t+1.
-- One time step and one grid cell have no fixed real-world duration or size.
-- The CNN mask comes from Grad-CAM, so it is a rough shape and not a precise fire perimeter.
+- **No ground truth:** no quantitative evaluation is possible.
+- **Template copying:** only 4 of the 9 combinations occur and each matches a prompt example (medium wind always comes with medium humidity, high wind with low humidity).
+- **Prompt dependence:** asking the two questions separately (100 images, `vlm_sensitivity_100.csv`) changes the humidity distribution completely (`High` disappears). Humidity mostly reflects the prompt, not the image.
+- **Close-ups:** 200 of the 1,000 images are close-ups of flames, from which wind and humidity cannot be inferred.
+- **Resizing** to 512 × 512 changes the aspect ratio and may distort the plume tilt.
+- **Non-reproducible sample:** the 1,000 images were drawn without a fixed seed (`build_sample` in `vlm_module.py` uses seed 42, which would draw a different set).
+- **Teacher experiment:** only 59 of 200 Groq descriptions were obtained (daily token limit), so it was abandoned.
 
+*(The full methodology across seven tested approaches is detailed in the project report, VLM chapter.)*
 
+---
 
 ## Module 3/3 — Alert Decision with a Decision Tree
 
@@ -382,5 +359,5 @@ Python 3.10+ · PyTorch · torchvision · timm · OpenCV · scikit-learn · Matp
 ## 👥 Team
 
 - **OUALI Ahmed Yacine** — CNN detection
-- **TOUDJI Yousra** — LSTM spread modelling
+- **TOUDJI Yousra** — VLM weather estimation
 - **BOUNOUA Serine** — Decision Tree alerts
