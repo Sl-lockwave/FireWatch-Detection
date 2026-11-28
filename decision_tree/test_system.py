@@ -119,7 +119,7 @@ def _():
 @test("arbre : les 4 combinaisons du VLM donnent le bon niveau")
 def _():
     cases = [((0.98, 10, 80), "modéré"), ((0.98, 10, 25), "élevé"),
-             ((0.98, 25, 50), "élevé"), ((0.99, 45, 25), "critique")]
+            ((0.98, 25, 50), "élevé"), ((0.99, 45, 25), "critique")]
     for (p, w, h), expected in cases:
         got = pipeline.decide_alert(p, w, h)["niveau"]
         assert got == expected, ((p, w, h), got, expected)
@@ -176,6 +176,20 @@ def _():
     df = pd.read_csv(core.SCENARIOS_CSV)
     assert list(df.columns[:3]) == core.FEATURES
     assert set(df["alert"]) == set(core.LEVELS)
+
+
+@test("run_from_results : sorties CNN + VLM (niveaux) -> alerte")
+def _():
+    r = pipeline.run_from_results({"label": "wildfire", "fire_probability": 0.99},
+                                {"wind_speed": "High", "humidity": "Low"})
+    assert r["niveau"] == "critique"
+
+
+@test("run_from_results : sorties du VLM deja en nombres")
+def _():
+    r = pipeline.run_from_results({"fire_probability": 0.98},
+                                {"wind_kmh": 10, "humidity_pct": 80})
+    assert r["niveau"] == "modéré"
 
 
 if __name__ == "__main__":

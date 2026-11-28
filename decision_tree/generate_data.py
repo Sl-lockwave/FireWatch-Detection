@@ -10,6 +10,12 @@ Chaque ligne = un scenario (3 variables) + le niveau donne par les regles expert
 
 Usage :  python decision_tree/generate_data.py [--n 3000] [--seed 42]
 """
+"""
+1. Génération des valeurs : Probabilité du feu + Vent + Humidité
+2. Application des règles expertes :Fonction rule_alert()
+3. Création du dataset :3 000 scénarios avec 4 colonnes
+4. Enregistrement CSV :Dataset prêt pour l'entraînement du Decision Tree
+"""
 import argparse
 
 import numpy as np
@@ -26,7 +32,9 @@ def generate(n=3000, seed=42):
     rng = np.random.default_rng(seed)
     rows = []
     for _ in range(n):
+
         # --- sortie du CNN
+
         if rng.random() < NO_FIRE_SHARE:
             p = rng.uniform(0.0, 0.5)                      # pas de feu
         else:
@@ -35,13 +43,17 @@ def generate(n=3000, seed=42):
             else:
                 p = 0.5 + 0.5 * rng.beta(5, 1.5)           # feu, souvent bien confirme
 
+
         # --- sortie du VLM (valeurs discretes) ou meteo continue
+
         if rng.random() < VLM_VALUES_SHARE:
             wind = rng.choice(list(WIND_KMH.values()))
             hum = rng.choice(list(HUMIDITY_PCT.values()))
         else:
             wind = rng.uniform(0, 60)       # le VLM peut renvoyer 45 : plage elargie
             hum = rng.uniform(10, 95)
+
+        # Création d'un scénario
 
         rows.append({
             "fire_probability": round(float(p), 4),
@@ -51,15 +63,21 @@ def generate(n=3000, seed=42):
         })
     return pd.DataFrame(rows)
 
-
+        #les instructions suivantes seront exécutées lorsque tu lances directement ce fichier
+        #ex : python decision_tree/generate_data.py --n 5000 --seed 42
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=3000)
     ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args()
 
+    #génère les scénarios. et enregistre le dataset au format CSV.
+
     df = generate(args.n, args.seed)
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     df.to_csv(SCENARIOS_CSV, index=False)
+
+    #affiche :le  nombre de scénarios générés. et Le nombre de scénarios appartenant à chaque niveau d'alerte.
+
     print(f"{len(df)} scenarios -> {SCENARIOS_CSV}")
     print(df["alert"].value_counts().to_string())

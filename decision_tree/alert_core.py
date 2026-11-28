@@ -33,7 +33,9 @@ ACTIONS = {
 
 FEATURES = ["fire_probability", "wind_speed_kmh", "humidity_percent"]
 
-# Conversion des niveaux du VLM en nombres (identique a vlm/README.md)
+# Conversion des niveaux du VLM en nombres (identique a vlm/README.md) ex :
+# Si le VLM retourne High pour le vent, la vitesse convertie est de 45 km/h.
+# Si le VLM retourne Low pour l'humidité, la valeur convertie est de 25 %.
 WIND_KMH = {"Low": 10, "Medium": 25, "High": 45}
 HUMIDITY_PCT = {"Low": 25, "Medium": 50, "High": 80}
 
@@ -47,7 +49,7 @@ WIND_DANGER = 20      # km/h : vent dangereux (+1 point)
 WIND_EXTREME = 40     # km/h : vent extreme (+2 points)
 HUMIDITY_DANGER = 30  # % : air sec (+1 point)
 
-
+#fonction calcule un score de danger.
 def alert_score(p, wind, humidity):
     """Score de danger d'un feu detecte (0 a 4)."""
     score = 1 if p >= P_STRONG else 0
@@ -59,7 +61,7 @@ def alert_score(p, wind, humidity):
         score += 1
     return score
 
-
+#fonction calcule un score de danger.
 def rule_alert(p, wind, humidity):
     """Regles expertes : renvoie le niveau d'alerte (sert a etiqueter les scenarios)."""
     if p < P_FIRE:
@@ -112,8 +114,8 @@ def get_weather(photo_path, allow_model=False):
     try:
         estimate_weather, weather_to_numeric = load_vlm()
         r = estimate_weather(str(photo_path),
-                             cache_csv=str(VLM_CACHE_CSV),
-                             allow_model=allow_model)
+                            cache_csv=str(VLM_CACHE_CSV),
+                            allow_model=allow_model)
         w = weather_to_numeric(r)
         w["source"] = r.get("source", "cache")
         return w

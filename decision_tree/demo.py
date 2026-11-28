@@ -2,60 +2,42 @@
 """
 demo.py - Demonstration finale du systeme FireWatch.
 
-Deux modes :
-  - images  : CNN + VLM + Decision Tree avec de vraies images.
-  - valeurs : Decision Tree avec des valeurs de demonstration.
+Chaque scénario = une sortie du CNN (P(feu)) + une sortie du VLM (niveaux de vent et d'humidité).
 
 Usage :
     python decision_tree/demo.py
 """
 
-from pathlib import Path
+
 
 import matplotlib
 matplotlib.use("Agg")
+
 import matplotlib.pyplot as plt
-
-from alert_core import (
-    ACTIONS,
-    HUMIDITY_PCT,
-    OUTPUT_DIR,
-    WIND_KMH,
-)
-from pipeline import decide_alert, run_pipeline
-
-
-DEMO_DIR = Path(__file__).resolve().parent / "demo_images"
+from alert_core import OUTPUT_DIR
+from pipeline import run_from_results
 
 SCENARIOS = [
     {
         "nom": "Pas de feu, temps calme",
-        "satellite": "no_fire.png",
-        "photo": "photo_low_high.jpg",
         "p": 0.02,
         "vent": "Low",
         "humidite": "High",
     },
     {
         "nom": "Feu, vent faible, humidite haute",
-        "satellite": "fire_small.png",
-        "photo": "photo_low_high.jpg",
         "p": 0.98,
         "vent": "Low",
         "humidite": "High",
     },
     {
         "nom": "Feu, vent et humidite moyens",
-        "satellite": "fire_large.png",
-        "photo": "photo_medium_medium.jpg",
         "p": 0.99,
         "vent": "Medium",
         "humidite": "Medium",
     },
     {
         "nom": "Feu, vent fort, air sec",
-        "satellite": "fire_large.png",
-        "photo": "photo_high_low.jpg",
         "p": 0.99,
         "vent": "High",
         "humidite": "Low",
@@ -72,33 +54,13 @@ COLORS = {
     "critique": "#d32f2f",
 }
 
-
+#Chaque scénario = une sortie du CNN + une sortie du VLM (pas d'images).
 def run_scenario(s):
-    sat = DEMO_DIR / s["satellite"]
-    photo = DEMO_DIR / s["photo"]
-
-    if sat.exists() and photo.exists():
-        try:
-            result = run_pipeline(sat, photo)
-            result["mode"] = "images"
-            return result
-
-        except Exception as e:
-            print(
-                f"\n[!] Pipeline images impossible : "
-                f"{type(e).__name__}: {e}"
-            )
-            print("[!] Passage au mode valeurs.")
-
-    result = decide_alert(
-        s["p"],
-        WIND_KMH[s["vent"]],
-        HUMIDITY_PCT[s["humidite"]],
-    )
-
-    result["mode"] = "valeurs"
+    cnn = {"fire_probability": s["p"]}                           # sortie du CNN
+    vlm = {"wind_speed": s["vent"], "humidity": s["humidite"]}   # sortie du VLM
+    result = run_from_results(cnn, vlm)
+    result["mode"] = "resultats CNN + VLM"
     return result
-
 
 def main():
     results = []
@@ -109,10 +71,10 @@ def main():
 
     for s in SCENARIOS:
         r = run_scenario(s)
-
+        #Récupérer les résultats
         e = r["entrees"]
         level = r["niveau"]
-
+        #Afficher les informations du scénario
         print("\n" + "-" * 100)
         print(f"SCENARIO : {s['nom']}")
         print(f"Mode     : {r['mode'].upper()}")

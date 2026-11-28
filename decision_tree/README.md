@@ -5,11 +5,13 @@
 
 ## Overview
 
-The Decision Tree module is responsible for determining the wildfire alert level based on the outputs of two machine learning modules:
+The Decision Tree module determines the wildfire alert level from the **results** of two other modules:
 
-- **CNN (Member 1):** Detects wildfire in satellite images and returns the fire probability.
-- **VLM (Member 2):** Estimates wind speed and air humidity from ground-level images using LLaVA or precomputed predictions.
-- **Decision Tree (Member 3):** Combines these inputs to classify the situation into four alert levels and recommend an appropriate action.
+- **CNN (Member 1):** detects wildfire in a satellite image and returns the fire probability.
+- **VLM (Member 2):** estimates wind speed and air humidity from a ground-level photo (LLaVA-1.5-7B, or precomputed predictions) as three levels, `Low`, `Medium` and `High`.
+- **Decision Tree (Member 3):** combines these results, classifies the situation into four alert levels and recommends an action.
+
+The Decision Tree **does not receive images**: it only takes the numerical outputs of the CNN and of the VLM.
 
 The four alert levels are:
 
@@ -28,13 +30,12 @@ The four alert levels are:
  EfficientNet-B0                   LLaVA-1.5-7B
        |                                  |
        v                                  v
- Fire Probability                 Wind Speed / Humidity
-       |                                  |
+ fire_probability               wind_speed_kmh / humidity_percent
        |                                  |
        +---------------+------------------+
                        |
                        v
-                [Decision Tree]
+                [Decision Tree]       <- only these 3 numbers
                        |
                        v
                  Alert Level
@@ -49,59 +50,63 @@ The Decision Tree uses three numerical input features:
 
 | Feature | Description | Unit |
 |---|---|---|
-| `fire_probability` | Probability of wildfire detected by the CNN | 0–1 |
+| `fire_probability` | Probability of wildfire given by the CNN | 0–1 |
 | `wind_speed_kmh` | Wind speed estimated by the VLM | km/h |
 | `humidity_percent` | Air humidity estimated by the VLM | % |
 
-VLM level conversion:
+VLM level conversion (conventions chosen by the team, not measurements):
 
-| VLM Level | Wind Speed | Humidity |
+| VLM level | Wind speed | Humidity |
 |---|---:|---:|
-| Low | 10 km/h | 25% |
-| Medium | 25 km/h | 50% |
-| High | 45 km/h | 80% |
+| Low | 10 km/h | 25 % |
+| Medium | 25 km/h | 50 % |
+| High | 45 km/h | 80 % |
 
 ## Alert Levels and Recommended Actions
 
-| Alert Level | Recommended Action |
+| Alert level | Recommended action |
 |---|---|
 | Faible | Normal monitoring, no immediate action. |
 | Modéré | Increase monitoring and notify field teams. |
 | Élevé | Send firefighting teams and prepare evacuation of nearby areas. |
 | Critique | Trigger immediate evacuation and mobilize all available resources. |
 
-## Decision Tree Rules
+## Alert Rules (used to generate the training labels)
 
-The training scenarios are generated using predefined expert-inspired rules.
+| Case | Rule |
+|---|---|
+| No fire detected (P < 0.5) | `faible`, or `modéré` if wind ≥ 20 km/h **and** humidity ≤ 30 % |
+| Fire detected (P ≥ 0.5) | score = confidence + wind + humidity (0 to 4 points) |
 
-Main thresholds:
+- Confidence: P ≥ 0.9 → 1 point.
+- Wind: ≥ 20 km/h → 1 point, ≥ 40 km/h → 2 points.
+- Humidity: ≤ 30 % → 1 point.
+- Score 0–1 → `modéré`, 2 → `élevé`, 3 or more → `critique`.
+- A weak detection (P < 0.7) never goes above `modéré`: the fire must be confirmed before an evacuation.
 
-- Fire detection threshold: `0.5`
-- Confirmed fire probability: `0.7`
-- Strong fire probability: `0.9`
-- Dangerous wind speed: `20 km/h`
-- Extreme wind speed: `40 km/h`
-- Dangerous humidity: `30%` or lower
+Main thresholds: fire detection `0.5`, confirmed fire `0.7`, strong fire `0.9`, dangerous wind `20 km/h`, extreme wind `40 km/h`, dry air `30 %`.
 
-When no fire is detected, the alert is normally `faible`. It becomes `modéré` when dangerous wind and low humidity occur together.
+Result for a confirmed fire with the four combinations observed in the VLM output:
 
-When fire is detected, the alert score increases according to fire probability, wind speed and humidity.
-
-A weak fire detection (probability below `0.7`) cannot produce an alert above `modéré`.
+| Wind | Humidity | Alert |
+|---|---|---|
+| Low | High | `modéré` |
+| Low | Low | `élevé` |
+| Medium | Medium | `élevé` |
+| High | Low | `critique` |
 
 ## Files
 
 | File | Role |
 |---|---|
-| `alert_core.py` | Configuration, thresholds, alert rules, CNN/VLM loaders and weather conversion |
+| `alert_core.py` | Configuration, thresholds, alert rules, CNN/VLM loaders and level-to-number conversion |
 | `generate_data.py` | Generates 3,000 synthetic training scenarios |
 | `train_tree.py` | Trains and evaluates the Decision Tree |
-| `pipeline.py` | Connects CNN, VLM and Decision Tree |
+| `pipeline.py` | Takes the CNN and VLM results and returns the alert level |
 | `demo.py` | Demonstrates four alert scenarios and generates a results figure |
-| `test_system.py` | Runs 21 automated system tests |
-| `pick_demo_photos.py` | Selects ground-level photos from the VLM prediction cache |
-| `data/scenarios.csv` | Generated training scenarios |
-| `outputs/alert_tree.joblib` | Trained Decision Tree model |
+| `test_system.py` | Runs 23 automated tests |
+| `data/scenarios.csv` | Generated training scenarios (not tracked by Git) |
+| `outputs/alert_tree.joblib` | Trained Decision Tree |
 | `outputs/tree_rules.txt` | Human-readable tree rules |
 | `outputs/decision_tree.png` | Decision Tree visualization |
 | `outputs/confusion_matrix_tree.png` | Confusion matrix |
@@ -109,11 +114,9 @@ A weak fire detection (probability below `0.7`) cannot produce an alert above `m
 
 ## Installation and Execution
 
-Run commands from the project root.
+Run all commands from the project root, in an environment with `numpy`, `pandas`, `scikit-learn`, `matplotlib` and `joblib`.
 
-Use a Python environment containing the required dependencies for the Decision Tree, CNN and VLM modules.
-
-### 1. Generate training data
+### 1. Generate the training data
 
 ```bash
 python decision_tree/generate_data.py
@@ -131,22 +134,16 @@ python decision_tree/train_tree.py
 python decision_tree/demo.py
 ```
 
-The demonstration presents four scenarios:
+The demonstration presents four scenarios, each defined by a CNN result and a VLM result:
 
 1. No fire, calm weather.
 2. Fire, low wind and high humidity.
 3. Fire, medium wind and medium humidity.
 4. Fire, strong wind and dry air.
 
-It displays the fire probability, weather conditions, alert level and recommended action.
+It prints the fire probability, the weather, the alert level and the recommended action, and saves a figure to `decision_tree/outputs/demo_scenarios.png`.
 
-The generated figure is saved to:
-
-```text
-decision_tree/outputs/demo_scenarios.png
-```
-
-### 4. Run automated tests
+### 4. Run the automated tests
 
 ```bash
 python decision_tree/test_system.py
@@ -155,60 +152,63 @@ python decision_tree/test_system.py
 Expected result:
 
 ```text
-21/21 tests passed
+23/23 tests réussis
 ```
 
-### 5. Run the integrated pipeline
+### 5. Use the Decision Tree on CNN and VLM results
+
+From the command line:
 
 ```bash
-python decision_tree/pipeline.py --image path/to/satellite_image.jpg --photo path/to/ground_photo.jpg
+python decision_tree/pipeline.py --p 0.98 --wind-level High --humidity-level Low
+python decision_tree/pipeline.py --p 0.98 --wind 45 --humidity 25
 ```
 
-The pipeline:
+From Python:
 
-1. Loads the CNN and detects wildfire in the satellite image.
-2. Retrieves wind and humidity predictions from the VLM cache.
-3. Uses the Decision Tree to determine the alert level.
-4. Returns the recommended action.
+```python
+from pipeline import run_from_results, decide_alert
 
-The `--gpu` option allows the VLM to run its model instead of relying only on cached predictions:
+# outputs of the other modules
+cnn_result = {"label": "wildfire", "fire_probability": 0.98}   # CNN
+vlm_result = {"wind_speed": "High", "humidity": "Low"}          # VLM (levels)
+# or: {"wind_kmh": 45, "humidity_pct": 25}                      # VLM (numbers)
 
-```bash
-python decision_tree/pipeline.py --image path/to/satellite_image.jpg --photo path/to/ground_photo.jpg --gpu
-```
+result = run_from_results(cnn_result, vlm_result)
+result["niveau"]    # "critique"
+result["action"]    # recommended action
 
-The VLM cache is located at:
-
-```text
-vlm/outputs/vlm_predictions.csv
+# or directly with the three numbers
+decide_alert(0.98, 45, 25)   # fire_probability, wind_speed_kmh, humidity_percent
 ```
 
 ## Model Training Results
 
-The Decision Tree is trained using 3,000 synthetically generated scenarios.
+The Decision Tree is trained on 3,000 synthetically generated scenarios.
 
 Training configuration:
 
 - Algorithm: `DecisionTreeClassifier`
 - Maximum depth: 7
 - Minimum samples per leaf: 15
-- Class weights: Balanced
+- Class weights: balanced
 - Random state: 42
 - Training samples: 2,400
 - Test samples: 600
 
 | Metric | Result |
 |---|---:|
-| Test accuracy | 99.7% |
-| 5-fold cross-validation | 99.3% (± 0.2%) |
-| Automated tests | 21/21 passed |
+| Test accuracy | 99.7 % |
+| 5-fold cross-validation | 99.3 % (± 0.2 %) |
+| Automated tests | 23 / 23 passed |
 
-**Important:** These accuracy results measure how well the Decision Tree reproduces the rules used to generate the synthetic labels. They do not represent real-world wildfire prediction accuracy.
+**Important:** these accuracy results measure how well the Decision Tree reproduces the rules used to generate the synthetic labels. They do not represent real-world wildfire prediction accuracy.
 
 ## Limitations
 
-- Training labels are generated using predefined rules, not real emergency or evacuation decisions.
-- The alert thresholds are manually defined and require validation by wildfire management experts.
-- The VLM may use cached predictions when the original model is not executed.
-- If a ground-level image is not found in the cache and model execution is disabled, fallback weather values are used.
+- Training labels are generated by predefined rules, not by real emergency or evacuation decisions.
+- The alert thresholds are chosen by hand and must be validated by wildfire management experts.
+- The tree uses only three inputs: temperature, wind direction and fire spread are not available.
+- Wind speed and humidity are **visual pseudo-labels** from the VLM (no ground truth, only 4 of the 9 combinations observed, humidity mostly reflects the prompt), not physical measurements.
+- The CNN image (satellite) and the VLM image (ground-level photo) are not of the same fire, so a scenario combines their results by convention.
 - Real-world performance depends on the quality of the CNN and VLM predictions.

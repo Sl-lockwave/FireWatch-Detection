@@ -35,4 +35,4 @@ vlm/**/*.jpg
 vlm/*.zip
 vlm/*.pt
 vlm/*.bin
-vlm/*.safetensors
+vlm/*.safetensors.vscode/
